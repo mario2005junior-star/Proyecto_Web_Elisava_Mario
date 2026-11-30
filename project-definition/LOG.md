@@ -2,6 +2,18 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-11-30 — Vista previa «Web final»: datos al pasar el ratón y movimiento
+- **Cambio:** La vista previa de la web final (artefacto de claude.ai, no está en el repositorio) suma información al pasar el ratón y más movimiento:
+  - En la gráfica de evolución, al pasar por un mes aparecen una guía vertical y, para cada artista, sus reproducciones y sus minutos de ese mes.
+  - En Detalle por mes, cada artista muestra también sus minutos del mes elegido.
+  - En la gráfica de dB, al moverse por la curva aparece el tiempo seguro para ese nivel.
+  - Las líneas de la evolución y de la curva de dB se dibujan al entrar en la pantalla, y el último punto de cada artista late.
+  - Los nombres de artistas del fondo solo aparecen en zonas libres, fuera del texto. Los círculos de fondo se han movido a los márgenes y se ocultan por debajo de 1280 px.
+- **Motivo:** Pedido del usuario: la gráfica estaba muy estática y el texto no se leía bien al ir sobre los círculos.
+- **Verificado:** Los minutos y las reproducciones de la gráfica salen de los archivos de historial de Spotify. Las reproducciones coinciden con la gráfica. Las interacciones no se han probado en un navegador.
+- **Archivos afectados:** `project-definition/LOG.md`. No hay cambios en `index.html`, `style.css` ni `script.js`.
+- **Estado:** pendiente de que el usuario revise la vista previa. Pendiente también: calcular las horas reales por mes del historial (ahora son de ejemplo) y decidir cómo mostrar a los artistas, porque no hay acceso a su Spotify ni a sus imágenes.
+
 ## 2026-11-30 — Copia de la página de GitHub del repositorio
 - **Cambio:** Se guarda en el registro el contenido de la página pública del repositorio `mario2005junior-star/Proyecto_Web_Elisava_Mario` (datos generales, ramas, pull requests, issues, README e historial de commits), tal como estaba el 30 de noviembre de 2026.
 - **Motivo:** Pedido del usuario: tener en el LOG todo lo que muestra la página de GitHub.
