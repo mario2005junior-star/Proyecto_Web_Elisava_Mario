@@ -2,6 +2,98 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-11-30 — Copia de la página de GitHub del repositorio
+- **Cambio:** Se guarda en el registro el contenido de la página pública del repositorio `mario2005junior-star/Proyecto_Web_Elisava_Mario` (datos generales, ramas, pull requests, issues, README e historial de commits), tal como estaba el 30 de noviembre de 2026.
+- **Motivo:** Pedido del usuario: tener en el LOG todo lo que muestra la página de GitHub.
+- **Datos generales:**
+  - Descripción: «Proyecto de web de Elisava».
+  - Visibilidad: público. Lenguaje principal: HTML. Rama principal: `main`.
+  - Creado: 28-10-2026. Último push: 25-11-2026. Última actualización: 24-11-2026.
+  - Estrellas: 0. Seguidores/observadores: 0. Forks: 0. Issues abiertas: 0.
+  - Licencia: ninguna. Web de proyecto (homepage): ninguna. Temas (topics): ninguno.
+  - Wiki e Issues: activadas. GitHub Pages: activado (la API no permite leer su estado desde esta sesión).
+- **Ramas:** `main`, `claude/adaptar-docs-ejercicio-ia`, `claude/eliminar-prueba-permisos`, `claude/pregunta-investigacion`, `claude/prueba-permisos`, `claude/registro-normas-log`.
+- **Pull requests (todas cerradas):**
+  - #7 Registra en LOG la pregunta de investigación, la descripción de la web y la revisión del Figma.
+  - #6 Confirma la pregunta de investigación en CONTEXT, INSTRUCTIONS y LOG.
+  - #5 Elimina el archivo de prueba de permisos.
+  - #4 Registra en LOG las normas de trabajo para Claude.
+  - #3 Registra la prueba con ChatGPT y actualiza el estado en LOG.
+  - #2 Adapta la documentación de definición al ejercicio Configurar la IA.
+  - #1 Prueba de permisos de escritura.
+- **Issues:** las mismas siete (#1 a #7), todas cerradas.
+- **Releases:** ninguna.
+- **README.md:** contiene solo el título «# Projecte-Inicial».
+- **Historial de commits (de más reciente a más antiguo):**
+  - `b0857b2` 2026-11-25 Claude: Wrapped 2025: las cifras suben desde 0 al entrar en pantalla
+  - `e9ab5f5` 2026-11-25 Claude: LOG: indicador comprobado en la web publicada
+  - `4a8bc02` 2026-11-25 Claude: LOG: indicador de posición subido a main
+  - `6d92f7d` 2026-11-25 Claude: Indicador de posición: apartado, bloque actual y bloques que quedan
+  - `2f99f6e` 2026-11-24 Claude: Salud y Conclusión: fuentes oficiales para la regla de 3 dB
+  - `a56521c` 2026-11-24 Claude: Quita las cifras del estudio de Kim y Han
+  - `2399bf0` 2026-11-24 Claude: CONTEXT: estado actual de la V1
+  - `5cc42fd` 2026-11-24 Claude: Ficha 1 del loop: describe todos los bloques de Datos y los números
+  - `ea536d1` 2026-11-24 Claude: Fichas del loop: quién decide y quién verifica
+  - `9d06370` 2026-11-24 Claude: LOG: nombre completo en el pie
+  - `cb24db2` 2026-11-24 Claude: Pone el nombre completo en el pie de la web
+  - `6b01b15` 2026-11-24 Claude: LOG: resumen del trabajo del 24 de noviembre y estado de subida
+  - `0f4e336` 2026-11-24 Claude: Añade la referencia visual: paleta, tipografía y captura
+  - `33c00c1` 2026-11-24 Claude: Quita Trabajo hecho en clase y marca los puntos de cierre
+  - `25d9f8e` 2026-11-24 Claude: Conclusión: texto personal sobre salud auditiva
+  - `39e075c` 2026-11-24 Claude: Conclusión: datos de escucha y cálculo de dB
+  - `0f7fe6b` 2026-11-24 Claude: Define qué cuenta cada punto de la gráfica de evolución
+  - `2074ac6` 2026-11-24 Claude: Marca revisión visual y accesibilidad como hecha en INSTRUCTIONS
+  - `bd322b6` 2026-11-24 Claude: Datos: barras y números se construyen al entrar en pantalla
+  - `db90836` 2026-11-24 Claude: Oculta los textos de Qué me llevo en la web (siguen en el HTML)
+  - `1c75ec4` 2026-11-24 Claude: Referentes: lo que me llevo de cada uno, según las notas de Figma
+  - `558de2f` 2026-11-24 Claude: Añade capturas de los referentes y quita descripciones no verificadas
+  - `593620f` 2026-11-24 Claude: Añade los ocho referentes con enlace y lo que aporta cada uno
+  - `788b1b4` 2026-11-24 Claude: Quita el apartado Otros archivos de Datos
+  - `596fb57` 2026-11-24 Claude: Añade aviso y enlace H.870 a la sección Salud
+  - `04b7948` 2026-11-24 Claude: Añade fuentes con enlaces oficiales a la sección Salud
+  - `8012895` 2026-11-24 Claude: Añade el contenido informativo de la sección Salud
+  - `77777bb` 2026-11-24 Claude: Mejora el contraste de textos pequeños para cumplir 4,5:1
+  - `fb6867a` 2026-11-24 Claude: Pone al día CONTEXT e INSTRUCTIONS y registra una vuelta completa en LOG
+  - `4014436` 2026-11-24 Claude: Construye las barras de Detalle por mes al entrar y al cambiar de mes
+  - `d218759` 2026-11-24 Claude: Aclara la unidad de la gráfica de evolución: número de reproducciones
+  - `befde1d` 2026-11-24 Claude: Añade escala vertical a la gráfica de evolución
+  - `3189375` 2026-11-24 Claude: La gráfica de evolución se dibuja sola al entrar en pantalla
+  - `b137496` 2026-11-24 Claude: Fuerza la versión nueva de style.css y script.js para evitar la caché
+  - `2949bba` 2026-11-24 Claude: Corrige el relleno de las barras: pista y relleno como bloques
+  - `1f991ae` 2026-11-24 Claude: Añade las fichas del loop y el proceso para repetirlo
+  - `63c0245` 2026-11-23 Claude: Registra en LOG el estado de la web: publicación, loops y pendientes
+  - `41234dc` 2026-11-23 Claude: Corrige el umbral del loop de Historial para que las barras crezcan
+  - `e404919` 2026-11-23 Claude: Añade dos loops de scroll: barras de Historial y gráfica de evolución
+  - `f40a032` 2026-11-23 Claude: Construye la web V1 con las secciones de la memoria y los datos de Spotify
+  - `1eaadc4` 2026-11-20 Claude: Registra en LOG la sesión de memoria en Figma (referentes, datos, navegación y secciones)
+  - `6345bf4` 2026-11-18 Claude: Sube al principio de LOG la entrada de la adaptación de la web
+  - `4e62605` 2026-11-18 Claude: Registra en LOG la adaptación de la web a la plantilla de Figma
+  - `41599a2` 2026-11-17 Claude: Registra en LOG la regla de subida: todo a main
+  - `fc7ed6e` 2026-11-17 mario2005junior-star: Merge pull request #7 from mario2005junior-star/claude/pregunta-investigacion
+  - `2437eac` 2026-11-17 Claude: Registra en LOG la revisión del contenido del Figma de Spotify
+  - `023ece7` 2026-11-17 Claude: Registra en LOG la respuesta del asistente sobre el proyecto
+  - `32c3ae4` 2026-11-17 Claude: Registra en LOG la prueba de descripción del proyecto
+  - `9bc4f82` 2026-11-17 mario2005junior-star: Merge pull request #6 from mario2005junior-star/claude/pregunta-investigacion
+  - `25c4e53` 2026-11-17 Claude: Confirma la pregunta de investigación en CONTEXT, INSTRUCTIONS y LOG
+  - `d061615` 2026-11-17 mario2005junior-star: Merge pull request #5 from mario2005junior-star/claude/eliminar-prueba-permisos
+  - `57c37df` 2026-11-17 Claude: Elimina el archivo de prueba de permisos
+  - `cde09f0` 2026-11-17 mario2005junior-star: Merge pull request #4 from mario2005junior-star/claude/registro-normas-log
+  - `722591b` 2026-11-17 Claude: Registra en LOG las normas de trabajo para Claude
+  - `05894e2` 2026-11-17 mario2005junior-star: Merge pull request #1 from mario2005junior-star/claude/prueba-permisos
+  - `481afe1` 2026-11-17 mario2005junior-star: Merge pull request #3 from mario2005junior-star/claude/adaptar-docs-ejercicio-ia
+  - `26a0219` 2026-11-17 Claude: Registra la prueba con ChatGPT y actualiza el estado en LOG
+  - `6a8131c` 2026-11-17 mario2005junior-star: Merge pull request #2 from mario2005junior-star/claude/adaptar-docs-ejercicio-ia
+  - `036f97f` 2026-11-17 Claude: Adapta la documentación de definición al ejercicio Configurar la IA
+  - `f0c1246` 2026-11-17 Claude: Prueba de permisos de escritura
+  - `714dfe4` 2026-11-10 mario2005junior-star: Update project goals with completed and pending tasks
+  - `abd20dd` 2026-11-10 mario2005junior-star: Mark web theme and purpose definition as complete
+  - `67145e5` 2026-11-10 mario2005junior-star: Add explanation requirement before code implementation
+  - `b7f6424` 2026-11-10 mario2005junior-star: Revise project context with confirmed details
+  - `9c602b6` 2026-11-04 mario2005junior-star: Add files via upload
+  - `1f65125` 2026-10-28 mario2005junior-star: subir archivos
+- **Archivos afectados:** `project-definition/LOG.md`.
+- **Estado:** subido a `main`.
+
 ## 2026-11-25 — Cifras de Wrapped 2025 animadas
 - **Cambio:** Las once cifras de «Wrapped 2025 en cifras» suben desde 0 al entrar en pantalla, igual que el resto de Datos.
 - **Verificado:** En Chromium, las cifras pasan de valores intermedios a los finales (571 y 1264 en la primera y segunda tarjeta). Sound Capsule ya animaba sus barras y horas; se comprobó sin cambios.
