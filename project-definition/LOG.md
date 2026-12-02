@@ -2,6 +2,22 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-02 — Vista previa «Web final»: tipografía, contenido e interacciones
+- **Cambio:** La vista previa de la web final (artefacto de claude.ai, no está en el repositorio) recibe estos cambios:
+  - **Tipografía:** BBH Bartle para titulares, cifras, logo, menú, botones y nombres de artistas; IBM Plex Serif para el texto. Orbitron queda sin uso. Kola y Rowan no se usan. Las fuentes van en la carpeta `fonts/` de la vista previa, con licencias OFL y FFL.
+  - **Contenido:** títulos y textos reducidos a frases de una o dos líneas. Se quitan las pantallas Podcasts y búsquedas, Sound Capsule y publicidad, Evidencia y fuentes oficiales, y la pantalla de la cifra protagonista. La web pasa de 16 a 12 pantallas.
+  - **Niveles de sonido:** tabla de 80 a 95 dB con los tiempos de la fórmula de la guía. Cada nivel se liga a un artista por orden de minutos totales, con su color de la paleta. El nombre aparece en una pastilla de ese color.
+  - **Horas al mes:** los nombres flotantes se colocan encima de cada barra como círculos, con el artista principal de ese mes. Al pasar el ratón por un círculo aparece el nombre. El botón «Liberar oídos» devuelve los nombres a flotar, y se mueven solos por la pantalla.
+  - **Formularios:** el texto de los campos se ve también con el modo oscuro del navegador.
+- **Motivo:** Revisión de la web de referencia (mentrerespirem.com): menos información, mejor tipografía, relación entre niveles de sonido y artistas, y más movimiento y lectura sencilla.
+- **Verificado:** Los minutos por artista se calculan con código a partir del historial de Spotify. No se ha probado en un navegador.
+- **Archivos afectados:** `project-definition/LOG.md`. No hay cambios en `index.html`, `style.css` ni `script.js`.
+- **Estado:** pendiente de que el usuario revise la vista previa.
+  - Pendiente: poner la información de salud auditiva antes en la web, para que tenga más peso.
+  - Pendiente: la música de cada artista. Hay que elegir entre el reproductor oficial de Spotify (con los enlaces de cada artista) o audios propios.
+  - Pendiente: el párrafo de la fórmula de la gráfica de dB sigue largo.
+  - Pendiente: las tarjetas de Wrapped son provisionales, y las horas mensuales de «Horas al mes» son de ejemplo.
+
 ## 2026-11-30 — Vista previa «Web final»: datos al pasar el ratón y movimiento
 - **Cambio:** La vista previa de la web final (artefacto de claude.ai, no está en el repositorio) suma información al pasar el ratón y más movimiento:
   - En la gráfica de evolución, al pasar por un mes aparecen una guía vertical y, para cada artista, sus reproducciones y sus minutos de ese mes.
