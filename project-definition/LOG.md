@@ -2,6 +2,11 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-02 — Decisiones de estilo: referencia y tipografía
+- **Referencia:** la web de referencia es mentrerespirem.com. Se toma de ella: textos cortos, una idea por pantalla, información extra en «Más información», datos que aparecen al pasar el ratón o al hacer clic, carrusel de datos con «Anterior» y «Siguiente», y control de sonido.
+- **Tipografía:** se quiere una letra parecida a la de «32nd Mondial d’Impro poster series», de Bolid System. Como esa fuente exige licencia de pago para usarla en web, se elige BBH Bartle (licencia OFL, gratuita).
+- **Estado:** la referencia de estilo está aplicada parcialmente (textos cortos y pantallas reducidas). Falta aplicar la información en «Más información» y el carrusel de datos.
+
 ## 2026-12-02 — Vista previa «Web final»: tipografía, contenido e interacciones
 - **Cambio:** La vista previa de la web final (artefacto de claude.ai, no está en el repositorio) recibe estos cambios:
   - **Tipografía:** BBH Bartle para titulares, cifras, logo, menú, botones y nombres de artistas; IBM Plex Serif para el texto. Orbitron queda sin uso. Kola y Rowan no se usan. Las fuentes van en la carpeta `fonts/` de la vista previa, con licencias OFL y FFL.
