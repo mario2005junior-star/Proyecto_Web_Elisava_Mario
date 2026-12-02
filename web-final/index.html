@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web final · vista previa</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--crema:#EBE9E1;--rojo:#E43D12;--rosa:#D6536D;--rosa-claro:#FFA2B6;--amarillo:#EFB11D;--tinta:#2a1206;--rojo-texto:#B92E0E;--gris:#6B6259;--blanco:#fff;--verde:#7BAE3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;line-height:1.5}
+header{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--blanco);border-bottom:0;z-index:10}
+.logo{font-weight:700;font-size:20px}
+.burger{background:none;border:0;width:48px;height:48px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.burger span{display:block;height:2px;background:var(--tinta)}
+.burger:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+main{padding:112px 96px 140px;min-height:100vh}
+.pantalla{display:none;max-width:1248px;margin:0 auto}
+.pantalla.activa{display:block;animation:entra .5s ease-out both}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:72px;line-height:1.02;color:var(--rojo);margin:0 0 24px;letter-spacing:-.02em}
+h2{font-size:48px;margin:0 0 16px;line-height:1.1}
+h3{font-size:24px;margin:0 0 8px}
+p{margin:0 0 16px;max-width:880px}
+.cifra{font-size:260px;font-weight:700;color:var(--rojo);line-height:1;margin:24px 0 0}
+.caja{background:var(--blanco);border-radius:12px;padding:28px;margin-top:24px}
+.nota{color:var(--gris);font-size:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.boton{display:inline-block;background:var(--rojo);color:var(--blanco);border:0;border-radius:32px;padding:16px 32px;font-size:20px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:16px}
+.boton:hover{background:var(--rosa)}
+.boton:disabled{background:#D9D5CC;color:var(--gris);cursor:not-allowed}
+.barra-h{height:28px;background:var(--rosa);border-radius:14px;margin:10px 0;transition:width .6s ease-out}
+.barra-h.rojo{background:var(--rojo)}
+.mes{display:flex;align-items:end;gap:10px;height:320px;margin-top:24px}
+.mes div{flex:1;background:var(--rosa);border-radius:6px 6px 0 0;position:relative;transition:height .6s ease-out}
+.mes div:hover{background:var(--rojo)}
+.mes div span{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-size:13px;color:var(--gris)}
+.leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.leyenda span{display:flex;align-items:center;gap:8px;font-size:18px}
+.leyenda i{width:16px;height:16px;border-radius:8px;display:inline-block}
+svg text{font-family:inherit}
+svg path{transition:opacity .25s}
+.linea-grafica:hover{stroke-width:6}
+input[type=range]{width:100%;accent-color:var(--rojo);height:32px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=number],select{font:inherit;padding:12px 14px;border:2px solid var(--tinta);border-radius:8px;width:100%;background:var(--blanco)}
+.medidor{height:44px;border-radius:22px;background:linear-gradient(90deg,var(--verde),var(--amarillo),var(--rojo));position:relative;margin:24px 0 8px}
+.marcador{position:absolute;top:-10px;width:8px;height:64px;background:var(--tinta);border-radius:4px;transform:translateX(-50%);transition:left .4s}
+.etiquetas{display:flex;justify-content:space-between;color:var(--gris);font-size:18px}
+details{background:var(--blanco);border-radius:12px;padding:20px 28px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:22px}
+table{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:12px;overflow:hidden}
+td,th{padding:18px 24px;text-align:left;border-bottom:1px solid #D9D5CC;font-size:22px}
+tr:hover td{background:#f6f3ec}
+nav.pie{position:fixed;bottom:0;left:0;right:0;height:64px;background:var(--blanco);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:10}
+nav.pie button{background:none;border:0;font:inherit;font-size:18px;cursor:pointer;color:var(--tinta);padding:12px}
+nav.pie button:disabled{color:#B5ADA3;cursor:default}
+.indicador{font-size:18px;color:var(--gris)}
+.menu{display:none;position:fixed;top:72px;right:24px;width:min(420px,calc(100vw - 48px));background:var(--blanco);border-radius:12px;padding:24px;z-index:20;box-shadow:0 8px 24px rgba(42,18,6,.15)}
+.menu.abierto{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;font-size:22px;font-weight:600;padding:12px 0;cursor:pointer;color:var(--tinta)}
+.menu button:hover{color:var(--rojo)}
+.menu button[aria-current=true]{color:var(--rojo)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width: 900px){main{padding:104px 24px 160px}.grid2,.grid3{grid-template-columns:1fr}h1{font-size:44px}h2{font-size:32px}.cifra{font-size:150px}}
+/* Entrada escalonada de cada bloque de la pantalla activa */
+.pantalla.activa > *{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
+.pantalla.activa > *:nth-child(2){animation-delay:.08s}
+.pantalla.activa > *:nth-child(3){animation-delay:.16s}
+.pantalla.activa > *:nth-child(4){animation-delay:.24s}
+.pantalla.activa > *:nth-child(5){animation-delay:.32s}
+.pantalla.activa > *:nth-child(n+6){animation-delay:.4s}
+@keyframes sube{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+/* Barras que crecen al entrar */
+.pantalla.activa .barra-h{animation:crece .9s ease-out .3s both;transform-origin:left}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pantalla.activa .mes div{animation:crecey .8s ease-out both;transform-origin:bottom}
+@keyframes crecey{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* Tarjetas que se elevan al pasar el raton */
+.caja{transition:transform .25s ease, box-shadow .25s ease}
+.caja:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(42,18,6,.18)}
+/* Pantallas de color solido, como en Wrapped */
+body{transition:background-color .6s ease, color .6s ease}
+body[data-tono=rojo]{background:var(--rojo);color:var(--blanco)}
+body[data-tono=rojo] .cifra{color:var(--blanco)}
+body[data-tono=rojo] .nota{color:#fde3d9}
+body[data-tono=rojo] h1,body[data-tono=rojo] h2{color:var(--blanco)}
+body[data-tono=rojo] .caja{background:var(--rosa)}
+body[data-tono=amarillo]{background:var(--amarillo)}
+body[data-tono=amarillo] .caja{background:var(--crema)}
+body[data-tono=amarillo] .cifra{color:var(--tinta)}
+@media (prefers-reduced-motion: reduce){.pantalla.activa > *,.pantalla.activa .barra-h,.pantalla.activa .mes div,.caja:hover{animation:none!important;transform:none!important}}
+/* Fondo con rejilla y objetos que siguen al raton */
+#fondo{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(42,18,6,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,18,6,.07) 1px,transparent 1px);background-size:96px 96px;background-position:center}
+.blob{position:absolute;border-radius:50%;opacity:.5;transition:transform .35s ease-out}
+.b1{width:200px;height:200px;background:var(--rosa-claro);left:-90px;top:22%}
+.b2{width:140px;height:140px;background:var(--amarillo);right:-60px;top:62%}
+.b3{width:90px;height:90px;background:var(--rojo);right:24px;top:14%;opacity:.35}
+main,header,nav.pie{position:relative;z-index:1}
+header,nav.pie{z-index:10}
+/* Cursor circular que sigue al raton (solo con raton) */
+#cursor{display:none;position:fixed;left:-10px;top:-10px;width:20px;height:20px;border:2px solid var(--tinta);border-radius:50%;pointer-events:none;z-index:50;transition:width .2s,height .2s,left .2s,top .2s,background .2s}
+#cursor.activo{width:44px;height:44px;left:-22px;top:-22px;background:rgba(228,61,18,.15);border-color:var(--rojo)}
+body.con-cursor #cursor{display:block}
+body.con-cursor main *:not(input):not(select){cursor:none}
+/* Lectura de coordenadas y hora */
+#coords{display:none;position:fixed;left:24px;bottom:76px;font-family:monospace;font-size:14px;color:var(--gris);z-index:9;pointer-events:none}
+body.con-cursor #coords{display:block}
+@media (prefers-reduced-motion: reduce){.blob{transition:none}}
+@media (max-width: 1280px){.blob{display:none}}
+/* Sin rectangulos: el contenido va directo sobre el fondo */
+.caja,table,details{background:none!important;box-shadow:none!important;padding:8px 0!important;transform:none!important}
+td,th{border-bottom-color:#D9D5CC}
+.caja:hover{transform:none!important;box-shadow:none!important}
+#fondo{background-image:none!important}
+#coords{display:none!important}
+/* Artistas que flotan por el fondo */
+.emo{position:absolute;padding:8px 18px;border-radius:999px;background:var(--blanco);color:var(--tinta);font-weight:600;font-size:18px;white-space:nowrap;box-shadow:0 4px 12px rgba(42,18,6,.12);animation:flota 9s ease-in-out infinite alternate;transition:transform .4s ease-out,left .9s ease,top .9s ease}
+.emo.rojo{background:var(--rojo);color:var(--blanco)}
+.emo.amarillo{background:var(--amarillo)}
+.emo.rosa{background:var(--rosa-claro)}
+@keyframes flota{from{margin-top:-10px}to{margin-top:14px}}
+@media (prefers-reduced-motion: reduce){.emo{animation:none}}
+/* Texto más legible */
+body{font-size:22px;line-height:1.6}
+p,li,td,th,summary,label{font-weight:500}
+label{font-size:22px}
+.nota{color:#4a3d33;font-size:20px}
+body[data-tono=rojo] .nota{color:#fff3ee}
+h2{letter-spacing:-.01em}
+/* Artistas en el fondo: menos protagonismo y avatar con inicial */
+.emo{opacity:.6;font-size:16px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--tinta);color:var(--blanco);font-size:14px;margin-right:8px;font-weight:700}
+/* Tooltips y guías */
+.tip{position:fixed;pointer-events:none;background:var(--tinta);color:var(--blanco);padding:12px 16px;border-radius:10px;font-size:18px;line-height:1.45;z-index:40;opacity:0;transition:opacity .15s;max-width:340px}
+.tip.visible{opacity:1}
+.hit{fill:transparent;cursor:crosshair}
+.guia{stroke:var(--tinta);stroke-opacity:.35;stroke-dasharray:4 4;opacity:0;transition:opacity .15s}
+.guia.visible{opacity:1}
+/* Las líneas se dibujan al entrar */
+.pantalla.activa svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja 1.8s ease-out .3s forwards}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+/* Puntos que laten en el último mes */
+.punto{transform-box:fill-box;transform-origin:center;animation:latido 2s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.8)}}
+.mes div{cursor:pointer}
+@media (prefers-reduced-motion: reduce){.pantalla.activa svg path,.punto{animation:none!important;stroke-dashoffset:0}}
+/* Tipografías: BBH Bartle para títulos cifras, Orbitron para etiquetas y botones, IBM Plex Serif para el texto */
+h1,h2,h3,.cifra{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;letter-spacing:0}
+.logo,.indicador,.menu button,nav.pie button,.boton,.emo,.avatar{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400}
+/* Campos de formulario: texto oscuro sobre fondo blanco, también con modo oscuro del navegador */
+input,select,option{color:var(--tinta);background-color:var(--blanco);color-scheme:light;-webkit-text-fill-color:var(--tinta)}
+/* Tabla de niveles: cada fila con un punto de color y un artista propio */
+.tabla-db .fila{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #D9D5CC;flex-wrap:wrap}
+.tabla-db .punto-dB{width:22px;height:22px;border-radius:50%;flex:0 0 22px}
+.tabla-db .db{font-family:"BBH Bartle",Impact,sans-serif;font-size:40px;width:200px}
+.tabla-db .tiempo{font-size:22px;width:220px}
+.tabla-db .artista{font-size:22px;font-weight:600;flex:1}
+.tabla-db .artista > span:last-child{font-weight:400;font-size:18px;opacity:.9}
+.tabla-db .pastilla{display:inline-block;padding:8px 18px;border-radius:999px;font-weight:600;font-size:20px;margin-right:6px}
+@media (max-width: 900px){.tabla-db .db,.tabla-db .tiempo{width:auto}}
+.emo.circulo{pointer-events:auto;cursor:pointer;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:15px}
+.emo.circulo .avatar{margin:0;width:34px;height:34px;background:transparent;color:inherit;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="fondo" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="coords" aria-hidden="true"></div>
+<header>
+  <span class="logo">Mi música, mi oído</span>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Secciones">
+  <button data-ir="0">Portada</button>
+  <button data-ir="1">Datos de Spotify</button>
+  <button data-ir="5">Salud auditiva</button>
+  <button data-ir="8">Comparativa y conclusión</button>
+  <button data-ir="10">Calculadora</button>
+</nav>
+
+<main id="main">
+
+<section class="pantalla" aria-label="Portada">
+  <h1>Mi música, mi oído</h1>
+  <p>Cuánto escucho y cómo afecta a mi oído.</p>
+  <button class="boton" data-siguiente>Empezar</button>
+  <ol style="margin-top:40px;font-size:24px;line-height:2">
+    <li>Datos de Spotify</li><li>Salud auditiva</li><li>Comparativa</li><li>Conclusión</li><li>Calculadora (página aparte)</li>
+  </ol>
+</section>
+
+
+<section class="pantalla" aria-label="Historial">
+  <h2>Horas al mes</h2>
+  <p>Pasa el ratón por cada mes.</p>
+  <div class="caja"><div class="mes" id="historial"></div></div>
+  <button class="boton" id="liberar" hidden>Liberar oídos</button>
+</section>
+
+<section class="pantalla" aria-label="Detalle por mes">
+  <h2>Mes a mes</h2>
+  <p>Elige un mes.</p>
+  <label for="selMes">Mes</label>
+  <select id="selMes"></select>
+  <div class="caja" id="ranking"></div>
+</section>
+
+<section class="pantalla" aria-label="Evolución de artistas">
+  <h2>Mis artistas</h2>
+  <p>Una línea por artista.</p>
+  <div class="caja"><svg id="evolucion" viewBox="0 0 800 340" width="100%" role="img" aria-label="Gráfica de evolución mensual de seis artistas"></svg></div>
+  <div class="leyenda" id="leyenda"></div>
+</section>
+
+
+<section class="pantalla" aria-label="Wrapped 2025">
+  <h2>2025 en cifras</h2>
+  <div class="grid3">
+    <div class="caja"><p class="cifra" style="font-size:120px;margin:0" data-contar>571</p><p>Reproducciones.</p></div>
+    <div class="caja"><p class="cifra" style="font-size:120px;margin:0" data-contar>1264</p><p>Minutos.</p></div>
+    <div class="caja"><p class="cifra" style="font-size:120px;margin:0">—</p><p>Pendiente.</p></div>
+  </div>
+</section>
+
+
+<section class="pantalla" aria-label="Gráfico de dB y tiempo">
+  <h2>Volumen y tiempo</h2>
+  <p>La línea muestra el tiempo diario recomendado según el nivel de sonido, con la fórmula de la guía OMS/UIT: T = 40 / 2^((L−80)/3). Cada 3 dB más, el tiempo seguro se reduce a la mitad.</p>
+  <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido"></svg></div>
+</section>
+
+<section class="pantalla" aria-label="Tiempos orientativos">
+  <h2>Nivel y tiempo</h2>
+  <p>Valores orientativos, no un diagnóstico.</p>
+  <div id="tablaDb" class="tabla-db" role="table" aria-label="Tiempos orientativos por nivel de sonido"></div>
+</section>
+
+<section class="pantalla" aria-label="Señales de alarma">
+  <h2>Señales de alarma</h2>
+  <p class="nota">Cuándo consultarlo.</p>
+  <details><summary>Zumbido</summary><p>Consulta si dura horas.</p></details>
+  <details><summary>Oídos tapados</summary><p>Consulta si dura días.</p></details>
+  <details><summary>Cuesta entender</summary><p>Consulta si pasa a menudo.</p></details>
+  <details><summary>Subir el volumen</summary><p>Baja el volumen.</p></details>
+</section>
+
+
+<section class="pantalla" aria-label="Comparativa">
+  <h2>Mis horas</h2>
+  <p>Mueve el control.</p>
+  <label for="horasDia">Horas de escucha al día: <output id="horasOut">2</output> h</label>
+  <input type="range" id="horasDia" min="0" max="8" step="0.5" value="2">
+  <div class="grid2">
+    <div class="caja"><h3>Mis horas</h3><div class="barra-h rojo" id="barraMis"></div><p class="nota" id="notaMis"></p></div>
+    <div class="caja"><h3>Límite de la guía</h3><div class="barra-h" style="background:var(--amarillo);width:100%"></div><p class="nota">40 h semanales a 80 dB(A)</p></div>
+  </div>
+</section>
+
+<section class="pantalla" aria-label="Conclusión">
+  <h2>Mi conclusión</h2>
+  <div class="medidor" aria-hidden="true"><div class="marcador" id="marcadorConc" style="left:30%"></div></div>
+  <div class="etiquetas"><span>Seguro</span><span>Riesgo alto</span></div>
+  <div class="caja"><p>Pendiente de redactar.</p></div>
+</section>
+
+<section class="pantalla" aria-label="Calculadora formulario">
+  <h2>Calcula tu riesgo</h2>
+  <p>Tus datos no se guardan.</p>
+  <label for="horasSem">Horas de escucha por semana</label>
+  <input type="number" id="horasSem" min="0" max="168" step="0.5" value="20">
+  <p class="nota">En Spotify.</p>
+  <label for="volumen">Volumen aproximado (dB)</label>
+  <input type="range" id="volumen" min="70" max="100" step="1" value="80">
+  <p class="nota">Volumen: <output id="volOut">80</output> dB(A)</p>
+  <label for="auriculares">Auriculares</label>
+  <select id="auriculares"><option>Intrauriculares</option><option>Diadema</option><option>Altavoz</option></select>
+  <p class="nota">Pendiente.</p>
+  <button class="boton" data-ir-calc>Calcular</button>
+</section>
+
+<section class="pantalla" aria-label="Resultado">
+  <h2>Tu resultado</h2>
+  <div class="medidor"><div class="marcador" id="marcadorRes" style="left:50%"></div></div>
+  <div class="etiquetas"><span>Seguro</span><span>Riesgo alto</span></div>
+  <div class="caja"><p id="fraseRes"></p><p class="nota" id="detalleRes"></p></div>
+  <button class="boton" id="descarga" disabled title="Pendiente en la versión final">Descargar mi resultado (imagen)</button>
+  <p class="nota">Próximamente.</p>
+</section>
+
+</main>
+
+<nav class="pie" aria-label="Navegación">
+  <button id="anterior">← Anterior</button>
+  <span class="indicador" id="indicador"></span>
+  <button id="siguiente">Siguiente →</button>
+</nav>
+
+<script>
+const PANTALLAS = 12;
+const SECCIONES = ["Portada","Datos","Datos","Datos","Datos","Salud","Salud","Salud","Comparativa","Comparativa","Calculadora","Calculadora"];
+const pantallas = [...document.querySelectorAll('.pantalla')];
+let actual = 0;
+function ir(i){
+  actual = Math.max(0, Math.min(PANTALLAS - 1, i));
+  pantallas.forEach((p, k) => p.classList.toggle('activa', k === actual));
+  document.getElementById('anterior').disabled = actual === 0;
+  document.getElementById('siguiente').disabled = actual === PANTALLAS - 1;
+  document.getElementById('indicador').textContent = SECCIONES[actual] + " · " + (actual + 1) + " de " + PANTALLAS;
+  window.scrollTo({top:0});
+  document.body.dataset.tono = TONOS[actual] || '';
+  if (window.colocaEmos) requestAnimationFrame(window.colocaEmos);
+  if (window.barrasHistorial) window.barrasHistorial(actual);
+  document.querySelectorAll('.pantalla.activa .cifra').forEach(c => contar(c));
+  document.getElementById('menu').classList.remove('abierto');
+  document.getElementById('burger').setAttribute('aria-expanded','false');
+}
+document.getElementById('anterior').onclick = () => ir(actual - 1);
+document.getElementById('siguiente').onclick = () => ir(actual + 1);
+document.querySelectorAll('[data-siguiente]').forEach(b => b.onclick = () => ir(actual + 1));
+document.querySelectorAll('[data-ir-calc]').forEach(b => b.onclick = () => { ir(11); calcular(); });
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(+b.dataset.ir));
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  if (e.key === 'ArrowRight') ir(actual + 1);
+  if (e.key === 'ArrowLeft') ir(actual - 1);
+});
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.onclick = () => { const abre = !menu.classList.contains('abierto'); menu.classList.toggle('abierto', abre); burger.setAttribute('aria-expanded', String(abre)); };
+
+// Minutos y reproducciones por artista y mes (calculados del historial de Spotify)
+const MINUTOS = {"Young Miko": {"2025-10": [0.0, 0], "2025-11": [1978.7, 745], "2025-12": [795.1, 315], "2026-01": [557.4, 220], "2026-02": [380.3, 149], "2026-03": [249.2, 111], "2026-04": [124.0, 82], "2026-05": [95.8, 49], "2026-06": [575.3, 270], "2026-07": [516.0, 224], "2026-08": [40.5, 16], "2026-09": [94.0, 39], "2026-10": [87.7, 44]}, "Eladio Carrion": {"2025-10": [3.6, 3], "2025-11": [34.0, 25], "2025-12": [216.8, 88], "2026-01": [68.5, 32], "2026-02": [165.6, 83], "2026-03": [368.9, 158], "2026-04": [134.6, 73], "2026-05": [1934.4, 739], "2026-06": [411.2, 159], "2026-07": [196.8, 104], "2026-08": [5.0, 15], "2026-09": [78.5, 29], "2026-10": [164.3, 60]}, "CA7RIEL & Paco Amoroso": {"2025-10": [387.6, 148], "2025-11": [1003.5, 407], "2025-12": [544.9, 226], "2026-01": [329.3, 144], "2026-02": [178.9, 67], "2026-03": [40.0, 15], "2026-04": [32.7, 22], "2026-05": [14.6, 39], "2026-06": [4.6, 15], "2026-07": [2.7, 7], "2026-08": [0.1, 3], "2026-09": [14.5, 9], "2026-10": [0.0, 0]}, "Trueno": {"2025-10": [6.2, 3], "2025-11": [46.9, 27], "2025-12": [30.3, 17], "2026-01": [34.1, 16], "2026-02": [27.3, 10], "2026-03": [49.6, 20], "2026-04": [580.8, 272], "2026-05": [718.2, 348], "2026-06": [257.2, 127], "2026-07": [179.9, 97], "2026-08": [12.8, 13], "2026-09": [48.6, 25], "2026-10": [145.5, 59]}, "YSY A": {"2025-10": [84.6, 31], "2025-11": [1062.7, 380], "2025-12": [546.4, 208], "2026-01": [271.1, 108], "2026-02": [215.8, 77], "2026-03": [93.4, 34], "2026-04": [74.2, 40], "2026-05": [36.4, 19], "2026-06": [23.6, 8], "2026-07": [30.6, 12], "2026-08": [44.8, 19], "2026-09": [32.5, 14], "2026-10": [92.4, 46]}, "Lucho RK": {"2025-10": [0.0, 0], "2025-11": [0.0, 0], "2025-12": [312.6, 120], "2026-01": [153.6, 56], "2026-02": [215.1, 85], "2026-03": [92.1, 40], "2026-04": [15.1, 11], "2026-05": [15.2, 6], "2026-06": [3.1, 1], "2026-07": [5.7, 2], "2026-08": [0.0, 0], "2026-09": [3.1, 1], "2026-10": [532.1, 286]}};
+const MKEYS = ["2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
+// Historial (valores de ejemplo)
+const meses = ["oct 25","nov 25","dic 25","ene 26","feb 26","mar 26","abr 26","may 26","jun 26","jul 26","ago 26","sep 26","oct 26"];
+const horasEj = [40,120,80,160,110,220,190,260,150,180,90,130,70];
+const hist = document.getElementById('historial');
+meses.forEach((m, i) => { const d = document.createElement('div'); d.style.height = horasEj[i] + 'px'; d.title = m + ': ' + horasEj[i] + ' h (ejemplo)'; d.innerHTML = '<span>' + m + '</span>'; hist.appendChild(d); });
+
+// Datos reales de evolución de artistas
+const EVOLUCION = {
+  "Young Miko":[0,745,315,220,149,111,82,49,270,224,16,39,44],
+  "Eladio Carrion":[3,25,88,32,83,158,73,739,159,104,15,29,60],
+  "CA7RIEL & Paco Amoroso":[148,407,226,144,67,15,22,39,15,7,3,9,0],
+  "Trueno":[3,27,17,16,10,20,272,348,127,97,13,25,59],
+  "YSY A":[31,380,208,108,77,34,40,19,8,12,19,14,46],
+  "Lucho RK":[0,0,120,56,85,40,11,6,1,2,0,1,286]
+};
+const COLORES = ["#E43D12","#2a1206","#D6536D","#EFB11D","#8a8178","#FFA2B6"];
+const NS = "http://www.w3.org/2000/svg";
+const L=50, R=780, TP=20, B=290, MAX=750;
+const xs = i => L + i*(R-L)/12, ys = v => B - v/MAX*(B-TP);
+const svgEv = document.getElementById('evolucion');
+[0,250,500,750].forEach(v => { svgEv.insertAdjacentHTML('beforeend', `<line x1="${L}" x2="${R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#2a1206" stroke-opacity=".2"/><text x="8" y="${ys(v)+5}" font-size="14" fill="#6B6259">${v}</text>`); });
+meses.forEach((m,i) => svgEv.insertAdjacentHTML('beforeend', `<text x="${xs(i)-18}" y="318" font-size="12" fill="#6B6259">${m}</text>`));
+const leyenda = document.getElementById('leyenda');
+Object.entries(EVOLUCION).forEach(([nombre, vals], k) => {
+  const d = vals.map((v,i) => (i?'L':'M') + xs(i).toFixed(1) + ' ' + ys(v).toFixed(1)).join(' ');
+  svgEv.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${d}" fill="none" stroke="${COLORES[k]}" stroke-width="3" stroke-linejoin="round"><title>${nombre}</title></path>`);
+  leyenda.insertAdjacentHTML('beforeend', `<span><i style="background:${COLORES[k]}"></i>${nombre}</span>`);
+});
+
+// Detalle por mes
+const sel = document.getElementById('selMes');
+meses.forEach((m, i) => sel.insertAdjacentHTML('beforeend', `<option value="${i}" ${i===12?'selected':''}>${m}</option>`));
+function pintaRanking(){
+  const i = +sel.value; const r = document.getElementById('ranking');
+  const orden = Object.entries(EVOLUCION).sort((a,b) => b[1][i]-a[1][i]);
+  const max = Math.max(...orden.map(o => o[1][i]), 1);
+  r.innerHTML = '<h3>Artistas de ' + meses[i] + '</h3>' + orden.map(([n,v]) => `<p style="margin:8px 0"><strong>${n}</strong> · ${v[i]} reproducciones · ${Math.round(MINUTOS[n][MKEYS[i]][0]).toLocaleString('es-ES')} min</p><div class="barra-h" style="width:${Math.max(3, v[i]/max*100)}%"></div>`).join('');
+}
+sel.onchange = pintaRanking; pintaRanking();
+
+// Gráfica dB y tiempo (fórmula de la guía)
+const svgDb = document.getElementById('dbgrafica');
+const pxL = l => 50 + (l-80)/20*740, pyT = t => 290 - Math.min(t,40)/40*260;
+[0,10,20,30,40].forEach(h => svgDb.insertAdjacentHTML('beforeend', `<line x1="50" x2="790" y1="${pyT(h)}" y2="${pyT(h)}" stroke="#2a1206" stroke-opacity=".2"/><text x="8" y="${pyT(h)+5}" font-size="14" fill="#6B6259">${h} h</text>`));
+[80,85,90,95,100].forEach(l => svgDb.insertAdjacentHTML('beforeend', `<text x="${pxL(l)-12}" y="318" font-size="14" fill="#6B6259">${l} dB</text>`));
+let dPath = '';
+for (let l=80; l<=100; l++){ const t = 40/Math.pow(2,(l-80)/3); dPath += (l===80?'M':'L') + pxL(l).toFixed(1) + ' ' + pyT(t).toFixed(1) + ' '; }
+svgDb.insertAdjacentHTML('beforeend', `<path d="${dPath}" fill="none" stroke="#E43D12" stroke-width="4"/><circle cx="${pxL(80)}" cy="${pyT(40)}" r="6" fill="#2a1206"/><text x="${pxL(80)+12}" y="${pyT(40)+4}" font-size="15" fill="#2a1206">80 dB: 40 h</text>`);
+
+// Comparativa
+const horasRange = document.getElementById('horasDia');
+function pintaComparativa(){
+  const h = +horasRange.value; document.getElementById('horasOut').textContent = h;
+  const limiteDia = 40/7; const pct = Math.min(100, h/limiteDia*100);
+  document.getElementById('barraMis').style.width = pct + '%';
+  document.getElementById('notaMis').textContent = h <= limiteDia
+    ? `Te quedan ${(limiteDia-h).toFixed(1)} h.`
+    : `Superas el límite en ${(h-limiteDia).toFixed(1)} h.`;
+}
+horasRange.oninput = pintaComparativa; pintaComparativa();
+
+// Calculadora (mismo criterio que la guía: horas semanales frente a T(L) = 40 / 2^((L−80)/3))
+const horasSem = document.getElementById('horasSem'), vol = document.getElementById('volumen');
+vol.oninput = () => document.getElementById('volOut').textContent = vol.value;
+function calcular(){
+  const h = Math.max(0, +horasSem.value || 0), l = +vol.value;
+  const limite = 40 / Math.pow(2, (l-80)/3);
+  const pct = h / limite * 100;
+  const pos = Math.min(100, Math.max(0, pct / 2));
+  document.getElementById('marcadorRes').style.left = pos + '%';
+  let frase, detalle;
+  if (pct < 60) { frase = "Por debajo del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A).`; }
+  else if (pct <= 100) { frase = "Cerca del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A).`; }
+  else { frase = "Por encima del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A). Baja el volumen.`; }
+  document.getElementById('fraseRes').textContent = frase;
+  document.getElementById('detalleRes').textContent = detalle;
+}
+horasSem.oninput = calcular; vol.oninput = calcular;
+const TONOS = { 1: 'rojo', 4: 'amarillo', 6: 'rojo' };
+const reduceMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function contar(el){
+  const fin = parseInt(el.textContent, 10);
+  if (isNaN(fin) || reduceMovimiento) return;
+  const t0 = performance.now(), dur = 1400;
+  (function paso(t){
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(fin * e);
+    if (k < 1) requestAnimationFrame(paso);
+  })(t0);
+}
+/* Cursor, coordenadas, hora y objetos del fondo que siguen al raton */
+(function(){
+  const cursor = document.getElementById('cursor'), coords = document.getElementById('coords');
+  const blobs = [...document.querySelectorAll('.blob')];
+  const fino = window.matchMedia('(pointer: fine)').matches && !reduceMovimiento;
+  if (!fino) return;
+  document.body.classList.add('con-cursor');
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  const pad = n => String(Math.round(n)).padStart(4, '0');
+  const reloj = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; coords.textContent = 'X ' + pad(mx) + ' · Y ' + pad(my) + ' · ' + reloj(); });
+  setInterval(() => { coords.textContent = 'X ' + pad(mx) + ' · Y ' + pad(my) + ' · ' + reloj(); }, 1000);
+  document.addEventListener('pointerover', e => cursor.classList.toggle('activo', !!e.target.closest('a,button,input,select,.caja,.barra-h,.mes div,summary')));
+  (function bucle(){
+    cx += (mx - cx) * 0.15; cy += (my - cy) * 0.15;
+    cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    blobs.forEach((b, i) => { const k = (i + 1) * 14; b.style.transform = 'translate(' + ((mx / innerWidth - 0.5) * k) + 'px,' + ((my / innerHeight - 0.5) * k) + 'px)'; });
+    requestAnimationFrame(bucle);
+  })();
+})();
+/* Artistas de tu historial flotando por el fondo, con parallax al mover el raton */
+(function(){
+  const nombres = Object.keys(EVOLUCION);
+  const fondoEl = document.getElementById('fondo');
+  const tonos = ['', 'rojo', 'amarillo', 'rosa'];
+  const emos = [];
+  for (let i = 0; i < 18; i++) {
+    const e = document.createElement('span');
+    e.className = 'emo ' + tonos[i % 4];
+    const nom = nombres[i % nombres.length];
+    const av = document.createElement('span');
+    av.className = 'avatar';
+    av.setAttribute('aria-hidden', 'true');
+    av.textContent = nom.charAt(0);
+    e.appendChild(av);
+    e.appendChild(document.createTextNode(nom));
+    e.style.animationDelay = (-((i * 1.7) % 9)) + 's';
+    e.dataset.d = (0.3 + ((i * 0.29) % 1)).toFixed(2);
+    fondoEl.appendChild(e);
+    emos.push(e);
+  }
+  /* Los artistas solo aparecen en zonas libres, fuera del texto de la pantalla activa */
+  function colocaEmos(){
+    const zona = document.querySelector('.pantalla.activa');
+    if (!zona) return;
+    const z = zona.getBoundingClientRect();
+    const zx0 = z.left - 60, zx1 = z.right + 60, zy0 = z.top - 60, zy1 = z.bottom + 60;
+    emos.forEach(e => {
+      if (e.dataset.asignado) return;
+      e.style.display = '';
+      let ok = false;
+      for (let t = 0; t < 60 && !ok; t++) {
+        e.style.left = (8 + Math.random() * (innerWidth - 260)) + 'px';
+        e.style.top = (96 + Math.random() * (innerHeight - 200)) + 'px';
+        const r = e.getBoundingClientRect();
+        const fueraDeZona = r.right < zx0 || r.left > zx1 || r.bottom < zy0 || r.top > zy1;
+        const dentroDeVentana = r.top > 80 && r.bottom < innerHeight - 70 && r.left > 0 && r.right < innerWidth;
+        ok = fueraDeZona && dentroDeVentana;
+      }
+      /* si no hay hueco libre, el nombre se queda visible: nunca desaparece */
+    });
+  }
+  window.colocaEmos = colocaEmos;
+  addEventListener('resize', colocaEmos);
+  /* Los nombres sueltos se mueven solos, cada pocos segundos, por donde quieran */
+  function driftEmos(){
+    emos.forEach(e => {
+      if (e.dataset.asignado) return;
+      const x = parseFloat(e.style.left) || 0, y = parseFloat(e.style.top) || 0;
+      const nx = Math.min(innerWidth - 160, Math.max(8, x + (Math.random() - 0.5) * 260));
+      const ny = Math.min(innerHeight - 90, Math.max(90, y + (Math.random() - 0.5) * 180));
+      e.style.left = nx + 'px';
+      e.style.top = ny + 'px';
+    });
+  }
+  setInterval(driftEmos, 2600);
+  /* Horas al mes: cada nombre se pone encima de una barra (su artista principal ese mes) y luego vuelve a flotar */
+  emos.forEach((e, i) => {
+    e.dataset.nombre = nombres[i % nombres.length];
+    e.addEventListener('pointerenter', ev => {
+      if (!e.dataset.asignado) return;
+      muestraTip('<b>' + e.dataset.asignado + '</b>', ev.clientX, ev.clientY);
+    });
+    e.addEventListener('pointerleave', ocultaTip);
+  });
+  let tBarras = null;
+  document.getElementById('liberar').addEventListener('click', soltaBarras);
+  function pintaNombre(e, nom){
+    e.innerHTML = '';
+    const av = document.createElement('span');
+    av.className = 'avatar'; av.setAttribute('aria-hidden', 'true'); av.textContent = nom.charAt(0);
+    e.appendChild(av);
+    e.appendChild(document.createTextNode(nom));
+  }
+  function artistaPrincipal(i){
+    let mejor = nombres[0], max = -1;
+    nombres.forEach(n => { const v = MINUTOS[n][MKEYS[i]][0]; if (v > max) { max = v; mejor = n; } });
+    return mejor;
+  }
+  function soltaBarras(){
+    document.getElementById('liberar').hidden = true;
+    if (!emos.some(e => e.dataset.asignado)) return;
+    emos.forEach(e => { if (e.dataset.asignado) { delete e.dataset.asignado; e.style.animation = ''; document.getElementById('fondo').appendChild(e); e.style.position = ''; e.style.zIndex = ''; e.classList.remove('circulo'); e.removeAttribute('title'); pintaNombre(e, e.dataset.nombre); } });
+    colocaEmos();
+  }
+  window.barrasHistorial = function(idx){
+    clearTimeout(tBarras);
+    if (idx !== 1 || reduceMovimiento) { soltaBarras(); return; }
+    tBarras = setTimeout(() => {
+      if (actual !== 1) return;
+      document.getElementById('liberar').hidden = false;
+      document.querySelectorAll('#historial > div').forEach((b, i) => {
+        const e = emos[i];
+        if (!e) return;
+        const nom = artistaPrincipal(i);
+        pintaNombre(e, nom);
+        e.lastChild.remove();
+        e.title = nom;
+        e.classList.add('circulo');
+        e.dataset.asignado = nom;
+        document.body.appendChild(e);
+        e.style.position = 'fixed';
+        e.style.zIndex = '5';
+        e.style.display = '';
+        e.style.animation = 'none';
+        e.style.transform = 'none';
+        const r = b.getBoundingClientRect();
+        e.style.left = (r.left + r.width / 2 - e.offsetWidth / 2) + 'px';
+        e.style.top = (r.top - e.offsetHeight - 10) + 'px';
+      });
+    }, 1300);
+  };
+  let ex = 0.5, ey = 0.5;
+  addEventListener('pointermove', ev => { ex = ev.clientX / innerWidth; ey = ev.clientY / innerHeight; });
+  if (reduceMovimiento) return;
+  (function bucle(){
+    emos.forEach(e => {
+      const d = +e.dataset.d;
+      if (e.dataset.asignado) return;
+      e.style.transform = 'translate(' + ((ex - 0.5) * 60 * d) + 'px,' + ((ey - 0.5) * 60 * d) + 'px)';
+    });
+    requestAnimationFrame(bucle);
+  })();
+})();
+/* Interacciones de datos: tooltips, guías y puntos que laten */
+const tip = document.createElement('div');
+tip.className = 'tip';
+tip.setAttribute('role', 'status');
+document.body.appendChild(tip);
+function muestraTip(html, x, y){
+  tip.innerHTML = html;
+  const w = tip.offsetWidth;
+  let left = x + 18;
+  if (left + w > innerWidth - 12) left = x - w - 18;
+  tip.style.left = left + 'px';
+  tip.style.top = (y + 18) + 'px';
+  tip.classList.add('visible');
+}
+function ocultaTip(){ tip.classList.remove('visible'); }
+window.addEventListener('scroll', ocultaTip, { passive: true });
+const fmt = n => Math.round(n).toLocaleString('es-ES');
+
+// Evolución: al pasar por un mes se ve el detalle de cada artista
+const guia = document.createElementNS(NS, 'line');
+guia.setAttribute('class', 'guia'); guia.setAttribute('y1', TP); guia.setAttribute('y2', B);
+svgEv.appendChild(guia);
+Object.entries(EVOLUCION).forEach(([n, v], k) => {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('class', 'punto'); c.setAttribute('cx', xs(12)); c.setAttribute('cy', ys(v[12])); c.setAttribute('r', 5); c.setAttribute('fill', COLORES[k]);
+  svgEv.appendChild(c);
+});
+meses.forEach((m, i) => {
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('class', 'hit');
+  r.setAttribute('x', xs(i) - (R - L) / 24); r.setAttribute('y', TP);
+  r.setAttribute('width', (R - L) / 12); r.setAttribute('height', B - TP);
+  svgEv.appendChild(r);
+  r.addEventListener('pointerenter', ev => {
+    guia.setAttribute('x1', xs(i)); guia.setAttribute('x2', xs(i)); guia.classList.add('visible');
+    const filas = Object.entries(EVOLUCION).map(([n, v], k) => `<div><span style="color:${COLORES[k]}">●</span> <b>${n}</b>: ${v[i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</div>`).join('');
+    muestraTip(`<div style="color:var(--amarillo);font-weight:700;margin-bottom:6px">${m}</div>${filas}`, ev.clientX, ev.clientY);
+  });
+  r.addEventListener('pointermove', ev => { tip.style.left = (ev.clientX + 18) + 'px'; tip.style.top = (ev.clientY + 18) + 'px'; });
+  r.addEventListener('pointerleave', () => { guia.classList.remove('visible'); ocultaTip(); });
+});
+
+// Historial: valor de cada mes
+document.querySelectorAll('#historial > div').forEach((d, i) => {
+  d.addEventListener('pointerenter', ev => muestraTip(`<b>${meses[i]}</b><br>${horasEj[i]} h (ejemplo)`, ev.clientX, ev.clientY));
+  d.addEventListener('pointerleave', ocultaTip);
+});
+
+// Gráfica de dB: tiempo seguro según el punto donde estés
+svgDb.addEventListener('pointermove', ev => {
+  const box = svgDb.getBoundingClientRect();
+  const xv = (ev.clientX - box.left) / box.width * 800;
+  const Lv = Math.min(100, Math.max(80, 80 + (xv - 50) / 740 * 20));
+  const Tv = 40 / Math.pow(2, (Lv - 80) / 3);
+  const txt = Tv >= 1 ? Tv.toFixed(1).replace('.', ',') + ' h' : Math.round(Tv * 60) + ' min';
+  muestraTip(`<b>${Math.round(Lv)} dB</b><br>Tiempo seguro: ${txt} al día`, ev.clientX, ev.clientY);
+});
+svgDb.addEventListener('pointerleave', ocultaTip);
+
+// Líneas con animación de dibujo
+svgEv.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
+svgDb.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
+/* Cada nivel de sonido se liga a un artista, por orden de minutos totales escuchados */
+(function(){
+  const niveles = [{L:80,c:'var(--verde)',t:'#fff'},{L:83,c:'var(--amarillo)',t:'var(--tinta)'},{L:86,c:'var(--rosa)',t:'#fff'},{L:89,c:'var(--rojo)',t:'#fff'},{L:92,c:'var(--rojo-texto)',t:'#fff'},{L:95,c:'var(--tinta)',t:'#fff'}];
+  const total = n => Object.values(MINUTOS[n]).reduce((s, v) => s + v[0], 0);
+  const orden = Object.keys(EVOLUCION).sort((a, b) => total(b) - total(a));
+  const txt = T => { const h = Math.floor(T), m = Math.round((T - h) * 60); return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; };
+  document.getElementById('tablaDb').innerHTML = '<p class="nota">Cada nivel está ligado a uno de tus artistas, ordenados por minutos totales escuchados en tu historial.</p>' + niveles.map((n, i) => {
+    const T = 40 / Math.pow(2, (n.L - 80) / 3), a = orden[i];
+    return `<div class="fila"><span class="punto-dB" style="background:${n.c}"></span><span class="db">${n.L} dB(A)</span><span class="tiempo">${txt(T)} al día</span><span class="artista"><span class="pastilla" style="background:${n.c};color:${n.t}">${a}</span> <span>${fmt(total(a))} min en tu historial</span></span></div>`;
+  }).join('');
+})();
+ir(0);
+</script>
+</body>
+</html>
