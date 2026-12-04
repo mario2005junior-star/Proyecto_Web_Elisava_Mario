@@ -1,379 +1,551 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mis datos de Spotify y mi salud auditiva</title>
-  <!-- El nombre tiene que coincidir con el del archivo: style.css -->
-  <link rel="stylesheet" href="style.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi música, mi oído</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--crema:#EBE9E1;--rojo:#E43D12;--rosa:#D6536D;--rosa-claro:#FFA2B6;--amarillo:#EFB11D;--tinta:#2a1206;--rojo-texto:#B92E0E;--gris:#6B6259;--blanco:#fff;--verde:#7BAE3B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:"IBM Plex Serif",Georgia,serif;font-size:22px;line-height:1.6;font-weight:500;padding-bottom:170px}
+.display{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;letter-spacing:0}
+/* Progreso de scroll */
+#progreso{position:fixed;top:0;left:0;right:0;height:6px;background:var(--rojo);transform-origin:left;transform:scaleX(0);z-index:30}
+/* Cabecera */
+header{position:fixed;top:6px;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(235,233,225,.92);z-index:20}
+.logo{font-family:"BBH Bartle",Impact,sans-serif;font-size:20px;animation:cambia-color 18s ease-in-out infinite}
+.burger{background:none;border:0;width:48px;height:48px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.burger span{display:block;height:2px;background:var(--tinta)}
+.menu{display:none;position:fixed;top:80px;right:24px;width:min(380px,calc(100vw - 48px));background:var(--blanco);border-radius:12px;padding:20px 24px;z-index:25;box-shadow:0 8px 24px rgba(42,18,6,.15)}
+.menu.abierto{display:block}
+.menu a{display:block;color:var(--tinta);text-decoration:none;font-family:"BBH Bartle",Impact,sans-serif;font-size:20px;padding:10px 0}
+.menu a:hover{color:var(--rojo)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+/* Secciones a pantalla completa */
+.seccion{min-height:100vh;padding:130px 96px 110px;display:flex;flex-direction:column;justify-content:center;transition:background-color .6s ease,color .6s ease}
+.seccion[data-tono=rojo]{background:var(--rojo);color:var(--blanco)}
+.seccion[data-tono=amarillo]{background:var(--amarillo)}
+.inner{max-width:1180px;width:100%;margin:0 auto}
+h1{font-size:clamp(56px,9vw,132px);line-height:.95;color:var(--rojo);margin:0 0 28px;transform-origin:left center;animation:cambia-color 18s ease-in-out infinite,respira-titulo 7s ease-in-out infinite}
+/* El título cambia de color despacio, como si respirara */
+@keyframes cambia-color{0%{color:#E43D12}20%{color:#D6536D}40%{color:#B92E0E}60%{color:#7BAE3B}80%{color:#2a1206}100%{color:#E43D12}}
+@keyframes respira-titulo{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+h2{font-size:clamp(40px,6vw,84px);line-height:1;margin:0 0 22px;color:inherit}
+h3{font-size:26px;margin:0 0 10px;color:inherit}
+p{margin:0 0 18px;max-width:880px}
+.frase{font-size:clamp(24px,2.6vw,38px);line-height:1.3;max-width:900px}
+.nota{color:var(--gris);font-size:20px}
+.seccion[data-tono=rojo] .nota{color:#fde3d9}
+.boton{display:inline-block;background:var(--rojo);color:var(--blanco);border:0;border-radius:32px;padding:16px 32px;font-family:"BBH Bartle",Impact,sans-serif;font-size:19px;cursor:pointer;text-decoration:none;margin:14px 14px 0 0}
+.boton:hover{background:var(--rosa)}
+.seccion[data-tono=rojo] .boton{background:var(--blanco);color:var(--rojo)}
+.seccion[data-tono=rojo] .boton:hover{background:var(--amarillo);color:var(--tinta)}
+.boton:disabled{background:#D9D5CC;color:var(--gris);cursor:not-allowed}
+.caja{background:var(--blanco);border-radius:12px;padding:28px;margin-top:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cifra{font-family:"BBH Bartle",Impact,sans-serif;font-size:120px;line-height:1;color:var(--rojo);margin:0}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input[type=number],select{font:inherit;padding:12px 14px;border:2px solid var(--tinta);border-radius:8px;width:100%;background:var(--blanco);color:var(--tinta);-webkit-text-fill-color:var(--tinta);color-scheme:light}
+input[type=range]{width:100%;accent-color:var(--rojo);height:32px}
+.medidor{height:44px;border-radius:22px;background:linear-gradient(90deg,var(--verde),var(--amarillo),var(--rojo));position:relative;margin:24px 0 8px}
+.marcador{position:absolute;top:-10px;width:8px;height:64px;background:var(--tinta);border-radius:4px;transform:translateX(-50%);transition:left .4s}
+.etiquetas{display:flex;justify-content:space-between;color:var(--gris);font-size:18px}
+details{background:var(--blanco);border-radius:12px;padding:18px 26px;margin:12px 0}
+summary{cursor:pointer;font-family:"BBH Bartle",Impact,sans-serif;font-size:22px}
+svg text{font-family:inherit}
+svg path{transition:opacity .25s}
+.linea-grafica:hover{stroke-width:6}
+/* Las líneas se dibujan al entrar en la sección */
+.linea-grafica{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease-out}
+.reveal.visible .linea-grafica{stroke-dashoffset:0}
+/* Cada tarjeta entra desde abajo, una tras otra */
+.reveal .caja{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible .caja{opacity:1;transform:none}
+.reveal.visible .grid3 .caja:nth-child(2){transition-delay:.2s}
+.reveal.visible .grid3 .caja:nth-child(3){transition-delay:.4s}
+/* Las barras del ranking crecen al cambiar de mes */
+.ranking-barra{transform-origin:left;animation:crece-x .9s ease-out both}
+@keyframes crece-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Revelado al hacer scroll */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+/* Barras del historial */
+.mes{display:flex;align-items:flex-end;gap:10px;height:clamp(180px,42vh,340px);margin-bottom:44px}
+.mes > div{flex:1;background:var(--crema);border-radius:6px 6px 0 0;position:relative;transform:scaleY(0);transform-origin:bottom;transition:transform .8s ease-out,background-color .2s;cursor:pointer}
+.mes.visible > div{transform:scaleY(1)}
+.mes > div span{opacity:0;transition:opacity .5s ease}
+.mes.visible > div span{opacity:1;transition-delay:.9s}
+.mes > div:hover{background:var(--amarillo)}
+.mes > div span{position:absolute;bottom:-32px;left:-8px;right:-8px;text-align:center;font-family:"BBH Bartle",Impact,sans-serif;font-size:16px;color:var(--blanco)}
+/* Círculos de artistas sobre las barras */
+.circ{position:fixed;width:40px;height:40px;border-radius:50%;z-index:15;display:flex;align-items:center;justify-content:center;font-family:"BBH Bartle",Impact,sans-serif;font-size:16px;color:var(--blanco);border:2px solid var(--tinta);pointer-events:auto;cursor:pointer;display:none}
+.circ.on{display:flex}
+.leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.leyenda span{display:flex;align-items:center;gap:8px;font-size:18px}
+.leyenda i{width:16px;height:16px;border-radius:8px;display:inline-block}
+.tabla-db .fila{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid #D9D5CC;flex-wrap:wrap;opacity:0;transform:translateX(-40px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible .tabla-db .fila{opacity:1;transform:none}
+.tabla-db .punto-dB{width:22px;height:22px;border-radius:50%;flex:0 0 22px}
+.tabla-db .db{font-family:"BBH Bartle",Impact,sans-serif;font-size:36px;width:210px}
+.tabla-db .tiempo{font-size:22px;width:220px}
+.tabla-db .artista{font-size:22px;font-weight:600;flex:1}
+.tabla-db .pastilla{display:inline-block;padding:8px 18px;border-radius:999px;font-weight:600;font-size:20px;margin-right:6px}
+/* Pista para hacer scroll */
+.pista{position:absolute;bottom:34px;left:96px;font-family:"BBH Bartle",Impact,sans-serif;font-size:18px;display:flex;align-items:center;gap:12px}
+.pista b{display:inline-block;animation:baja 1.6s ease-in-out infinite}
+@keyframes baja{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+/* Tooltip */
+.tip{position:fixed;pointer-events:none;background:var(--tinta);color:var(--blanco);padding:12px 16px;border-radius:10px;font-size:18px;line-height:1.45;z-index:40;opacity:0;transition:opacity .15s;max-width:340px}
+.tip.visible{opacity:1}
+.hit{fill:transparent;cursor:crosshair}
+.guia{stroke:var(--tinta);stroke-opacity:.35;stroke-dasharray:4 4;opacity:0;transition:opacity .15s}
+.guia.visible{opacity:1}
+.punto{transform-box:fill-box;transform-origin:center;animation:latido 2s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.8)}}
+/* Cierre */
+footer{min-height:70vh;padding:120px 96px 110px;background:var(--rojo);color:var(--blanco);display:flex;flex-direction:column;justify-content:center}
+footer h2{color:var(--blanco)}
+.final{font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(40px,6vw,84px);line-height:1}
+select{max-width:320px}
+input,select,option{color:var(--tinta);background-color:var(--blanco)}
+/* Reproductor de música de fondo (Spotify) fijo abajo */
+.reproductor-fondo{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#2a1206;padding:6px 12px 0;box-shadow:0 -4px 14px rgba(42,18,6,.25)}
+.reproductor-fondo p{margin:0 0 4px;font-family:"BBH Bartle",Impact,sans-serif;color:#EBE9E1;font-size:12px;letter-spacing:.04em;max-width:none}
+@media (max-width: 900px){
+  .seccion,footer{padding:110px 24px 100px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .cifra{font-size:90px}
+  .pista{left:24px}
+  .tabla-db .db,.tabla-db .tiempo{width:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal,.mes > div{transition:none!important;opacity:1!important;transform:none!important}
+  .pista b,.punto,h1,.logo,.ranking-barra{animation:none!important}
+  .reveal .caja,.tabla-db .fila,.linea-grafica{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+}
+</style>
 </head>
 <body>
+<div id="progreso" aria-hidden="true"></div>
 
-  <header class="cabecera">
-    <a class="logo" href="#intro">Mis datos de Spotify</a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#intro" data-sec="intro">1 Introducción</a>
-      <a href="#referentes" data-sec="referentes">2 Referentes</a>
-      <a href="#datos" data-sec="datos">3 Datos</a>
-      <a href="#salud" data-sec="salud">4 Salud</a>
-      <a href="#conclusion" data-sec="conclusion">5 Conclusión</a>
-    </nav>
-  </header>
+<header>
+  <span class="logo">Mi música, mi oído</span>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Secciones">
+  <a href="#portada">Portada</a>
+  <a href="#historial">Horas al mes</a>
+  <a href="#artistas">Mis artistas</a>
+  <a href="#salud">Salud auditiva</a>
+  <a href="#comparativa">Comparativa</a>
+  <a href="#calculadora">Calculadora</a>
+</nav>
 
-  <main>
+<main>
 
-    <!-- 1. INTRODUCCIÓN -->
-    <section id="intro" class="seccion" aria-labelledby="t-intro">
-      <h1 class="titular" id="t-intro">Mis datos de Spotify</h1>
-      <p class="entradilla">Una web personal con mis datos de escucha de Spotify y un apartado sobre mi salud auditiva.</p>
-      <p class="pregunta"><strong>Pregunta de investigación:</strong> ¿Cómo está mi salud auditiva durante un año entero?</p>
-      <p>Público: jóvenes de 18 a 30 años.</p>
-    </section>
+<section class="seccion" id="portada" data-tono="">
+  <div class="inner reveal visible">
+    <h1 class="display">Mi música, mi oído</h1>
+    <p class="frase">Lo que escuchas también se escucha dentro.</p>
+  </div>
+  <div class="pista"><b>↓</b> Desliza para descubrir</div>
+</section>
 
-    <!-- 2. REFERENTES -->
-    <section id="referentes" class="seccion" aria-labelledby="t-ref" hidden>
-      <h2 class="titular" id="t-ref">Referentes</h2>
-      <p>Ocho referentes analizados en Figma: captura, enlace y lo que me llevo de cada uno.</p>
-      <ol class="lista-referentes">
-        <li>
-          <figure>
-            <img src="img/referentes/spotify-wrapped-party.png" alt="Captura de Spotify Wrapped Party: Historia de Spotify Wrapped con fondo oscuro, titular grande en amarillo y trazos dibujados a mano." style="width:100%;height:auto">
-            <figcaption><a href="https://www.awwwards.com/sites/spotify-wrapped-party" target="_blank" rel="noopener"><strong>Spotify Wrapped Party</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> Las animaciones y la forma de explicar la información, para que sea fácil de entender y divertido de ver.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/kprverse.png" alt="Captura de KPRVERSE: Página con una ilustración grande de un personaje, un cristal con regla lateral y tipografía vertical muy marcada." style="width:100%;height:auto">
-            <figcaption><a href="https://kprverse.com" target="_blank" rel="noopener"><strong>KPRVERSE</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> Las imágenes como elemento principal, con los textos sobre fondo blanco, y una misma estética en todo el sitio.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/in-pieces.png" alt="Captura de IN PIECES: Portada oscura con el título formado por fragmentos triangulares rojos y un botón de llamada a la acción." style="width:100%;height:auto">
-            <figcaption><a href="http://species-in-pieces.com/" target="_blank" rel="noopener"><strong>IN PIECES</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> La estética minimalista y, sobre todo, la parte final con las 30 piezas en forma de círculo.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/studiors.png" alt="Captura de STUDIORS: Lista de servicios sobre fondo oscuro, con números en cursiva, titulares en mayúsculas y texto a la derecha." style="width:100%;height:auto">
-            <figcaption><a href="https://studiors.be/services/ui-ux-design/" target="_blank" rel="noopener"><strong>STUDIORS</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> La organización por secciones: con poco detalle es muy visual y fácil de entender.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/drasa-studio.png" alt="Captura de DRĄSA STUDIO: Página clara con titular grande, cifras destacadas en rosa y una barra de navegación flotante. " style="width:100%;height:auto">
-            <figcaption><a href="https://drasa.uk" target="_blank" rel="noopener"><strong>DRĄSA STUDIO</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> La forma de organizar la información y crear un logotipo para cada tema.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/denmu.png" alt="Captura de DENMU: Página negra con un logotipo metálico en el centro y enlaces pequeños en las esquinas." style="width:100%;height:auto">
-            <figcaption><a href="https://denmu.com" target="_blank" rel="noopener"><strong>DENMU</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> Dar importancia a la información con simplificación, pero bien estructurada.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/meatopia.png" alt="Captura de MEATOPIA: Tarjetas de recetas sobre fondo terracota, con fotos grandes y títulos en mayúsculas." style="width:100%;height:auto">
-            <figcaption><a href="https://visitmeatopia.com/armour-corner-store" target="_blank" rel="noopener"><strong>MEATOPIA</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> Simplificar la información y que el usuario tenga que hacer clic para interactuar.</p>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <img src="img/referentes/rechroma.png" alt="Captura de RECHROMA: Interfaz gris con una paleta de colores y un panel de espacio de color en 3D." style="width:100%;height:auto">
-            <figcaption><a href="https://rechroma.com" target="_blank" rel="noopener"><strong>RECHROMA</strong></a></figcaption>
-            <p class="que-me-llevo" hidden><strong>Qué me llevo:</strong> La interacción con las imágenes y la fluidez: el resultado es instantáneo.</p>
-          </figure>
-        </li>
-      </ol>
-    </section>
+<section class="seccion" id="historial" data-tono="rojo">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Horas al mes</h2>
+    <p class="frase">Empieza por tu tiempo. Cada barra es un mes.</p></div>
+    <div class="mes reveal" id="barras"></div>
+    <button class="boton" id="liberar" hidden>Liberar oídos</button>
+  </div>
+</section>
 
-    <!-- 3. DATOS -->
-    <section id="datos" class="seccion" aria-labelledby="t-datos" hidden>
-      <h2 class="titular" id="t-datos">Datos</h2>
+<section class="seccion" id="detalle" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Mes a mes</h2>
+    <p class="frase">Mes a mes, qué sonó más.</p>
+    <label for="selMes">Mes</label>
+    <select id="selMes"></select>
+    <div class="caja" id="ranking"></div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="historial">
-        <h3>Historial de escucha</h3>
-        <p>Horas escuchadas por mes (oct 2025 – oct 2026). Horas = msPlayed / 3.600.000.</p>
-        <div id="horas-mes" class="barras"></div>
+<section class="seccion" id="artistas" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Mis artistas</h2>
+    <p class="frase">Y quién lo sonó.</p>
+    <div class="caja"><svg id="evolucion" viewBox="0 0 800 340" width="100%" role="img" aria-label="Gráfica de evolución mensual de seis artistas"></svg></div>
+    <div class="leyenda" id="leyenda"></div>
+    <h3 style="margin-top:40px">Escúchalos</h3>
+    <p class="nota">Pulsa play en cada reproductor. Si no tienes sesión en Spotify, solo suenan fragmentos.</p>
+    <div class="grid2">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/3qsKSpcV3ncke3hw52JSMB?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Young Miko en Spotify"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/5XJDexmWFLWOkjOEjOVX3e?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Eladio Carrión en Spotify"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/6I8TDGeUmmLom8auKPzMdX?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CA7RIEL y Paco Amoroso en Spotify"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/2x7PC78TmgqpEIjaGAZ0Oz?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Trueno en Spotify"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/2qWK8K2Jfh67UqtwY8tCW6?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="YSY A en Spotify"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Lucho RK en Spotify"></iframe>
+    </div></div>
+  </div>
+</section>
 
-        <h4>Artistas más escuchados (horas)</h4>
-        <div id="top-artistas" class="barras"></div>
+<section class="seccion" id="2025" data-tono="amarillo">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">En 2025 sonó así.</h2></div>
+    <div class="grid3 reveal">
+      <div class="caja"><p class="cifra" data-contar>571</p><p>Reproducciones.</p></div>
+      <div class="caja"><p class="cifra" data-contar>1264</p><p>Minutos.</p></div>
+      <div class="caja"><p class="cifra">—</p><p>Pendiente.</p></div>
+    </div>
+  </div>
+</section>
 
-        <h4>Canciones más reproducidas</h4>
-        <ol id="top-canciones" class="ranking"></ol>
-      </article>
+<section class="seccion" id="volumen" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Volumen y tiempo</h2>
+    <p class="frase">Cuanto más alto suena, menos tiempo aguanta tu oído.</p>
+    <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido"></svg></div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="detalle">
-        <h3>Detalle por mes</h3>
-        <label for="mes">Mes:</label>
-        <select id="mes"></select>
-        <div class="tarjetas">
-          <div class="tarjeta"><span id="mes-horas" class="cifra"></span><span>Horas escuchadas</span></div>
-          <div class="tarjeta"><span id="mes-plays" class="cifra"></span><span>Reproducciones</span></div>
-        </div>
-        <h4>Artistas top del mes</h4>
-        <div id="mes-artistas" class="barras"></div>
-        <h4>Canciones top del mes</h4>
-        <table class="tabla">
-          <thead><tr><th>Canción</th><th>Artista</th><th>Reproducciones</th></tr></thead>
-          <tbody id="mes-canciones"></tbody>
-        </table>
-      </article>
+<section class="seccion" id="salud" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Nivel y tiempo</h2>
+    <p class="frase">Así se traduce en horas al día.</p>
+    <div id="tablaDb" class="tabla-db" role="table" aria-label="Tiempos orientativos por nivel de sonido"></div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="evolucion">
-        <h3>Evolución de artistas</h3>
-        <p>Número de reproducciones de cada artista por mes, de los 6 artistas más escuchados del año. Cada punto cuenta todas las escuchas de ese artista en ese mes que aparecen en tu historial, también las de menos de 30 segundos. Spotify solo cuenta como stream las de al menos 30 segundos (<a href="https://support.spotify.com/us/artists/article/how-we-count-streams/" target="_blank" rel="noopener">según su ayuda para artistas</a>), así que estas cifras pueden ser algo mayores que sus streams oficiales. No es tiempo: las horas están en el apartado Historial.</p>
-        <svg id="grafica-evolucion" viewBox="0 0 800 340" role="img" aria-label="Evolución mensual de seis artistas"></svg>
-        <ul id="leyenda-evolucion" class="leyenda"></ul>
-      </article>
+<section class="seccion" id="alarma" data-tono="rojo">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Señales de alarma</h2>
+    <p class="nota">Cuándo conviene parar y consultar.</p>
+    <details><summary>Zumbido</summary><p>Consulta si dura horas.</p></details>
+    <details><summary>Oídos tapados</summary><p>Consulta si dura días.</p></details>
+    <details><summary>Cuesta entender</summary><p>Consulta si pasa a menudo.</p></details>
+    <details><summary>Subir el volumen</summary><p>Baja el volumen.</p></details></div>
+  </div>
+</section>
 
-      <article class="bloque" id="podcasts">
-        <h3>Podcasts, biblioteca y playlists</h3>
-        <h4>Podcasts escuchados (episodios)</h4>
-        <div id="podcasts-barras" class="barras"></div>
-        <h4>Tu biblioteca guardada</h4>
-        <div id="biblioteca-barras" class="barras"></div>
-        <h4>Playlists con más canciones</h4>
-        <div id="playlists-barras" class="barras"></div>
-      </article>
+<section class="seccion" id="comparativa" data-tono="amarillo">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Mis horas</h2>
+    <p class="frase">Ahora compáralo con tu día.</p>
+    <label for="horasDia">Horas de escucha al día: <output id="horasOut">2</output> h</label>
+    <input type="range" id="horasDia" min="0" max="8" step="0.5" value="2">
+    <div class="grid2">
+      <div class="caja"><h3>Mis horas</h3><div style="height:28px;background:var(--rojo);border-radius:14px;transition:width .6s ease-out" id="barraMis"></div><p class="nota" id="notaMis"></p></div>
+      <div class="caja"><h3>Límite de la guía</h3><div style="height:28px;background:var(--crema);border-radius:14px;width:100%"></div><p class="nota">40 h semanales a 80 dB(A)</p></div>
+    </div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="busquedas">
-        <h3>Búsquedas y Wrapped 2025</h3>
-        <h4>Búsquedas por mes</h4>
-        <div id="busquedas-barras" class="barras"></div>
-        <h4>Wrapped 2025 en cifras</h4>
-        <div id="wrapped" class="tarjetas"></div>
-      </article>
+<section class="seccion" id="conclusion" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Mi conclusión</h2>
+    <p class="frase">Esto es lo que dice la suma.</p>
+    <div class="medidor" aria-hidden="true"><div class="marcador" style="left:30%"></div></div>
+    <div class="etiquetas"><span>Seguro</span><span>Riesgo alto</span></div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="publicidad">
-        <h3>Publicidad</h3>
-        <h4>Gustos inferidos por Spotify (segmentos)</h4>
-        <div id="inferencias-barras" class="barras"></div>
-        <h4>Segmentos de oyente (Marquee)</h4>
-        <div id="marquee-barras" class="barras"></div>
-      </article>
+<section class="seccion" id="calculadora" data-tono="">
+  <div class="inner">
+    <div class="reveal"><h2 class="display">Calcula tu riesgo</h2>
+    <p class="frase">Ponle tus números. Tus datos no se guardan.</p>
+    <div class="grid2">
+      <div>
+        <label for="horasSem">Horas de escucha por semana</label>
+        <input type="number" id="horasSem" min="0" max="168" step="0.5" value="20">
+        <label for="volumen">Volumen aproximado (dB)</label>
+        <input type="range" id="volumen" min="70" max="100" step="1" value="80">
+        <p class="nota">Volumen: <output id="volOut">80</output> dB(A)</p>
+        <label for="auriculares">Auriculares</label>
+        <select id="auriculares"><option>Intrauriculares</option><option>Diadema</option><option>Altavoz</option></select>
+        <button class="boton" id="calcular">Calcular</button>
+      </div>
+      <div class="caja">
+        <h3 id="fraseRes">Pulsa calcular.</h3>
+        <div class="medidor"><div class="marcador" id="marcadorRes" style="left:50%"></div></div>
+        <div class="etiquetas"><span>Seguro</span><span>Riesgo alto</span></div>
+        <p class="nota" id="detalleRes"></p>
+      </div>
+    </div></div>
+  </div>
+</section>
 
-      <article class="bloque" id="sound-capsule">
-        <h3>Sound Capsule</h3>
-        <h4>Horas por semana</h4>
-        <div id="capsule-semanas" class="barras"></div>
-        <h4>Artistas con más horas</h4>
-        <div id="capsule-artistas" class="barras"></div>
-      </article>
+</main>
 
-    </section>
+<footer>
+  <div class="reveal">
+    <p class="final">Gracias por escuchar.</p>
+    <p class="frase">Esta web no se apaga.</p>
+  </div>
+</footer>
 
-    <!-- 4. SALUD AUDITIVA -->
-    <section id="salud" class="seccion" aria-labelledby="t-salud" hidden>
-      <h2 class="titular" id="t-salud">Salud</h2>
-      <p class="entradilla">El riesgo auditivo depende del nivel sonoro, de la duración y de la frecuencia de la exposición. Esta información es orientativa: no sustituye una audiometría ni el consejo de un profesional.</p>
+<div class="reproductor-fondo">
+  <p>♪ Música de fondo · pulsa play</p>
+  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZEVXgvuLLK4005a0?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Mi música de fondo en Spotify"></iframe>
+</div>
 
-      <article class="bloque">
-        <h3>1. Guías de referencia</h3>
-        <table class="tabla">
-          <thead><tr><th>Guía</th><th>Nivel</th><th>Tiempo máximo</th><th>Intercambio</th><th>Uso</th></tr></thead>
-          <tbody>
-            <tr><td>OMS/ITU H.870, Modo 1 (adultos)</td><td>80 dB(A)</td><td>40 h/semana</td><td>Dosis semanal 1,6 Pa²h; +3 dB reduce a la mitad</td><td>Escucha personal no laboral</td></tr>
-            <tr><td>OMS/ITU H.870, Modo 2</td><td>75 dB(A)</td><td>40 h/semana</td><td>0,51 Pa²h/semana</td><td>Niños, adolescentes o criterio conservador</td></tr>
-            <tr><td>NIOSH</td><td>85 dB(A)</td><td>8 h/día</td><td>3 dB: +3 dB = mitad del tiempo</td><td>Prevención laboral; criterio conservador</td></tr>
-            <tr><td>OSHA</td><td>90 dB(A)</td><td>8 h/día</td><td>5 dB: +5 dB = mitad del tiempo</td><td>Límite laboral EE. UU.; menos conservador</td></tr>
-            <tr><td>Directiva 2003/10/CE</td><td>80 y 85 dB(A) acción; 87 dB(A) límite</td><td>8 h/día o semana</td><td>TWA normalizado a 8 h</td><td>Marco laboral europeo</td></tr>
-          </tbody>
-        </table>
-        <p>La Directiva europea fija L<sub>EX,8h</sub> de 80 dB(A) como valor inferior de acción, 85 dB(A) como superior y 87 dB(A) como límite máximo, además de límites de presión pico de 112, 140 y 200 Pa.</p>
-      </article>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      <article class="bloque">
-        <h3>2. Cómo se calcula la dosis</h3>
-        <h4>NIOSH (intercambio de 3 dB)</h4>
-        <p>T(L) = 8 / 2<sup>(L − 85)/3</sup> horas.<br>D = Σ [tᵢ / T(Lᵢ)] × 100 %.<br>TWA = 85 + 3 × log₂(D / 100).</p>
-        <p><strong>Ejemplo:</strong> 2 h a 90 dB(A) y 1 h a 96 dB(A). A 90 dB(A) el tiempo máximo es 2,52 h, así que 2 h suponen un 79,4 %. A 96 dB(A) el tiempo máximo es 0,63 h, así que 1 h supone un 158,7 %. Dosis total: 238,1 %. TWA ≈ 88,8 dB(A). Supera el 100 % de NIOSH.</p>
-        <h4>OMS/ITU (dosis semanal)</h4>
-        <p>T80(L) = 40 / 2<sup>(L − 80)/3</sup> horas por semana.<br>CSD = Σ [tᵢ / T80(Lᵢ)] × 100 %.</p>
-        <p><strong>Ejemplo:</strong> 1 h al día durante 5 días a 85 dB(A) = 5 h por semana. T80(85) = 12,6 h por semana. CSD = 5 / 12,6 × 100 = 39,7 %. Usa aproximadamente el 40 % del permiso semanal adulto.</p>
-      </article>
+// Datos (minutos y reproducciones por artista y mes, calculados del historial de Spotify)
+const MINUTOS = {"Young Miko": {"2025-10": [0.0, 0], "2025-11": [1978.7, 745], "2025-12": [795.1, 315], "2026-01": [557.4, 220], "2026-02": [380.3, 149], "2026-03": [249.2, 111], "2026-04": [124.0, 82], "2026-05": [95.8, 49], "2026-06": [575.3, 270], "2026-07": [516.0, 224], "2026-08": [40.5, 16], "2026-09": [94.0, 39], "2026-10": [87.7, 44]}, "Eladio Carrion": {"2025-10": [3.6, 3], "2025-11": [34.0, 25], "2025-12": [216.8, 88], "2026-01": [68.5, 32], "2026-02": [165.6, 83], "2026-03": [368.9, 158], "2026-04": [134.6, 73], "2026-05": [1934.4, 739], "2026-06": [411.2, 159], "2026-07": [196.8, 104], "2026-08": [5.0, 15], "2026-09": [78.5, 29], "2026-10": [164.3, 60]}, "CA7RIEL & Paco Amoroso": {"2025-10": [387.6, 148], "2025-11": [1003.5, 407], "2025-12": [544.9, 226], "2026-01": [329.3, 144], "2026-02": [178.9, 67], "2026-03": [40.0, 15], "2026-04": [32.7, 22], "2026-05": [14.6, 39], "2026-06": [4.6, 15], "2026-07": [2.7, 7], "2026-08": [0.1, 3], "2026-09": [14.5, 9], "2026-10": [0.0, 0]}, "Trueno": {"2025-10": [6.2, 3], "2025-11": [46.9, 27], "2025-12": [30.3, 17], "2026-01": [34.1, 16], "2026-02": [27.3, 10], "2026-03": [49.6, 20], "2026-04": [580.8, 272], "2026-05": [718.2, 348], "2026-06": [257.2, 127], "2026-07": [179.9, 97], "2026-08": [12.8, 13], "2026-09": [48.6, 25], "2026-10": [145.5, 59]}, "YSY A": {"2025-10": [84.6, 31], "2025-11": [1062.7, 380], "2025-12": [546.4, 208], "2026-01": [271.1, 108], "2026-02": [215.8, 77], "2026-03": [93.4, 34], "2026-04": [74.2, 40], "2026-05": [36.4, 19], "2026-06": [23.6, 8], "2026-07": [30.6, 12], "2026-08": [44.8, 19], "2026-09": [32.5, 14], "2026-10": [92.4, 46]}, "Lucho RK": {"2025-10": [0.0, 0], "2025-11": [0.0, 0], "2025-12": [312.6, 120], "2026-01": [153.6, 56], "2026-02": [215.1, 85], "2026-03": [92.1, 40], "2026-04": [15.1, 11], "2026-05": [15.2, 6], "2026-06": [3.1, 1], "2026-07": [5.7, 2], "2026-08": [0.0, 0], "2026-09": [3.1, 1], "2026-10": [532.1, 286]}};
+const MKEYS = ["2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
+const meses = ["oct 25","nov 25","dic 25","ene 26","feb 26","mar 26","abr 26","may 26","jun 26","jul 26","ago 26","sep 26","oct 26"];
+const horasEj = [40,120,80,160,110,220,190,260,150,180,90,130,70];
+const EVOLUCION = {
+  "Young Miko":[0,745,315,220,149,111,82,49,270,224,16,39,44],
+  "Eladio Carrion":[3,25,88,32,83,158,73,739,159,104,15,29,60],
+  "CA7RIEL & Paco Amoroso":[148,407,226,144,67,15,22,39,15,7,3,9,0],
+  "Trueno":[3,27,17,16,10,20,272,348,127,97,13,25,59],
+  "YSY A":[31,380,208,108,77,34,40,19,8,12,19,14,46],
+  "Lucho RK":[0,0,120,56,85,40,11,6,1,2,0,1,286]
+};
+const COLORES = ["#E43D12","#2a1206","#D6536D","#EFB11D","#8a8178","#FFA2B6"];
+const NS = "http://www.w3.org/2000/svg";
+const fmt = n => Math.round(n).toLocaleString('es-ES');
+const rnd = (a, b) => a + Math.random() * (b - a);
 
-      <article class="bloque">
-        <h3>3. Volumen del móvil y dB reales</h3>
-        <p>No existe una correspondencia universal entre porcentaje de volumen y decibelios. El mismo ajuste puede dar niveles distintos según el teléfono, el auricular, el ecualizador, el códec, el ajuste del auricular y la música. La OMS recomienda ajustar el volumen en un entorno tranquilo y no superar el 60 % del máximo.</p>
-        <table class="tabla">
-          <thead><tr><th>Ajuste o medición</th><th>Nivel aproximado</th><th>Fiabilidad</th></tr></thead>
-          <tbody>
-            <tr><td>Auriculares intraaurales al máximo</td><td>88–113 dB(A)</td><td>Rango de mediciones recogido por la OMS</td></tr>
-            <tr><td>Dispositivos personales en general</td><td>75–136 dB(A) máximo</td><td>Rango amplio; no sirve para un caso concreto</td></tr>
-            <tr><td>Uso habitual de usuarios</td><td>75–105 dB</td><td>Estimación recogida por la OMS</td></tr>
-          </tbody>
-        </table>
-      </article>
+// Barra de progreso del scroll
+const progreso = document.getElementById('progreso');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progreso.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+}, { passive: true });
 
-      <article class="bloque">
-        <h3>4. Factores que cambian el riesgo</h3>
-        <ul>
-          <li>Los intraaurales tienden a producir mayor exposición que otros auriculares al mismo volumen, por su mejor sellado.</li>
-          <li>Un ajuste más hermético puede aumentar el nivel percibido hasta 16 dB.</li>
-          <li>En ambientes ruidosos suele subir el volumen; conviene usar cancelación de ruido o buen aislamiento.</li>
-          <li>La duración importa tanto como el nivel: el daño se relaciona con energía acumulada.</li>
-          <li>Las pausas reducen la exposición futura, pero no compensan una dosis ya recibida.</li>
-          <li>La OMS/ITU recomienda 75 dB(A) durante 40 h semanales para niños y usuarios sensibles.</li>
-          <li>Los picos de presión acústica también importan y no quedan reflejados en una media.</li>
-        </ul>
-      </article>
+// Menú
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.onclick = () => { const abre = !menu.classList.contains('abierto'); menu.classList.toggle('abierto', abre); burger.setAttribute('aria-expanded', String(abre)); };
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('abierto'); burger.setAttribute('aria-expanded', 'false'); }));
 
-      <article class="bloque">
-        <h3>5. Tiempos orientativos</h3>
-        <h4>NIOSH: 85 dB(A) durante 8 h, intercambio de 3 dB</h4>
-        <table class="tabla">
-          <thead><tr><th>Nivel estimado</th><th>Tiempo máximo diario</th></tr></thead>
-          <tbody>
-            <tr><td>85 dB(A)</td><td>8 h</td></tr>
-            <tr><td>88 dB(A)</td><td>4 h</td></tr>
-            <tr><td>91 dB(A)</td><td>2 h</td></tr>
-            <tr><td>94 dB(A)</td><td>1 h</td></tr>
-            <tr><td>97 dB(A)</td><td>30 min</td></tr>
-            <tr><td>100 dB(A)</td><td>15 min</td></tr>
-            <tr><td>103 dB(A)</td><td>7,5 min</td></tr>
-            <tr><td>106 dB(A)</td><td>3,75 min</td></tr>
-          </tbody>
-        </table>
-        <h4>OMS/ITU: 80 dB(A) durante 40 h semanales</h4>
-        <table class="tabla">
-          <thead><tr><th>Nivel estimado</th><th>Tiempo máximo semanal</th></tr></thead>
-          <tbody>
-            <tr><td>80 dB(A)</td><td>40 h</td></tr>
-            <tr><td>83 dB(A)</td><td>20 h</td></tr>
-            <tr><td>86 dB(A)</td><td>10 h</td></tr>
-            <tr><td>89 dB(A)</td><td>5 h</td></tr>
-            <tr><td>92 dB(A)</td><td>2,5 h</td></tr>
-            <tr><td>95 dB(A)</td><td>1,25 h</td></tr>
-            <tr><td>98 dB(A)</td><td>37,5 min</td></tr>
-          </tbody>
-        </table>
-      </article>
+// Tooltip
+const tip = document.createElement('div');
+tip.className = 'tip'; tip.setAttribute('role', 'status');
+document.body.appendChild(tip);
+function muestraTip(html, x, y){
+  tip.innerHTML = html;
+  const w = tip.offsetWidth;
+  let left = x + 18;
+  if (left + w > innerWidth - 12) left = x - w - 18;
+  tip.style.left = left + 'px';
+  tip.style.top = (y + 18) + 'px';
+  tip.classList.add('visible');
+}
+function ocultaTip(){ tip.classList.remove('visible'); }
+addEventListener('scroll', ocultaTip, { passive: true });
 
-      <article class="bloque">
-        <h3>6. Señales de alarma</h3>
-        <ul>
-          <li>Zumbido o pitido, sobre todo si persiste tras dejar de escuchar.</li>
-          <li>Sensación de oído tapado, presión o entumecimiento.</li>
-          <li>Dificultad para entender conversaciones en ambientes ruidosos.</li>
-          <li>Necesidad creciente de subir el volumen.</li>
-          <li>Hipersensibilidad temporal a sonidos normales.</li>
-        </ul>
-        <p>Consulta a un médico o audiólogo si el zumbido o el oído tapado dura más de 24–48 horas, si aparece de forma súbita, si hay pérdida auditiva evidente, dolor, vértigo o descarga. La pérdida auditiva inducida por ruido suele ser gradual e irreversible.</p>
-      </article>
+// Revelado y contadores al entrar en pantalla
+function contar(el){
+  const fin = parseInt(el.textContent, 10);
+  if (isNaN(fin) || reduce) return;
+  const t0 = performance.now(), dur = 1400;
+  (function paso(t){
+    const k = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(paso);
+  })(t0);
+}
+const ioRevela = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('visible');
+  e.target.querySelectorAll('[data-contar]').forEach(contar);
+  ioRevela.unobserve(e.target);
+}), { threshold: 0.2 });
+document.querySelectorAll('.reveal').forEach(el => ioRevela.observe(el));
 
-      <article class="bloque">
-        <h3>7. Evidencia en jóvenes</h3>
-        <table class="tabla">
-          <thead><tr><th>Año</th><th>Fuente</th><th>Dato</th></tr></thead>
-          <tbody>
-            <tr><td>2015</td><td>OMS</td><td>1.100 millones de jóvenes de 12–35 años en riesgo por escucha insegura; cerca del 50 % se expone a niveles inseguros con dispositivos personales y 40 % en ocio.</td></tr>
-            <tr><td>2015</td><td>OMS</td><td>En EE. UU., la pérdida auditiva en adolescentes de 12–19 años pasó del 3,5 % en 1994 al 5,3 % en 2006.</td></tr>
-            <tr><td>2019</td><td>OMS</td><td>Más de 1.000 millones de jóvenes de 12–35 años en riesgo por exposición recreativa a sonidos fuertes.</td></tr>
-            <tr><td>2022</td><td>OMS</td><td>Más de 1.000 millones de personas de 12–35 años en riesgo por música y sonidos recreativos prolongados o excesivos.</td></tr>
-            <tr><td>2015</td><td>OMS</td><td>Salida de dispositivos personales: 75–136 dB; uso habitual: 75–105 dB.</td></tr>
-          </tbody>
-        </table>
-      </article>
+// Barras de horas al mes
+const barras = document.getElementById('barras');
+meses.forEach((m, i) => {
+  const d = document.createElement('div');
+  d.style.height = horasEj[i] + 'px';
+  d.style.transitionDelay = (i * 60) + 'ms';
+  d.title = m + ': ' + horasEj[i] + ' h (ejemplo)';
+  d.innerHTML = '<span>' + m + '</span>';
+  d.addEventListener('pointerenter', ev => muestraTip('<b>' + m + '</b><br>' + horasEj[i] + ' h (ejemplo)', ev.clientX, ev.clientY));
+  d.addEventListener('pointerleave', ocultaTip);
+  barras.appendChild(d);
+});
 
-      <article class="bloque">
-        <h3>Aviso</h3>
-        <p>Esta información es exclusivamente orientativa y educativa. No diagnostica, no mide el nivel sonoro real y no sustituye una prueba auditiva, una valoración médica ni el asesoramiento de un audiólogo.</p>
-      </article>
+// Círculos con el artista principal de cada mes, que aterrizan sobre cada barra
+const liberar = document.getElementById('liberar');
+const artistaPrincipal = i => {
+  let mejor = Object.keys(EVOLUCION)[0], max = -1;
+  Object.keys(EVOLUCION).forEach(n => { const v = MINUTOS[n][MKEYS[i]][0]; if (v > max) { max = v; mejor = n; } });
+  return mejor;
+};
+const circulos = [];
+for (let i = 0; i < meses.length; i++) {
+  const nom = artistaPrincipal(i);
+  const c = document.createElement('div');
+  c.className = 'circ';
+  c.style.background = COLORES[Object.keys(EVOLUCION).indexOf(nom)];
+  c.textContent = nom.charAt(0);
+  c.dataset.nombre = nom;
+  c.dataset.i = i;
+  c.addEventListener('pointerenter', ev => muestraTip('<b>' + nom + '</b>', ev.clientX, ev.clientY));
+  c.addEventListener('pointerleave', ocultaTip);
+  document.body.appendChild(c);
+  circulos.push(c);
+}
+function posiciona(c){
+  const b = barras.children[+c.dataset.i];
+  if (!b) return;
+  const r = b.getBoundingClientRect();
+  c.style.left = (r.left + r.width / 2 - c.offsetWidth / 2) + 'px';
+  c.style.top = (r.top - c.offsetHeight - 10) + 'px';
+}
+let volado = false, soltado = false;
+function vuelaCirculos(){
+  if (volado || soltado || reduce) return;
+  volado = true;
+  circulos.forEach((c, k) => {
+    posiciona(c);
+    const r = c.getBoundingClientRect();
+    const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight - r.top + 80;
+    c.classList.add('on');
+    c.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.4)', opacity: 0 },
+      { transform: 'translate(0px,0px) scale(1)', opacity: 1 }
+    ], { duration: 520, delay: 900 + k * 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  });
+  setTimeout(() => { if (!soltado) liberar.hidden = false; }, 900 + circulos.length * 380 + 500);
+}
+const ioBarras = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) vuelaCirculos();
+}), { threshold: 0.5 });
+ioBarras.observe(document.getElementById('historial'));
+function soltaCirculos(){
+  liberar.hidden = true;
+  soltado = true;
+  const orden = circulos.slice().reverse();
+  orden.forEach((c, k) => {
+    const r = c.getBoundingClientRect();
+    const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight - r.top + 80;
+    const anim = c.animate([
+      { transform: 'translate(0px,0px) scale(1)', opacity: 1 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.4)', opacity: 0 }
+    ], { duration: 520, delay: k * 380, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+    anim.onfinish = () => { anim.cancel(); c.classList.remove('on'); };
+  });
+}
+liberar.addEventListener('click', soltaCirculos);
+// Los círculos siguen a su barra al hacer scroll o cambiar de tamaño
+function recoloca(){ if (volado && !soltado) circulos.forEach(posiciona); }
+addEventListener('scroll', recoloca, { passive: true });
+addEventListener('resize', recoloca);
 
-      <article class="bloque">
-        <h3>Fuentes</h3>
-        <ul>
-          <li>OMS, <a href="https://www.who.int/publications/i/item/making-listening-safe" target="_blank" rel="noopener">Making listening safe</a> (2015).</li>
-          <li>OMS/UIT, <a href="https://who.int/publications/i/item/9789241515276" target="_blank" rel="noopener">Safe listening devices and systems: a WHO-ITU standard</a>.</li>
-          <li>UIT-T H.870 (2022), <a href="https://www.itu.int/dms_pubrec/itu-t/rec/h/T-REC-H.870-202203-I!!TOC-HTM-E.htm" target="_blank" rel="noopener">Guidelines for safe listening devices/systems</a>.</li>
-          <li>NIOSH, <a href="https://www.cdc.gov/niosh/docs/98-126" target="_blank" rel="noopener">Criteria for a Recommended Standard: Occupational Noise Exposure</a> (publicación 98-126, 1998).</li>
-          <li>OSHA, <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95" target="_blank" rel="noopener">29 CFR 1910.95, Occupational noise exposure</a>.</li>
-          <li>Directiva 2003/10/CE, <a href="https://eur-lex.europa.eu/eli/dir/2003/10/oj/eng" target="_blank" rel="noopener">sobre la exposición de los trabajadores al ruido</a>.</li>
-          <li>OMS, <a href="https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening" target="_blank" rel="noopener">Deafness and hearing loss: Safe listening</a> (preguntas frecuentes): 80 dB durante 40 h semanales, 90 dB durante 4 h, y ajustar el volumen a no más del 60 % del máximo.</li>
-          <li>OMS, <a href="https://www.who.int/news/item/17-01-2024-video-gamers-worldwide-may-be-risking-irreversible-hearing-loss-and-or-tinnitus" target="_blank" rel="noopener">Video gamers worldwide may be risking irreversible hearing loss and/or tinnitus</a> (2024): intercambio de 3 dB, con ejemplos de 83 y 86 dB.</li>
-          <li>CDC/NIOSH, <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">Noise-Induced Hearing Loss</a>: límite recomendado de 85 dBA en una jornada de ocho horas, con intercambio de 3 dB.</li>
-        </ul>
-      </article>
+// Mes a mes
+const sel = document.getElementById('selMes');
+meses.forEach((m, i) => sel.insertAdjacentHTML('beforeend', `<option value="${i}" ${i===12?'selected':''}>${m}</option>`));
+function pintaRanking(){
+  const i = +sel.value; const r = document.getElementById('ranking');
+  const orden = Object.entries(EVOLUCION).sort((a,b) => b[1][i]-a[1][i]);
+  const max = Math.max(...orden.map(o => o[1][i]), 1);
+  r.innerHTML = '<h3>Artistas de ' + meses[i] + '</h3>' + orden.map(([n,v]) => `<p style="margin:8px 0;color:var(--tinta)"><strong>${n}</strong> · ${v[i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</p><div class="ranking-barra" style="height:24px;background:var(--rosa);border-radius:12px;width:${Math.max(3, v[i]/max*100)}%;margin-bottom:10px"></div>`).join('');
+}
+sel.onchange = pintaRanking; pintaRanking();
 
-      <p class="pendiente">Pendiente: la calculadora personal, en la que el visitante introduce su tiempo de escucha semanal y su tipo de auricular.</p>
-    </section>
+// Evolución de artistas
+const L=50, R=780, TP=20, B=290, MAX=750;
+const xs = i => L + i*(R-L)/12, ys = v => B - v/MAX*(B-TP);
+const svgEv = document.getElementById('evolucion');
+[0,250,500,750].forEach(v => svgEv.insertAdjacentHTML('beforeend', `<line x1="${L}" x2="${R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#2a1206" stroke-opacity=".2"/><text x="8" y="${ys(v)+5}" font-size="14" fill="#6B6259">${v}</text>`));
+meses.forEach((m,i) => svgEv.insertAdjacentHTML('beforeend', `<text x="${xs(i)-18}" y="318" font-size="12" fill="#6B6259">${m}</text>`));
+const leyenda = document.getElementById('leyenda');
+Object.entries(EVOLUCION).forEach(([nombre, vals], k) => {
+  const d = vals.map((v,i) => (i?'L':'M') + xs(i).toFixed(1) + ' ' + ys(v).toFixed(1)).join(' ');
+  svgEv.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${d}" fill="none" stroke="${COLORES[k]}" stroke-width="3" stroke-linejoin="round"><title>${nombre}</title></path>`);
+  leyenda.insertAdjacentHTML('beforeend', `<span><i style="background:${COLORES[k]}"></i>${nombre}</span>`);
+});
+const guia = document.createElementNS(NS, 'line');
+guia.setAttribute('class', 'guia'); guia.setAttribute('y1', TP); guia.setAttribute('y2', B);
+svgEv.appendChild(guia);
+Object.entries(EVOLUCION).forEach(([n, v], k) => {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('class', 'punto'); c.setAttribute('cx', xs(12)); c.setAttribute('cy', ys(v[12])); c.setAttribute('r', 5); c.setAttribute('fill', COLORES[k]);
+  svgEv.appendChild(c);
+});
+meses.forEach((m, i) => {
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('class', 'hit');
+  r.setAttribute('x', xs(i) - (R - L) / 24); r.setAttribute('y', TP);
+  r.setAttribute('width', (R - L) / 12); r.setAttribute('height', B - TP);
+  svgEv.appendChild(r);
+  r.addEventListener('pointerenter', ev => {
+    guia.setAttribute('x1', xs(i)); guia.setAttribute('x2', xs(i)); guia.classList.add('visible');
+    const filas = Object.entries(EVOLUCION).map(([n, v], k) => `<div><span style="color:${COLORES[k]}">●</span> <b>${n}</b>: ${v[i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</div>`).join('');
+    muestraTip(`<div style="color:var(--amarillo);font-weight:700;margin-bottom:6px">${m}</div>${filas}`, ev.clientX, ev.clientY);
+  });
+  r.addEventListener('pointerleave', () => { guia.classList.remove('visible'); ocultaTip(); });
+});
 
-    <!-- 5. CONCLUSIÓN -->
-    <section id="conclusion" class="seccion" aria-labelledby="t-concl" hidden>
-      <h2 class="titular" id="t-concl">Conclusión</h2>
-      <article class="bloque">
-        <h3>Lo que dicen mis datos</h3>
-        <p>Los datos van del 26 de octubre de 2025 al 27 de octubre de 2026, así que «2025» solo cubre octubre, noviembre y diciembre. En ese periodo escuché música de <strong>681 artistas distintos</strong> y sumé <strong>1.004,7 horas</strong> de escucha.</p>
+// Gráfica de dB: T = 40 / 2^((L−80)/3)
+const svgDb = document.getElementById('dbgrafica');
+const pxL = l => 50 + (l-80)/20*740, pyT = t => 290 - Math.min(t,40)/40*260;
+[0,10,20,30,40].forEach(h => svgDb.insertAdjacentHTML('beforeend', `<line x1="50" x2="790" y1="${pyT(h)}" y2="${pyT(h)}" stroke="#2a1206" stroke-opacity=".2"/><text x="8" y="${pyT(h)+5}" font-size="14" fill="#6B6259">${h} h</text>`));
+[80,85,90,95,100].forEach(l => svgDb.insertAdjacentHTML('beforeend', `<text x="${pxL(l)-12}" y="318" font-size="14" fill="#6B6259">${l} dB</text>`));
+let dPath = '';
+for (let l=80; l<=100; l++){ const t = 40/Math.pow(2,(l-80)/3); dPath += (l===80?'M':'L') + pxL(l).toFixed(1) + ' ' + pyT(t).toFixed(1) + ' '; }
+svgDb.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${dPath}" pathLength="1" fill="none" stroke="#E43D12" stroke-width="4"/><circle cx="${pxL(80)}" cy="${pyT(40)}" r="6" fill="#2a1206"/><text x="${pxL(80)+12}" y="${pyT(40)+4}" font-size="15" fill="#2a1206">80 dB: 40 h</text>`);
+svgDb.addEventListener('pointermove', ev => {
+  const box = svgDb.getBoundingClientRect();
+  const xv = (ev.clientX - box.left) / box.width * 800;
+  const Lv = Math.min(100, Math.max(80, 80 + (xv - 50) / 740 * 20));
+  const Tv = 40 / Math.pow(2, (Lv - 80) / 3);
+  const txt = Tv >= 1 ? Tv.toFixed(1).replace('.', ',') + ' h' : Math.round(Tv * 60) + ' min';
+  muestraTip(`<b>${Math.round(Lv)} dB</b><br>Tiempo seguro: ${txt} al día`, ev.clientX, ev.clientY);
+});
+svgDb.addEventListener('pointerleave', ocultaTip);
+svgEv.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
 
-        <h4>Tipos de música</h4>
-        <p>Mis datos de escucha no indican el género de cada canción. Lo más cercano es la lista de intereses musicales que Spotify me asigna en sus inferencias: pop, trap, hip-hop, old school hip-hop, rock, funk brasileño, indie, soul, punk, latino, R&amp;B y reguetón. Son lo que Spotify cree que me gusta, no un análisis de mis canciones.</p>
+// Tabla de niveles, ligada a los artistas por minutos totales
+(function(){
+  const niveles = [{L:80,c:'var(--verde)',t:'#fff'},{L:83,c:'var(--amarillo)',t:'var(--tinta)'},{L:86,c:'var(--rosa)',t:'#fff'},{L:89,c:'var(--rojo)',t:'#fff'},{L:92,c:'var(--rojo-texto)',t:'#fff'},{L:95,c:'var(--tinta)',t:'#fff'}];
+  const total = n => Object.values(MINUTOS[n]).reduce((s, v) => s + v[0], 0);
+  const orden = Object.keys(EVOLUCION).sort((a, b) => total(b) - total(a));
+  const txt = T => { const h = Math.floor(T), m = Math.round((T - h) * 60); return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; };
+  document.getElementById('tablaDb').innerHTML = '<p class="nota">Cada nivel está ligado a uno de tus artistas, ordenados por minutos totales escuchados en tu historial.</p>' + niveles.map((n, i) => {
+    const T = 40 / Math.pow(2, (n.L - 80) / 3), a = orden[i];
+    return `<div class="fila" style="transition-delay:${i*130}ms"><span class="punto-dB" style="background:${n.c}"></span><span class="db">${n.L} dB(A)</span><span class="tiempo">${txt(T)} al día</span><span class="artista"><span class="pastilla" style="background:${n.c};color:${n.t}">${a}</span> <span>${fmt(total(a))} min en tu historial</span></span></div>`;
+  }).join('');
+})();
 
-        <h4>Canciones más repetidas</h4>
-        <ol class="ranking">
-          <li>What’s Ur Vibe? (Young Miko), 211 reproducciones</li>
-          <li>BANE (Lucho RK), 201 reproducciones</li>
-          <li>Plug (Type Shit) (Young Miko), 197 reproducciones</li>
-          <li>Traviesa (feat. Eladio Carrión) (Young Miko), 194 reproducciones</li>
-          <li>Superglue (Dillom), 167 reproducciones</li>
-        </ol>
+// Comparativa
+const horasRange = document.getElementById('horasDia');
+function pintaComparativa(){
+  const h = +horasRange.value; document.getElementById('horasOut').textContent = h;
+  const limiteDia = 40/7; const pct = Math.min(100, h/limiteDia*100);
+  document.getElementById('barraMis').style.width = pct + '%';
+  document.getElementById('notaMis').textContent = h <= limiteDia
+    ? `Te quedan ${(limiteDia-h).toFixed(1)} h.`
+    : `Superas el límite en ${(h-limiteDia).toFixed(1)} h.`;
+}
+horasRange.oninput = pintaComparativa; pintaComparativa();
 
-        <h4>Mes con más escucha</h4>
-        <p>Mayo de 2026, con <strong>137,5 horas</strong>. Es el mes en el que más tiempo escuché música.</p>
-
-        <h4>Artista más escuchado cada mes</h4>
-        <p>Ordenado por horas de escucha.</p>
-        <table class="tabla">
-          <thead><tr><th>Mes</th><th>Artista</th><th>Horas</th></tr></thead>
-          <tbody>
-            <tr><td>oct 2025</td><td>CA7RIEL &amp; Paco Amoroso</td><td>6,5 h</td></tr>
-            <tr><td>nov 2025</td><td>Young Miko</td><td>33,0 h</td></tr>
-            <tr><td>dic 2025</td><td>Young Miko</td><td>13,3 h</td></tr>
-            <tr><td>ene 2026</td><td>Young Miko</td><td>9,3 h</td></tr>
-            <tr><td>feb 2026</td><td>Alejo</td><td>6,7 h</td></tr>
-            <tr><td>mar 2026</td><td>Munic HB</td><td>6,5 h</td></tr>
-            <tr><td>abr 2026</td><td>ELENA ROSE</td><td>11,9 h</td></tr>
-            <tr><td>may 2026</td><td>Eladio Carrión</td><td>32,2 h</td></tr>
-            <tr><td>jun 2026</td><td>Young Miko</td><td>9,6 h</td></tr>
-            <tr><td>jul 2026</td><td>Young Miko</td><td>8,6 h</td></tr>
-            <tr><td>ago 2026</td><td>Conep</td><td>3,1 h</td></tr>
-            <tr><td>sep 2026</td><td>Natiruts</td><td>3,7 h</td></tr>
-            <tr><td>oct 2026</td><td>Lucho RK</td><td>8,9 h</td></tr>
-          </tbody>
-        </table>
-      </article>
-
-      <article class="bloque">
-        <h3>Cálculo de dB y tiempo a ese volumen</h3>
-        <p>Tomo el 60 % del volumen del móvil, que la OMS recomienda no superar. Para ver el orden de magnitud, calculo a 63 y 67 dB(A), niveles de ejemplo.</p>
-        <p><strong>Fórmula OMS/ITU (modo 1, adultos):</strong> T(L) = 40 / 2<sup>(L − 80) / 3</sup> horas por semana.</p>
-        <p>A 67 dB(A): 40 / 2<sup>−13/3</sup> ≈ <strong>806 horas por semana</strong>. A 63 dB(A): ≈ <strong>2.032 horas por semana</strong>.</p>
-        <p><strong>Fórmula NIOSH (criterio conservador):</strong> T(L) = 8 / 2<sup>(L − 85) / 3</sup> horas al día.</p>
-        <p>A 67 dB(A): ≈ <strong>512 horas al día</strong>. A 63 dB(A): ≈ <strong>1.290 horas al día</strong>.</p>
-        <p>La regla de 3 dB, que el tiempo se reduce a la mitad con cada subida de 3 dB, es la que usan la <a href="https://www.who.int/news/item/17-01-2024-video-gamers-worldwide-may-be-risking-irreversible-hearing-loss-and-or-tinnitus" target="_blank" rel="noopener">OMS</a> y el <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">NIOSH</a>. Las fórmulas son la forma matemática de esa regla.</p>
-        <p>Con ese volumen, el tiempo no es un límite real: supera de sobra cualquier semana o día. El límite empieza a importar cuando el nivel sube: la OMS fija 40 horas semanales a 80 dB(A).</p>
-      </article>
-
-      <article class="bloque">
-        <h3>Conclusión personal</h3>
-        <p>Lo que más me importa de esta web es que la gente tome conciencia de su salud auditiva. Somos jóvenes, pero todos envejecemos, y el oído empeora con los años. Usar bien los auriculares es una forma de cuidarlo desde ahora.</p>
-        <p>Esta web también me sirve a mí. Al ver cuántas horas escucho, puedo regularme, y también el volumen. Muchas veces no nos damos cuenta de que tenemos el volumen muy alto. El oído se acostumbra a ese nivel y dejamos de notarlo, y así no llegamos a ver que puede traer problemas en el futuro.</p>
-      </article>
-    </section>
-
-
-  </main>
-
-  <footer class="pie">Elisava · Configurar la IA · Mario Fernandes · <a href="https://github.com/mario2005junior-star/Proyecto_Web_Elisava_Mario/blob/main/project-definition/FICHAS-LOOP.md">Proceso y fichas del loop</a></footer>
-
-  <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=4"></script>
+// Calculadora
+const horasSem = document.getElementById('horasSem'), vol = document.getElementById('volumen');
+vol.oninput = () => document.getElementById('volOut').textContent = vol.value;
+function calcular(){
+  const h = Math.max(0, +horasSem.value || 0), l = +vol.value;
+  const limite = 40 / Math.pow(2, (l-80)/3);
+  const pct = h / limite * 100;
+  document.getElementById('marcadorRes').style.left = Math.min(100, Math.max(0, pct / 2)) + '%';
+  let frase, detalle;
+  if (pct < 60) { frase = "Por debajo del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A).`; }
+  else if (pct <= 100) { frase = "Cerca del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A).`; }
+  else { frase = "Por encima del límite."; detalle = `${pct.toFixed(0)} % del tiempo a ${l} dB(A). Baja el volumen.`; }
+  document.getElementById('fraseRes').textContent = frase;
+  document.getElementById('detalleRes').textContent = detalle;
+}
+document.getElementById('calcular').onclick = calcular;
+horasSem.oninput = calcular; vol.oninput = calcular;
+</script>
 </body>
 </html>
