@@ -174,6 +174,11 @@ input,select,option{color:var(--tinta);background-color:var(--blanco);color-sche
 section[aria-label="Portada"] .boton{animation:respira 2.4s ease-in-out infinite;transform-origin:center}
 @media (prefers-reduced-motion: reduce){section[aria-label="Portada"] .boton{animation:none}}
 </style>
+<style>
+.reproductor-fondo{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#2a1206;padding:6px 12px 0;box-shadow:0 -4px 14px rgba(42,18,6,.25)}
+.reproductor-fondo p{margin:0 0 4px;font-family:'BBH Bartle',sans-serif;color:#EBE9E1;font-size:12px;letter-spacing:.04em}
+body{padding-bottom:170px}
+</style>
 </head>
 <body>
 <div id="fondo" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
@@ -220,15 +225,15 @@ section[aria-label="Portada"] .boton{animation:respira 2.4s ease-in-out infinite
   <p>Y quién lo sonó.</p>
   <div class="caja"><svg id="evolucion" viewBox="0 0 800 340" width="100%" role="img" aria-label="Gráfica de evolución mensual de seis artistas"></svg></div>
   <div class="leyenda" id="leyenda"></div>
-  <h3 style="margin-top:40px">Escúchalos en Spotify</h3>
-  <p class="nota">Se abre el perfil de cada artista en Spotify. Pulsa play allí.</p>
+  <h3 style="margin-top:40px">Escúchalos</h3>
+  <p class="nota">Pulsa play en cada reproductor. Si no tienes sesión en Spotify, solo suenan fragmentos.</p>
   <div class="grid2">
-    <a class="boton" href="https://open.spotify.com/artist/3qsKSpcV3ncke3hw52JSMB" target="_blank" rel="noopener">Young Miko</a>
-    <a class="boton" href="https://open.spotify.com/artist/5XJDexmWFLWOkjOEjOVX3e" target="_blank" rel="noopener">Eladio Carrión</a>
-    <a class="boton" href="https://open.spotify.com/artist/6I8TDGeUmmLom8auKPzMdX" target="_blank" rel="noopener">CA7RIEL &amp; Paco Amoroso</a>
-    <a class="boton" href="https://open.spotify.com/artist/2x7PC78TmgqpEIjaGAZ0Oz" target="_blank" rel="noopener">Trueno</a>
-    <a class="boton" href="https://open.spotify.com/artist/2qWK8K2Jfh67UqtwY8tCW6" target="_blank" rel="noopener">YSY A</a>
-    <a class="boton" href="https://open.spotify.com/artist/1y6tVxTqgNfqxTayfohSKJ" target="_blank" rel="noopener">Lucho RK</a>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/3qsKSpcV3ncke3hw52JSMB?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Young Miko en Spotify"></iframe>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/5XJDexmWFLWOkjOEjOVX3e?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Eladio Carrión en Spotify"></iframe>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/6I8TDGeUmmLom8auKPzMdX?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CA7RIEL &amp; Paco Amoroso en Spotify"></iframe>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/2x7PC78TmgqpEIjaGAZ0Oz?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Trueno en Spotify"></iframe>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/2qWK8K2Jfh67UqtwY8tCW6?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="YSY A en Spotify"></iframe>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/1y6tVxTqgNfqxTayfohSKJ?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Lucho RK en Spotify"></iframe>
   </div>
 </section>
 
@@ -775,5 +780,9 @@ svgDb.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
 })();
 ir(0);
 </script>
+<div class="reproductor-fondo">
+  <p>♪ Música de fondo · pulsa play</p>
+  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZEVXgvuLLK4005a0?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Mi música de fondo en Spotify"></iframe>
+</div>
 </body>
 </html>
