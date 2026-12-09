@@ -120,6 +120,8 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .aviso-caja{background:var(--crema);border-radius:16px;padding:36px;max-width:560px;color:var(--tinta)}
 .aviso-caja h2{font-size:clamp(40px,6vw,64px);color:var(--rojo)}
 .aviso-caja .boton{margin:8px 10px 0 0}
+.p5-wrap{width:100%;height:340px;position:relative}
+.p5-wrap canvas{display:block;width:100%!important;height:340px!important}
 @media (max-width: 900px){
   .seccion,footer{padding:110px 24px 100px}
   .grid2,.grid3{grid-template-columns:1fr}
@@ -184,7 +186,8 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
   <div class="inner">
     <div class="reveal"><h2 class="display">Mis artistas</h2>
     <p class="frase">Y quién lo sonó.</p>
-    <div class="caja"><svg id="evolucion" viewBox="0 0 800 340" width="100%" role="img" aria-label="Gráfica de evolución mensual de seis artistas"></svg></div>
+    <div class="caja"><div id="evolucionP5" class="p5-wrap" role="img" aria-label="Gráfica animada de evolución mensual de seis artistas"></div>
+    <svg id="evolucion" style="display:none" viewBox="0 0 800 340" width="100%" aria-hidden="true"></svg></div>
     <div class="leyenda" id="leyenda"></div>
     <h3 style="margin-top:40px">Escúchalos</h3>
     <p class="nota">Pulsa play en cada reproductor. Si no tienes sesión en Spotify, solo suenan fragmentos.</p>
@@ -602,6 +605,65 @@ document.getElementById('btn-con').addEventListener('click', () => {
 document.getElementById('btn-sin').addEventListener('click', () => {
   document.getElementById('aviso-musica').hidden = true;
 });
+</script>
+<script src="lib/p5.min.js"></script>
+<script>
+// Gráfica de evolución con p5.js: las líneas crecen mes a mes al entrar en la sección
+const evoP5Wrap = document.getElementById('evolucionP5');
+const claves = Object.keys(EVOLUCION);
+const EV_PAD = { l: 44, r: 16, t: 20, b: 40 }, EV_H = 340;
+let evoProgreso = reduce ? 1 : 0, evoIniciado = reduce, evoHover = -1;
+new p5(p => {
+  const anchoEv = () => evoP5Wrap.clientWidth;
+  const xEv = i => EV_PAD.l + i * (anchoEv() - EV_PAD.l - EV_PAD.r) / 12;
+  const yEv = v => EV_H - EV_PAD.b - v / 750 * (EV_H - EV_PAD.t - EV_PAD.b);
+  p.setup = () => { const c = p.createCanvas(anchoEv(), EV_H); c.parent(evoP5Wrap); p.textFont('IBM Plex Serif'); };
+  addEventListener('resize', () => p.resizeCanvas(anchoEv(), EV_H));
+  p.draw = () => {
+    p.clear();
+    if (evoIniciado && evoProgreso < 1) evoProgreso = Math.min(1, evoProgreso + 0.012);
+    p.stroke(42, 18, 6, 45); p.strokeWeight(1); p.noFill();
+    [0, 250, 500, 750].forEach(v => p.line(EV_PAD.l, yEv(v), anchoEv() - EV_PAD.r, yEv(v)));
+    p.noStroke(); p.fill(107, 98, 89); p.textSize(13); p.textAlign(p.LEFT, p.CENTER);
+    [0, 250, 500, 750].forEach(v => p.text(v, 4, yEv(v)));
+    p.textAlign(p.CENTER, p.TOP); p.textSize(12);
+    meses.forEach((m, i) => p.text(m, xEv(i), EV_H - EV_PAD.b + 12));
+    const paso = evoProgreso * 12;
+    claves.forEach((n, k) => {
+      const vals = EVOLUCION[n], pts = [];
+      for (let i = 0; i <= 12 && i <= paso + 0.001; i++) pts.push([xEv(i), yEv(vals[i])]);
+      if (pts.length < 2) return;
+      p.noFill(); p.stroke(COLORES[k]); p.strokeWeight(evoHover >= 0 ? 2 : 3);
+      p.beginShape();
+      p.curveVertex(pts[0][0], pts[0][1]);
+      pts.forEach(q => p.curveVertex(q[0], q[1]));
+      p.curveVertex(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      p.endShape();
+      const ult = pts[pts.length - 1];
+      p.noStroke(); p.fill(COLORES[k]); p.ellipse(ult[0], ult[1], 8 + 4 * Math.sin(p.frameCount * 0.08));
+    });
+    const ancho = anchoEv();
+    const dentro = p.mouseX >= EV_PAD.l && p.mouseX <= ancho - EV_PAD.r && p.mouseY >= 0 && p.mouseY <= EV_H;
+    if (dentro && evoProgreso > 0) {
+      const i = Math.max(0, Math.min(12, Math.round((p.mouseX - EV_PAD.l) / ((ancho - EV_PAD.l - EV_PAD.r) / 12))));
+      const rect = evoP5Wrap.getBoundingClientRect();
+      if (i !== evoHover) {
+        evoHover = i;
+        const filas = claves.map((n, k) => `<div><span style="color:${COLORES[k]}">●</span> <b>${n}</b>: ${EVOLUCION[n][i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</div>`).join('');
+        muestraTip(`<div style="color:var(--amarillo);font-weight:700;margin-bottom:6px">${meses[i]}</div>${filas}`, rect.left + p.mouseX, rect.top + p.mouseY);
+      } else {
+        tip.style.left = (rect.left + p.mouseX + 18) + 'px';
+        tip.style.top = (rect.top + p.mouseY + 18) + 'px';
+      }
+      p.stroke(42, 18, 6, 90); p.strokeWeight(1);
+      p.drawingContext.setLineDash([4, 4]);
+      p.line(xEv(i), EV_PAD.t, xEv(i), EV_H - EV_PAD.b);
+      p.drawingContext.setLineDash([]);
+    } else if (evoHover !== -1) { evoHover = -1; ocultaTip(); }
+  };
+});
+const ioEv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { evoIniciado = true; ioEv.disconnect(); } }), { threshold: 0.3 });
+ioEv.observe(document.getElementById('artistas'));
 </script>
 </body>
 </html>
