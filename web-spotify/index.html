@@ -537,6 +537,10 @@ function pintaRanking(){
   const fin = e => { if (!arrastra) return; arrastra = false; cont.classList.remove('arrastrando'); const dx = e.clientX - x0; if (dx < -50) ir(pos+1); else if (dx > 50) ir(pos-1); else ir(pos); };
   cont.addEventListener('pointerup', fin);
   cont.addEventListener('pointercancel', fin);
+  let ultimo = 0;
+  cont.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = Date.now(); if (t - ultimo < 450) return; ultimo = t; ir(pos + (e.deltaX > 0 ? 1 : -1)); }, {passive:false});
+  const teclado = e => { if (!cont.isConnected) { window.removeEventListener('keydown', teclado); return; } if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const q = cont.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) return; e.preventDefault(); ir(pos + (e.key === 'ArrowRight' ? 1 : -1)); };
+  window.addEventListener('keydown', teclado);
   ir(0);
 }
 sel.onchange = pintaRanking; pintaRanking();
