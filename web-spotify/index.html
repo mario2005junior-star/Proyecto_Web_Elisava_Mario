@@ -169,6 +169,9 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .top-anio{list-style:none;padding:0;margin:12px 0 0;max-width:820px}
 .top-anio li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:3px solid var(--tinta);padding:10px 0;font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(18px,2vw,26px)}
 .top-anio li span:last-child{font-family:"IBM Plex Serif",serif;font-size:16px;white-space:nowrap}
+.cierre{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-top:72px}
+.oreja-fin{width:min(240px,50vw);aspect-ratio:140/220;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
+.firma{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(110px,14vw,210px);line-height:1;margin:0;color:var(--blanco);transform:rotate(-8deg)}
 </style>
 </head>
 <body>
@@ -355,6 +358,10 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
   <div class="reveal">
     <p class="final">Gracias por escuchar.</p>
     <p class="frase">Esta web no se apaga.</p>
+  </div>
+  <div class="cierre reveal">
+    <div class="oreja-fin" aria-hidden="true"></div>
+    <p class="firma">Mario</p>
   </div>
 </footer>
 
