@@ -2,6 +2,20 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-09 — Web de GitHub: versión con scroll, música, datos y dibujo de fondo
+- **Cambio:** La página publicada (`index.html` de la raíz y `web-spotify/index.html`) pasa a ser la versión con scroll de la vista previa «Web final». La versión con pestañas queda en el historial de git. Se añade:
+  - **Música:** reproductores de Spotify de los seis artistas en «Mis artistas», y un aviso «¿Con música?» al entrar. Si se elige música, aparece una barra fija abajo con la playlist «Tus canciones más escuchadas en 2026».
+  - **Horas al mes:** horas reales de cada mes calculadas del historial de Spotify (sustituyen a los valores de ejemplo). Al pasar por una barra aparecen las 5 canciones más escuchadas de ese mes. Las barras rebotan al crecer y los círculos muestran el logotipo del artista. Mientras los círculos están sobre las barras no se puede bajar hasta pulsar «Liberar oídos».
+  - **Mes a mes:** frases de humor según los minutos del artista ese mes (por ejemplo, «Me estoy quedando sordo como Beethoven» a partir de 500 min).
+  - **Mis artistas:** gráfica de evolución hecha con p5.js, que se construye al entrar en la sección (`lib/p5.min.js`).
+  - **Volumen y tiempo:** bolita arrastrable sobre la curva de dB que muestra el tiempo seguro, y barra de nivel debajo. La bolita muestra la cara del artista que corresponde a cada tramo de 3 dB.
+  - **Fondo:** oreja vectorial (`oreja.svg`) a pantalla completa que se revela de arriba abajo con el scroll y cambia de color. Las secciones rojas y amarillas son ahora semitransparentes para que se vea.
+  - Se quitan los recuadros blancos de gráficas y datos.
+- **Motivo:** Hacer la web más visual, con menos recuadros y con la música, los artistas y los datos integrados en la página.
+- **Archivos afectados:** `index.html`, `web-spotify/index.html`, `oreja.svg`, `web-spotify/oreja.svg`, `lib/p5.min.js`, `web-spotify/lib/p5.min.js`, `fonts.css`, `fonts/`, `project-definition/LOG.md`.
+- **Verificado:** Los datos se calculan con código a partir de los archivos de historial. No se ha probado en móvil ni con el dibujo de fondo renderizado. Las fotos de los artistas y el reproductor de Spotify solo se ven en la web de GitHub, porque la vista previa de Claude bloquea contenido de otros sitios. El audio de Spotify solo suena tras pulsar play y, sin Premium, solo se escuchan fragmentos.
+- **Estado:** completado en `main`. Pendiente de revisión en móvil.
+
 ## 2026-12-02 — Decisiones de estilo: referencia y tipografía
 - **Referencia:** la web de referencia es mentrerespirem.com. Se toma de ella: textos cortos, una idea por pantalla, información extra en «Más información», datos que aparecen al pasar el ratón o al hacer clic, carrusel de datos con «Anterior» y «Siguiente», y control de sonido.
 - **Tipografía:** se quiere una letra parecida a la de «32nd Mondial d’Impro poster series», de Bolid System. Como esa fuente exige licencia de pago para usarla en web, se elige BBH Bartle (licencia OFL, gratuita).
