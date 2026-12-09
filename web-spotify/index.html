@@ -222,7 +222,9 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
   <div class="inner">
     <div class="reveal"><h2 class="display">Volumen y tiempo</h2>
     <p class="frase">Cuanto más alto suena, menos tiempo aguanta tu oído.</p>
-    <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido"></svg></div></div>
+    <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido" style="touch-action:none;cursor:pointer"></svg></div>
+    <label for="dbRange">Nivel de sonido: <output id="dbOut">80</output> dB(A)</label>
+    <input type="range" id="dbRange" min="80" max="100" step="1" value="80"></div>
   </div>
 </section>
 
@@ -549,15 +551,36 @@ const pxL = l => 50 + (l-80)/20*740, pyT = t => 290 - Math.min(t,40)/40*260;
 let dPath = '';
 for (let l=80; l<=100; l++){ const t = 40/Math.pow(2,(l-80)/3); dPath += (l===80?'M':'L') + pxL(l).toFixed(1) + ' ' + pyT(t).toFixed(1) + ' '; }
 svgDb.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${dPath}" pathLength="1" fill="none" stroke="#E43D12" stroke-width="4"/><circle cx="${pxL(80)}" cy="${pyT(40)}" r="6" fill="#2a1206"/><text x="${pxL(80)+12}" y="${pyT(40)+4}" font-size="15" fill="#2a1206">80 dB: 40 h</text>`);
-svgDb.addEventListener('pointermove', ev => {
+// Bolita arrastrable sobre la curva: arrastra o toca la gráfica y lee el tiempo seguro
+const bolita = document.createElementNS(NS, 'g');
+bolita.innerHTML = '<line class="guia-db" x1="0" y1="0" x2="0" y2="0" stroke="#2a1206" stroke-opacity=".5" stroke-dasharray="4 4"/><circle r="12" fill="#E43D12" stroke="#2a1206" stroke-width="3"/><text class="etq-db" font-size="18" fill="#2a1206"></text>';
+svgDb.appendChild(bolita);
+let dbActual = 80, dbArrastra = false;
+const dbRange = document.getElementById('dbRange'), dbOut = document.getElementById('dbOut');
+function pintaBolita(){
+  const T = 40 / Math.pow(2, (dbActual - 80) / 3);
+  const x = pxL(dbActual), y = pyT(T);
+  bolita.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+  const g = bolita.querySelector('.guia-db'); g.setAttribute('y2', 290 - y);
+  const h = Math.floor(T), m = Math.round((T - h) * 60);
+  const txt = (h ? h + ' h ' : '') + (m || !h ? m + ' min' : '');
+  const et = bolita.querySelector('.etq-db');
+  et.textContent = dbActual + ' dB: ' + txt + ' al día';
+  const izq = dbActual > 90;
+  et.setAttribute('x', izq ? -18 : 18); et.setAttribute('y', -18); et.setAttribute('text-anchor', izq ? 'end' : 'start');
+  dbRange.value = dbActual; dbOut.textContent = dbActual;
+}
+function dbDesdeEvento(ev){
   const box = svgDb.getBoundingClientRect();
   const xv = (ev.clientX - box.left) / box.width * 800;
-  const Lv = Math.min(100, Math.max(80, 80 + (xv - 50) / 740 * 20));
-  const Tv = 40 / Math.pow(2, (Lv - 80) / 3);
-  const txt = Tv >= 1 ? Tv.toFixed(1).replace('.', ',') + ' h' : Math.round(Tv * 60) + ' min';
-  muestraTip(`<b>${Math.round(Lv)} dB</b><br>Tiempo seguro: ${txt} al día`, ev.clientX, ev.clientY);
-});
-svgDb.addEventListener('pointerleave', ocultaTip);
+  return Math.round(Math.min(100, Math.max(80, 80 + (xv - 50) / 740 * 20)));
+}
+svgDb.addEventListener('pointerdown', ev => { dbArrastra = true; svgDb.setPointerCapture(ev.pointerId); dbActual = dbDesdeEvento(ev); pintaBolita(); });
+svgDb.addEventListener('pointermove', ev => { if (dbArrastra) { dbActual = dbDesdeEvento(ev); pintaBolita(); } });
+svgDb.addEventListener('pointerup', () => { dbArrastra = false; });
+svgDb.addEventListener('pointercancel', () => { dbArrastra = false; });
+dbRange.addEventListener('input', () => { dbActual = +dbRange.value; pintaBolita(); });
+pintaBolita();
 svgEv.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
 
 // Tabla de niveles, ligada a los artistas por minutos totales
