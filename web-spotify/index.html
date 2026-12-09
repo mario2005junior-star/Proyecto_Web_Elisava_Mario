@@ -190,6 +190,12 @@ body.en-cierre .firma{z-index:2}
 .cifras b{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;font-size:18px}
 @media (max-width:700px){.fila-top{grid-template-columns:28px 50px 1fr}.cifras{display:none}.avatar{width:50px;height:50px}}
 @media (prefers-reduced-motion: reduce){.barra{transform:none!important;transition:none!important}}
+.ecualizador{position:fixed;right:12vw;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;height:220px;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
+body.en-cierre .ecualizador{opacity:1}
+.ecualizador i{display:block;width:12px;border-radius:6px;height:20%;background:var(--rojo);animation:latido calc(.8s + var(--i) * .07s) ease-in-out infinite;animation-delay:calc(var(--i) * -.13s)}
+.ecualizador i:nth-child(even){background:var(--rosa)}
+@keyframes latido{0%,100%{height:18%}50%{height:100%}}
+@media (prefers-reduced-motion: reduce){.ecualizador i{animation:none;height:60%}}
 </style>
 </head>
 <body>
@@ -376,6 +382,7 @@ body.en-cierre .firma{z-index:2}
   <div class="cierre">
     <p class="firma">Mario</p>
   </div>
+  <div class="ecualizador" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
 </footer>
 
 <div class="reproductor-fondo" id="barra-musica" hidden>
