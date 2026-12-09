@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-09 — Mes a mes: cromos de artistas en carrusel
+- **Cambio:** En «Mes a mes» cada artista aparece como un cromo grande (estilo carta) con el logotipo de Spotify, nombre, reproducciones, minutos y la frase de humor. Se navega deslizando a izquierda o derecha, con las flechas ‹ › y con un contador («3 / 6»).
+- **Pendiente:** Revisión visual en móvil y escritorio. En la vista previa del artefacto no cargan los logotipos (solo se ve la inicial).
+
 ## 2026-12-09 — Web de GitHub: versión con scroll, música, datos y dibujo de fondo
 - **Cambio:** La página publicada (`index.html` de la raíz y `web-spotify/index.html`) pasa a ser la versión con scroll de la vista previa «Web final». La versión con pestañas queda en el historial de git. Se añade:
   - **Música:** reproductores de Spotify de los seis artistas en «Mis artistas», y un aviso «¿Con música?» al entrar. Si se elige música, aparece una barra fija abajo con la playlist «Tus canciones más escuchadas en 2026».
