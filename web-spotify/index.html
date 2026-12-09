@@ -114,6 +114,12 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 /* Reproductor de música de fondo (Spotify) fijo abajo */
 .reproductor-fondo{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#2a1206;padding:6px 12px 0;box-shadow:0 -4px 14px rgba(42,18,6,.25)}
 .reproductor-fondo p{margin:0 0 4px;font-family:"BBH Bartle",Impact,sans-serif;color:#EBE9E1;font-size:12px;letter-spacing:.04em;max-width:none}
+/* Aviso de música al entrar */
+.aviso-musica{position:fixed;inset:0;background:rgba(42,18,6,.85);display:flex;align-items:center;justify-content:center;z-index:60;padding:24px}
+.aviso-musica[hidden]{display:none}
+.aviso-caja{background:var(--crema);border-radius:16px;padding:36px;max-width:560px;color:var(--tinta)}
+.aviso-caja h2{font-size:clamp(40px,6vw,64px);color:var(--rojo)}
+.aviso-caja .boton{margin:8px 10px 0 0}
 @media (max-width: 900px){
   .seccion,footer{padding:110px 24px 100px}
   .grid2,.grid3{grid-template-columns:1fr}
@@ -287,9 +293,17 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
   </div>
 </footer>
 
-<div class="reproductor-fondo">
-  <p>♪ Música de fondo · pulsa play</p>
-  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZEVXgvuLLK4005a0?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Mi música de fondo en Spotify"></iframe>
+<div class="reproductor-fondo" id="barra-musica" hidden>
+  <p>♪ Música de fondo · pulsa play si no suena</p>
+  <div id="contenedor-musica"></div>
+</div>
+<div class="aviso-musica" id="aviso-musica" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
+  <div class="aviso-caja">
+    <h2 id="aviso-titulo" class="display">¿Con música?</h2>
+    <p>Puedo poner de fondo mi playlist de Spotify mientras navegas. Si prefieres silencio, elige la segunda opción.</p>
+    <button class="boton" id="btn-con">Con música</button>
+    <button class="boton" id="btn-sin">Silencio</button>
+  </div>
 </div>
 
 <script>
@@ -444,11 +458,12 @@ addEventListener('resize', recoloca);
 // Mes a mes
 const sel = document.getElementById('selMes');
 meses.forEach((m, i) => sel.insertAdjacentHTML('beforeend', `<option value="${i}" ${i===12?'selected':''}>${m}</option>`));
+const humor = m => m >= 500 ? 'Me estoy quedando sordo como Beethoven.' : m >= 300 ? 'Mis oídos piden vacaciones.' : m >= 100 ? 'Mis oídos empiezan a quejarse.' : m > 0 ? 'Oídos en paz, de momento.' : '';
 function pintaRanking(){
   const i = +sel.value; const r = document.getElementById('ranking');
   const orden = Object.entries(EVOLUCION).sort((a,b) => b[1][i]-a[1][i]);
   const max = Math.max(...orden.map(o => o[1][i]), 1);
-  r.innerHTML = '<h3>Artistas de ' + meses[i] + '</h3>' + orden.map(([n,v]) => `<p style="margin:8px 0;color:var(--tinta)"><strong>${n}</strong> · ${v[i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</p><div class="ranking-barra" style="height:24px;background:var(--rosa);border-radius:12px;width:${Math.max(3, v[i]/max*100)}%;margin-bottom:10px"></div>`).join('');
+  r.innerHTML = '<h3>Artistas de ' + meses[i] + '</h3>' + orden.map(([n,v]) => `<p style="margin:8px 0;color:var(--tinta)"><strong>${n}</strong> · ${v[i]} reproducciones · ${fmt(MINUTOS[n][MKEYS[i]][0])} min</p><p style="margin:0 0 8px;font-style:italic;color:var(--rojo-texto)">${humor(MINUTOS[n][MKEYS[i]][0])}</p><div class="ranking-barra" style="height:24px;background:var(--rosa);border-radius:12px;width:${Math.max(3, v[i]/max*100)}%;margin-bottom:10px"></div>`).join('');
 }
 sel.onchange = pintaRanking; pintaRanking();
 
@@ -546,6 +561,25 @@ function calcular(){
 }
 document.getElementById('calcular').onclick = calcular;
 horasSem.oninput = calcular; vol.oninput = calcular;
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script>
+// Música de fondo: el reproductor de Spotify solo arranca tras pulsar un botón
+let iframeAPI = null, pendiente = null;
+window.onSpotifyIframeApiReady = (IFrameAPI) => { iframeAPI = IFrameAPI; if (pendiente) pendiente(); };
+function iniciaMusica(){
+  const el = document.getElementById('contenedor-musica');
+  const arranca = () => iframeAPI.createController(el, { uri: 'spotify:playlist:37i9dQZEVXgvuLLK4005a0', width: '100%', height: 152 }, c => { c.play(); });
+  if (iframeAPI) arranca(); else pendiente = arranca;
+}
+document.getElementById('btn-con').addEventListener('click', () => {
+  document.getElementById('aviso-musica').hidden = true;
+  document.getElementById('barra-musica').hidden = false;
+  iniciaMusica();
+});
+document.getElementById('btn-sin').addEventListener('click', () => {
+  document.getElementById('aviso-musica').hidden = true;
+});
 </script>
 </body>
 </html>
