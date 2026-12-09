@@ -132,6 +132,10 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 /* Reproductor de música de fondo (Spotify) fijo abajo */
 .reproductor-fondo{position:fixed;top:82px;left:14px;width:300px;z-index:50;background:rgba(42,18,6,.92);border-radius:14px;padding:10px 10px 8px;box-shadow:0 6px 18px rgba(42,18,6,.25);opacity:.5;transition:opacity .3s}
 .reproductor-fondo:hover,.reproductor-fondo:focus-within{opacity:1}
+.btn-plegar{display:block;margin:0 0 6px auto;background:none;border:0;padding:0;font-family:"BBH Bartle",Impact,sans-serif;font-size:12px;color:#EFB11D;cursor:pointer}
+.reproductor-fondo.plegado{width:auto}
+.reproductor-fondo.plegado #contenedor-musica{display:none}
+.reproductor-fondo.plegado > p{margin-bottom:0}
 @media (max-width:700px){.reproductor-fondo{width:250px;left:8px;top:72px}}
 .reproductor-fondo p{margin:0 0 4px;font-family:"BBH Bartle",Impact,sans-serif;color:#EBE9E1;font-size:12px;letter-spacing:.04em;max-width:none}
 /* Aviso de música al entrar */
@@ -324,6 +328,7 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 
 <div class="reproductor-fondo" id="barra-musica" hidden>
   <p>♪ Música de fondo · pulsa play si no suena</p>
+  <button type="button" id="btn-plegar" class="btn-plegar">ocultar ▴</button>
   <div id="contenedor-musica"></div>
 </div>
 <div class="aviso-musica" id="aviso-musica" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
@@ -685,6 +690,11 @@ document.getElementById('btn-con').addEventListener('click', () => {
 });
 document.getElementById('btn-sin').addEventListener('click', () => {
   document.getElementById('aviso-musica').hidden = true;
+});
+document.getElementById('btn-plegar').addEventListener('click', e => {
+  const b = document.getElementById('barra-musica');
+  b.classList.toggle('plegado');
+  e.currentTarget.textContent = b.classList.contains('plegado') ? 'mostrar ▾' : 'ocultar ▴';
 });
 </script>
 <script src="lib/p5.min.js"></script>
