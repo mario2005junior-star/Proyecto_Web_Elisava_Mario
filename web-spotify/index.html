@@ -190,12 +190,12 @@ body.en-cierre .firma{z-index:2}
 .cifras b{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;font-size:18px}
 @media (max-width:700px){.fila-top{grid-template-columns:28px 50px 1fr}.cifras{display:none}.avatar{width:50px;height:50px}}
 @media (prefers-reduced-motion: reduce){.barra{transform:none!important;transition:none!important}}
-.ecualizador{position:fixed;right:12vw;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;height:220px;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
-body.en-cierre .ecualizador{opacity:1}
-.ecualizador i{display:block;width:12px;border-radius:6px;height:20%;background:var(--rojo);animation:latido calc(.8s + var(--i) * .07s) ease-in-out infinite;animation-delay:calc(var(--i) * -.13s)}
-.ecualizador i:nth-child(even){background:var(--rosa)}
-@keyframes latido{0%,100%{height:18%}50%{height:100%}}
-@media (prefers-reduced-motion: reduce){.ecualizador i{animation:none;height:60%}}
+.anillo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:min(94vh,1100px);width:calc(min(94vh,1100px) * .83);z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
+body.en-cierre .anillo{opacity:1}
+.anillo i{position:absolute;width:6px;height:18px;margin:-9px 0 0 -3px}
+.anillo i span{display:block;width:100%;height:100%;border-radius:3px;transform-origin:50% 50%;animation:latido-anillo calc(.7s + var(--k) * .05s) ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.11s)}
+@keyframes latido-anillo{from{transform:scaleY(.25)}to{transform:scaleY(1.2)}}
+@media (prefers-reduced-motion: reduce){.anillo i span{animation:none}}
 </style>
 </head>
 <body>
@@ -382,7 +382,7 @@ body.en-cierre .ecualizador{opacity:1}
   <div class="cierre">
     <p class="firma">Mario</p>
   </div>
-  <div class="ecualizador" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+  <div class="anillo" id="anillo" aria-hidden="true"></div>
 </footer>
 
 <div class="reproductor-fondo" id="barra-musica" hidden>
@@ -888,6 +888,22 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
         '<span class="cifras"><b>' + min.toLocaleString('es-ES') + '</b> min<br>' + rep.toLocaleString('es-ES') + ' rep.</span></div>';
     }).join('');
   });
+})();
+</script>
+<script>
+// Líneas que laten alrededor de la oreja al llegar al final
+(function(){
+  const cont = document.getElementById('anillo');
+  const pal = ['#E43D12','#D6536D','#FFA2B6','#E43D12'];
+  const N = 40;
+  let html = '';
+  for (let k = 0; k < N; k++) {
+    const t = 2 * Math.PI * k / N;
+    const x = 50 + 46 * Math.cos(t), y = 50 + 46 * Math.sin(t);
+    const rot = (t * 180 / Math.PI) + 90;
+    html += '<i style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;transform:rotate(' + rot.toFixed(1) + 'deg)"><span style="--k:' + (k % 9) + ';background:' + pal[k % pal.length] + '"></span></i>';
+  }
+  cont.innerHTML = html;
 })();
 </script>
 </body>
