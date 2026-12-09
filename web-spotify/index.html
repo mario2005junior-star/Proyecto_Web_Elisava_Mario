@@ -171,10 +171,10 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .top-anio li span:last-child{font-family:"IBM Plex Serif",serif;font-size:16px;white-space:nowrap}
 .cierre{position:relative;height:min(70vh,560px);margin-top:72px}
 .oreja-fin{position:absolute;left:4%;top:0;height:100%;aspect-ratio:140/220;z-index:2;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
-.firma{position:absolute;left:14%;bottom:12%;z-index:-2;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:rotate(-8deg);white-space:nowrap}
+.firma{position:fixed;left:50%;top:50%;z-index:-2;opacity:0;transition:opacity .4s;pointer-events:none;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap}
 @keyframes escribe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
-.reveal.visible .firma{animation:escribe 3.8s cubic-bezier(.45,.05,.55,.95) both}
-@media (prefers-reduced-motion: reduce){.reveal.visible .firma{animation:none}}
+body.en-cierre .firma{opacity:1;animation:escribe 3.8s cubic-bezier(.45,.05,.55,.95) both}
+@media (prefers-reduced-motion: reduce){body.en-cierre .firma{animation:none}}
 </style>
 </head>
 <body>
@@ -358,7 +358,7 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 </main>
 
 <footer>
-  <div class="cierre reveal">
+  <div class="cierre">
     <p class="firma">Mario</p>
   </div>
 </footer>
@@ -841,6 +841,10 @@ pintaOreja();
   s += '</svg>';
   document.getElementById('grafica-anual').innerHTML = s;
 })();
+</script>
+<script>
+// El nombre centrado detrás de la oreja se escribe al llegar al final de la web
+new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.isIntersecting), { threshold: 0.3 }).observe(document.querySelector('footer'));
 </script>
 </body>
 </html>
