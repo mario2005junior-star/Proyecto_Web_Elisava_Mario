@@ -553,10 +553,12 @@ for (let l=80; l<=100; l++){ const t = 40/Math.pow(2,(l-80)/3); dPath += (l===80
 svgDb.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${dPath}" pathLength="1" fill="none" stroke="#E43D12" stroke-width="4"/><circle cx="${pxL(80)}" cy="${pyT(40)}" r="6" fill="#2a1206"/><text x="${pxL(80)+12}" y="${pyT(40)+4}" font-size="15" fill="#2a1206">80 dB: 40 h</text>`);
 // Bolita arrastrable sobre la curva: arrastra o toca la gráfica y lee el tiempo seguro
 const bolita = document.createElementNS(NS, 'g');
-bolita.innerHTML = '<line class="guia-db" x1="0" y1="0" x2="0" y2="0" stroke="#2a1206" stroke-opacity=".5" stroke-dasharray="4 4"/><circle r="12" fill="#E43D12" stroke="#2a1206" stroke-width="3"/><text class="etq-db" font-size="18" fill="#2a1206"></text>';
+bolita.innerHTML = '<line class="guia-db" x1="0" y1="0" x2="0" y2="0" stroke="#2a1206" stroke-opacity=".5" stroke-dasharray="4 4"/><defs><clipPath id="clip-db"><circle r="12"/></clipPath></defs><circle r="12" fill="#E43D12" stroke="#2a1206" stroke-width="3"/><image class="img-db" x="-12" y="-12" width="24" height="24" clip-path="url(#clip-db)" preserveAspectRatio="xMidYMid slice"/><text class="etq-db" font-size="18" fill="#2a1206"></text>';
 svgDb.appendChild(bolita);
 let dbActual = 80, dbArrastra = false;
 const dbRange = document.getElementById('dbRange'), dbOut = document.getElementById('dbOut');
+// Cada tramo de nivel muestra la cara del artista que le corresponde en la tabla (orden por minutos totales)
+const ARTISTAS_DB = Object.keys(EVOLUCION).sort((a, b) => Object.values(MINUTOS[b]).reduce((s, v) => s + v[0], 0) - Object.values(MINUTOS[a]).reduce((s, v) => s + v[0], 0));
 function pintaBolita(){
   const T = 40 / Math.pow(2, (dbActual - 80) / 3);
   const x = pxL(dbActual), y = pyT(T);
@@ -569,6 +571,9 @@ function pintaBolita(){
   const izq = dbActual > 90;
   et.setAttribute('x', izq ? -18 : 18); et.setAttribute('y', -18); et.setAttribute('text-anchor', izq ? 'end' : 'start');
   dbRange.value = dbActual; dbOut.textContent = dbActual;
+  const artista = ARTISTAS_DB[Math.min(5, Math.floor((dbActual - 80) / 3))];
+  bolita.querySelector('.img-db').setAttribute('href', LOGOS[artista]);
+  bolita.querySelector('circle').setAttribute('fill', COLORES[Object.keys(EVOLUCION).indexOf(artista)]);
 }
 function dbDesdeEvento(ev){
   const box = svgDb.getBoundingClientRect();
