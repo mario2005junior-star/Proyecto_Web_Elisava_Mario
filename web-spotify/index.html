@@ -621,7 +621,7 @@ new p5(p => {
   addEventListener('resize', () => p.resizeCanvas(anchoEv(), EV_H));
   p.draw = () => {
     p.clear();
-    if (evoIniciado && evoProgreso < 1) evoProgreso = Math.min(1, evoProgreso + 0.012);
+    if (evoIniciado && evoProgreso < 1) evoProgreso = Math.min(1, evoProgreso + 0.004);
     p.stroke(42, 18, 6, 45); p.strokeWeight(1); p.noFill();
     [0, 250, 500, 750].forEach(v => p.line(EV_PAD.l, yEv(v), anchoEv() - EV_PAD.r, yEv(v)));
     p.noStroke(); p.fill(107, 98, 89); p.textSize(13); p.textAlign(p.LEFT, p.CENTER);
@@ -631,7 +631,8 @@ new p5(p => {
     const paso = evoProgreso * 12;
     claves.forEach((n, k) => {
       const vals = EVOLUCION[n], pts = [];
-      for (let i = 0; i <= 12 && i <= paso + 0.001; i++) pts.push([xEv(i), yEv(vals[i])]);
+      for (let i = 0; i <= 12 && i <= paso; i++) pts.push([xEv(i), yEv(vals[i])]);
+      if (paso < 12 && paso > Math.floor(paso)) { const j = Math.floor(paso), f = paso - j; pts.push([xEv(j + f), yEv(vals[j] + (vals[j + 1] - vals[j]) * f)]); }
       if (pts.length < 2) return;
       p.noFill(); p.stroke(COLORES[k]); p.strokeWeight(evoHover >= 0 ? 2 : 3);
       p.beginShape();
@@ -662,8 +663,8 @@ new p5(p => {
     } else if (evoHover !== -1) { evoHover = -1; ocultaTip(); }
   };
 });
-const ioEv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { evoIniciado = true; ioEv.disconnect(); } }), { threshold: 0.3 });
-ioEv.observe(document.getElementById('artistas'));
+const ioEv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { evoIniciado = true; ioEv.disconnect(); } }), { threshold: 0.5 });
+ioEv.observe(evoP5Wrap);
 </script>
 </body>
 </html>
