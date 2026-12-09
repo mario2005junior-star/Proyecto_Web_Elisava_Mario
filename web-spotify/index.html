@@ -177,6 +177,19 @@ body.en-cierre .firma{opacity:1;animation:escribe 3.8s cubic-bezier(.45,.05,.55,
 body.en-cierre .oreja-color{z-index:3}
 body.en-cierre .firma{z-index:2}
 @media (prefers-reduced-motion: reduce){body.en-cierre .firma{animation:none}}
+.ranking-anual{display:grid;gap:18px;max-width:900px;margin-top:18px}
+.fila-top{display:grid;grid-template-columns:40px 64px 1fr auto;align-items:center;gap:16px}
+.fila-top .pos{font-family:"BBH Bartle",Impact,sans-serif;font-size:28px}
+.avatar{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid var(--tinta);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"BBH Bartle",Impact,sans-serif;font-size:26px;color:#fff}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fila-nombre{font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(16px,1.8vw,22px);margin:0 0 6px;max-width:none}
+.barra-wrap{height:26px;border-radius:13px;background:rgba(42,18,6,.14);overflow:hidden}
+.barra{height:100%;border-radius:13px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible .barra{transform:scaleX(1)}
+.cifras{font-family:"IBM Plex Serif",serif;font-size:15px;text-align:right;white-space:nowrap;line-height:1.3}
+.cifras b{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;font-size:18px}
+@media (max-width:700px){.fila-top{grid-template-columns:28px 50px 1fr}.cifras{display:none}.avatar{width:50px;height:50px}}
+@media (prefers-reduced-motion: reduce){.barra{transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -254,8 +267,8 @@ body.en-cierre .firma{z-index:2}
       <div class="caja"><p class="cifra cifra-anio">5.508</p><p>Reproducciones.</p></div>
       <div class="caja"><p class="cifra cifra-anio">12.871</p><p>Minutos.</p></div>
     </div>
-    <p class="nota">Mis 5 artistas de 2025 (de octubre a diciembre), por minutos.</p>
-    <ol class="top-anio"><li><span>1. Young Miko</span><span>1060 rep. · 2774 min</span></li><li><span>2. CA7RIEL & Paco Amoroso</span><span>781 rep. · 1936 min</span></li><li><span>3. YSY A</span><span>619 rep. · 1694 min</span></li><li><span>4. MARCOS YTZ</span><span>243 rep. · 725 min</span></li><li><span>5. Lucho RK</span><span>120 rep. · 313 min</span></li></ol>
+    <p class="nota">Mis 5 artistas de 2025, por minutos.</p>
+    <div class="ranking-anual reveal" id="top-2025"></div>
   </div>
 </section>
 
@@ -267,8 +280,8 @@ body.en-cierre .firma{z-index:2}
       <div class="caja"><p class="cifra cifra-anio">20.267</p><p>Reproducciones.</p></div>
       <div class="caja"><p class="cifra cifra-anio">47.414</p><p>Minutos.</p></div>
     </div>
-    <p class="nota">Mis 5 artistas de 2026 (de enero a octubre), por minutos.</p>
-    <ol class="top-anio"><li><span>1. Eladio Carrion</span><span>1452 rep. · 3528 min</span></li><li><span>2. Young Miko</span><span>1204 rep. · 2720 min</span></li><li><span>3. Trueno</span><span>987 rep. · 2054 min</span></li><li><span>4. Munic HB</span><span>593 rep. · 1281 min</span></li><li><span>5. ELENA ROSE</span><span>393 rep. · 1080 min</span></li></ol>
+    <p class="nota">Mis 5 artistas de 2026, por minutos.</p>
+    <div class="ranking-anual reveal" id="top-2026"></div>
   </div>
 </section>
 
@@ -847,6 +860,28 @@ pintaOreja();
 <script>
 // El nombre centrado detrás de la oreja se escribe al llegar al final de la web
 new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.isIntersecting), { threshold: 0.3 }).observe(document.querySelector('footer'));
+</script>
+<script>
+// Top 5 de cada año: filas con logotipo y barra proporcional a los minutos
+(function(){
+  const TOP = {
+    '2025': [['Young Miko',1060,2774],['CA7RIEL & Paco Amoroso',781,1936],['YSY A',619,1694],['MARCOS YTZ',243,725],['Lucho RK',120,313]],
+    '2026': [['Eladio Carrion',1452,3528],['Young Miko',1204,2720],['Trueno',987,2054],['Munic HB',593,1281],['ELENA ROSE',393,1080]]
+  };
+  const pal = ['#E43D12','#2a1206','#D6536D','#8a8178','#FFA2B6'];
+  Object.entries(TOP).forEach(([anio, filas]) => {
+    const cont = document.getElementById('top-' + anio);
+    const max = Math.max(...filas.map(f => f[2]));
+    cont.innerHTML = filas.map(([n, rep, min], i) => {
+      const c = pal[i % pal.length];
+      const img = LOGOS[n] ? '<img src="' + LOGOS[n] + '" alt="" onerror="this.remove()">' : '';
+      return '<div class="fila-top"><span class="pos">' + (i+1) + '</span>' +
+        '<span class="avatar" style="background:' + c + '"><span>' + n.charAt(0) + '</span>' + img + '</span>' +
+        '<div><p class="fila-nombre">' + n + '</p><div class="barra-wrap"><div class="barra" style="width:' + (min/max*100).toFixed(1) + '%;background:' + c + '"></div></div></div>' +
+        '<span class="cifras"><b>' + min.toLocaleString('es-ES') + '</b> min<br>' + rep.toLocaleString('es-ES') + ' rep.</span></div>';
+    }).join('');
+  });
+})();
 </script>
 </body>
 </html>
