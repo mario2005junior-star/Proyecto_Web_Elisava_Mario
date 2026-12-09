@@ -25,8 +25,8 @@ header{position:fixed;top:6px;left:0;right:0;height:68px;display:flex;align-item
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 /* Secciones a pantalla completa */
 .seccion{min-height:100vh;padding:130px 96px 110px;display:flex;flex-direction:column;justify-content:center;transition:background-color .6s ease,color .6s ease}
-.seccion[data-tono=rojo]{background:var(--rojo);color:var(--blanco)}
-.seccion[data-tono=amarillo]{background:var(--amarillo)}
+.seccion[data-tono=rojo]{background:rgba(228,61,18,.84);color:var(--blanco)}
+.seccion[data-tono=amarillo]{background:rgba(239,177,29,.84)}
 .inner{max-width:1180px;width:100%;margin:0 auto}
 h1{font-size:clamp(56px,9vw,132px);line-height:.95;color:var(--rojo);margin:0 0 28px;transform-origin:left center;animation:cambia-color 18s ease-in-out infinite,respira-titulo 7s ease-in-out infinite}
 /* El título cambia de color despacio, como si respirara */
@@ -123,6 +123,9 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .aviso-caja .boton{margin:8px 10px 0 0}
 .p5-wrap{width:100%;height:340px;position:relative}
 .p5-wrap canvas{display:block;width:100%!important;height:340px!important}
+/* Oreja de fondo: se revela con el scroll y cambia de color */
+.oreja-color{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:min(86vh,1000px);aspect-ratio:140/220;width:auto;max-width:90vw;pointer-events:none;z-index:-1;clip-path:inset(100% 0 0 0);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
+@keyframes cambia-oreja{0%{background-color:#E43D12}20%{background-color:#D6536D}40%{background-color:#B92E0E}60%{background-color:#7BAE3B}80%{background-color:#2a1206}100%{background-color:#E43D12}}
 @media (max-width: 900px){
   .seccion,footer{padding:110px 24px 100px}
   .grid2,.grid3{grid-template-columns:1fr}
@@ -139,6 +142,7 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 </style>
 </head>
 <body>
+<div id="oreja-img" class="oreja-color" aria-hidden="true"></div>
 <div id="progreso" aria-hidden="true"></div>
 
 <header>
@@ -676,6 +680,16 @@ new p5(p => {
 });
 const ioEv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { evoIniciado = true; ioEv.disconnect(); } }), { threshold: 0.5 });
 ioEv.observe(evoP5Wrap);
+// Oreja de fondo: se revela de arriba abajo según avanza el scroll
+const orejaImg = document.getElementById('oreja-img');
+function pintaOreja(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const q = max > 0 ? scrollY / max : 0;
+  const k = reduce ? 1 : Math.min(1, q / 0.9);
+  orejaImg.style.clipPath = 'inset(' + ((1 - k) * 100) + '% 0 0 0)';
+}
+addEventListener('scroll', pintaOreja, { passive: true });
+pintaOreja();
 </script>
 </body>
 </html>
