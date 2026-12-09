@@ -419,6 +419,7 @@ let volado = false, soltado = false;
 function vuelaCirculos(){
   if (volado || soltado || reduce) return;
   volado = true;
+  bloquea(true);
   circulos.forEach((c, k) => {
     posiciona(c);
     const r = c.getBoundingClientRect();
@@ -435,9 +436,30 @@ const ioBarras = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) vuelaCirculos();
 }), { threshold: 0.5 });
 ioBarras.observe(document.getElementById('historial'));
+// Mientras los círculos están en las barras no se puede bajar: hay que pulsar Liberar oídos
+let bloqueado = false, yTouch = null;
+const teclasBajar = ['ArrowDown', 'PageDown', ' ', 'End'];
+function impideBajar(e){
+  if (!bloqueado) return;
+  if (e.type === 'wheel' && e.deltaY <= 0) return;
+  if (e.type === 'keydown' && !teclasBajar.includes(e.key)) return;
+  e.preventDefault();
+}
+function tocaInicio(e){ yTouch = e.touches[0].clientY; }
+function tocaMueve(e){
+  if (!bloqueado || yTouch === null) return;
+  if (yTouch - e.touches[0].clientY > 0) e.preventDefault();
+}
+function bloquea(on){ bloqueado = on; }
+addEventListener('wheel', impideBajar, { passive: false });
+addEventListener('keydown', impideBajar, { passive: false });
+addEventListener('touchstart', tocaInicio, { passive: true });
+addEventListener('touchmove', tocaMueve, { passive: false });
+menu.addEventListener('click', e => { if (bloqueado && e.target.tagName === 'A') e.preventDefault(); });
 function soltaCirculos(){
   liberar.hidden = true;
   soltado = true;
+  bloquea(false);
   const orden = circulos.slice().reverse();
   orden.forEach((c, k) => {
     const r = c.getBoundingClientRect();
