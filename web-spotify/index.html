@@ -171,7 +171,10 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .top-anio li span:last-child{font-family:"IBM Plex Serif",serif;font-size:16px;white-space:nowrap}
 .cierre{position:relative;height:min(70vh,560px);margin-top:72px}
 .oreja-fin{position:absolute;left:4%;top:0;height:100%;aspect-ratio:140/220;z-index:2;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
-.firma{position:absolute;left:14%;bottom:12%;z-index:1;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:rotate(-8deg);white-space:nowrap}
+.firma{position:absolute;left:14%;bottom:12%;z-index:-2;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:rotate(-8deg);white-space:nowrap}
+@keyframes escribe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+.reveal.visible .firma{animation:escribe 3.8s cubic-bezier(.45,.05,.55,.95) both}
+@media (prefers-reduced-motion: reduce){.reveal.visible .firma{animation:none}}
 </style>
 </head>
 <body>
@@ -355,12 +358,7 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 </main>
 
 <footer>
-  <div class="reveal">
-    <p class="final">Gracias por escuchar.</p>
-    <p class="frase">Esta web no se apaga.</p>
-  </div>
   <div class="cierre reveal">
-    <div class="oreja-fin" aria-hidden="true"></div>
     <p class="firma">Mario</p>
   </div>
 </footer>
