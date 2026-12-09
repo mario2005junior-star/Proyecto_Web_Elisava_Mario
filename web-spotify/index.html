@@ -124,8 +124,8 @@ svg path{transition:opacity .25s}
 .punto{transform-box:fill-box;transform-origin:center;animation:latido 2s ease-in-out infinite}
 @keyframes latido{50%{transform:scale(1.8)}}
 /* Cierre */
-footer{min-height:70vh;padding:120px 96px 110px;background:var(--rojo);color:var(--blanco);display:flex;flex-direction:column;justify-content:center}
-footer h2{color:var(--blanco)}
+footer{min-height:70vh;padding:120px 96px 110px;background:transparent;color:var(--tinta);display:flex;flex-direction:column;justify-content:center}
+footer h2{color:var(--tinta)}
 .final{font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(40px,6vw,84px);line-height:1}
 select{max-width:320px}
 input,select,option{color:var(--tinta);background-color:var(--blanco)}
@@ -169,9 +169,9 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .top-anio{list-style:none;padding:0;margin:12px 0 0;max-width:820px}
 .top-anio li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:3px solid var(--tinta);padding:10px 0;font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(18px,2vw,26px)}
 .top-anio li span:last-child{font-family:"IBM Plex Serif",serif;font-size:16px;white-space:nowrap}
-.cierre{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-top:72px}
-.oreja-fin{width:min(240px,50vw);aspect-ratio:140/220;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
-.firma{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(110px,14vw,210px);line-height:1;margin:0;color:var(--blanco);transform:rotate(-8deg)}
+.cierre{position:relative;height:min(70vh,560px);margin-top:72px}
+.oreja-fin{position:absolute;left:4%;top:0;height:100%;aspect-ratio:140/220;z-index:2;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
+.firma{position:absolute;left:14%;bottom:12%;z-index:1;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:rotate(-8deg);white-space:nowrap}
 </style>
 </head>
 <body>
