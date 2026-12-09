@@ -43,7 +43,7 @@ p{margin:0 0 18px;max-width:880px}
 .seccion[data-tono=rojo] .boton{background:var(--blanco);color:var(--rojo)}
 .seccion[data-tono=rojo] .boton:hover{background:var(--amarillo);color:var(--tinta)}
 .boton:disabled{background:#D9D5CC;color:var(--gris);cursor:not-allowed}
-.caja{background:var(--blanco);border-radius:12px;padding:28px;margin-top:24px}
+.caja{background:transparent;border-radius:0;padding:0;margin-top:28px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .cifra{font-family:"BBH Bartle",Impact,sans-serif;font-size:120px;line-height:1;color:var(--rojo);margin:0}
@@ -53,7 +53,7 @@ input[type=range]{width:100%;accent-color:var(--rojo);height:32px}
 .medidor{height:44px;border-radius:22px;background:linear-gradient(90deg,var(--verde),var(--amarillo),var(--rojo));position:relative;margin:24px 0 8px}
 .marcador{position:absolute;top:-10px;width:8px;height:64px;background:var(--tinta);border-radius:4px;transform:translateX(-50%);transition:left .4s}
 .etiquetas{display:flex;justify-content:space-between;color:var(--gris);font-size:18px}
-details{background:var(--blanco);border-radius:12px;padding:18px 26px;margin:12px 0}
+details{background:none;border-bottom:1px solid #D9D5CC;border-radius:0;padding:16px 0;margin:0}
 summary{cursor:pointer;font-family:"BBH Bartle",Impact,sans-serif;font-size:22px}
 svg text{font-family:inherit}
 svg path{transition:opacity .25s}
@@ -74,7 +74,7 @@ svg path{transition:opacity .25s}
 .reveal.visible{opacity:1;transform:none}
 /* Barras del historial */
 .mes{display:flex;align-items:flex-end;gap:10px;height:clamp(180px,42vh,340px);margin-bottom:44px}
-.mes > div{flex:1;background:var(--crema);border-radius:6px 6px 0 0;position:relative;transform:scaleY(0);transform-origin:bottom;transition:transform .8s ease-out,background-color .2s;cursor:pointer}
+.mes > div{flex:1;background:var(--crema);border-radius:6px 6px 0 0;position:relative;transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s cubic-bezier(.34,1.45,.64,1),background-color .2s;cursor:pointer}
 .mes.visible > div{transform:scaleY(1)}
 .mes > div span{opacity:0;transition:opacity .5s ease}
 .mes.visible > div span{opacity:1;transition-delay:.9s}
@@ -83,6 +83,7 @@ svg path{transition:opacity .25s}
 /* Círculos de artistas sobre las barras */
 .circ{position:fixed;width:40px;height:40px;border-radius:50%;z-index:15;display:flex;align-items:center;justify-content:center;font-family:"BBH Bartle",Impact,sans-serif;font-size:16px;color:var(--blanco);border:2px solid var(--tinta);pointer-events:auto;cursor:pointer;display:none}
 .circ.on{display:flex}
+.circ img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
 .leyenda span{display:flex;align-items:center;gap:8px;font-size:18px}
 .leyenda i{width:16px;height:16px;border-radius:8px;display:inline-block}
@@ -316,7 +317,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MINUTOS = {"Young Miko": {"2025-10": [0.0, 0], "2025-11": [1978.7, 745], "2025-12": [795.1, 315], "2026-01": [557.4, 220], "2026-02": [380.3, 149], "2026-03": [249.2, 111], "2026-04": [124.0, 82], "2026-05": [95.8, 49], "2026-06": [575.3, 270], "2026-07": [516.0, 224], "2026-08": [40.5, 16], "2026-09": [94.0, 39], "2026-10": [87.7, 44]}, "Eladio Carrion": {"2025-10": [3.6, 3], "2025-11": [34.0, 25], "2025-12": [216.8, 88], "2026-01": [68.5, 32], "2026-02": [165.6, 83], "2026-03": [368.9, 158], "2026-04": [134.6, 73], "2026-05": [1934.4, 739], "2026-06": [411.2, 159], "2026-07": [196.8, 104], "2026-08": [5.0, 15], "2026-09": [78.5, 29], "2026-10": [164.3, 60]}, "CA7RIEL & Paco Amoroso": {"2025-10": [387.6, 148], "2025-11": [1003.5, 407], "2025-12": [544.9, 226], "2026-01": [329.3, 144], "2026-02": [178.9, 67], "2026-03": [40.0, 15], "2026-04": [32.7, 22], "2026-05": [14.6, 39], "2026-06": [4.6, 15], "2026-07": [2.7, 7], "2026-08": [0.1, 3], "2026-09": [14.5, 9], "2026-10": [0.0, 0]}, "Trueno": {"2025-10": [6.2, 3], "2025-11": [46.9, 27], "2025-12": [30.3, 17], "2026-01": [34.1, 16], "2026-02": [27.3, 10], "2026-03": [49.6, 20], "2026-04": [580.8, 272], "2026-05": [718.2, 348], "2026-06": [257.2, 127], "2026-07": [179.9, 97], "2026-08": [12.8, 13], "2026-09": [48.6, 25], "2026-10": [145.5, 59]}, "YSY A": {"2025-10": [84.6, 31], "2025-11": [1062.7, 380], "2025-12": [546.4, 208], "2026-01": [271.1, 108], "2026-02": [215.8, 77], "2026-03": [93.4, 34], "2026-04": [74.2, 40], "2026-05": [36.4, 19], "2026-06": [23.6, 8], "2026-07": [30.6, 12], "2026-08": [44.8, 19], "2026-09": [32.5, 14], "2026-10": [92.4, 46]}, "Lucho RK": {"2025-10": [0.0, 0], "2025-11": [0.0, 0], "2025-12": [312.6, 120], "2026-01": [153.6, 56], "2026-02": [215.1, 85], "2026-03": [92.1, 40], "2026-04": [15.1, 11], "2026-05": [15.2, 6], "2026-06": [3.1, 1], "2026-07": [5.7, 2], "2026-08": [0.0, 0], "2026-09": [3.1, 1], "2026-10": [532.1, 286]}};
 const MKEYS = ["2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"];
 const meses = ["oct 25","nov 25","dic 25","ene 26","feb 26","mar 26","abr 26","may 26","jun 26","jul 26","ago 26","sep 26","oct 26"];
-const horasEj = [40,120,80,160,110,220,190,260,150,180,90,130,70];
+// Horas reales de escucha por mes (historial de Spotify)
+const horasEj = [17.1,112.2,85.2,71.3,105.6,125.6,105.0,137.5,52.9,46.7,20.4,36.2,89.0];
 const EVOLUCION = {
   "Young Miko":[0,745,315,220,149,111,82,49,270,224,16,39,44],
   "Eladio Carrion":[3,25,88,32,83,158,73,739,159,104,15,29,60],
@@ -378,14 +380,20 @@ const ioRevela = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.reveal').forEach(el => ioRevela.observe(el));
 
 // Barras de horas al mes
+// Top 5 canciones de cada mes (historial de Spotify) y logotipos de los artistas
+const TOP5 = {"2025-10":[{a:"MARCOS YTZ",c:"Dalí",m:89.4},{a:"CA7RIEL & Paco Amoroso",c:"MI DIOSA",m:76.0},{a:"CA7RIEL & Paco Amoroso",c:"RE FORRO",m:59.3},{a:"CA7RIEL & Paco Amoroso",c:"DUMBAI - Live at NPR MUSIC's Tiny Desk",m:48.7},{a:"CA7RIEL & Paco Amoroso",c:"DUMBAI",m:46.9}],"2025-11":[{a:"Young Miko",c:"Plug (Type Shit)",m:339.0},{a:"YSY A",c:"TANTAS FOTOS",m:293.5},{a:"YSY A",c:"YORK",m:261.4},{a:"Young Miko",c:"Traviesa (feat. Eladio Carrion)",m:220.3},{a:"Young Miko",c:"Ojalá",m:219.3}],"2025-12":[{a:"Lucho RK",c:"BANE",m:177.7},{a:"Leon Thomas",c:"MUTT",m:177.0},{a:"La Pantera",c:"PINKY PROMISE 2",m:167.8},{a:"CA7RIEL & Paco Amoroso",c:"No Me Sirve Más",m:163.8},{a:"YSY A",c:"TANTAS FOTOS",m:153.0}],"2026-01":[{a:"Vidal",c:"Ta Acontecendo",m:169.8},{a:"George Michael",c:"Careless Whisper",m:123.4},{a:"Young Miko",c:"Plug (Type Shit)",m:115.0},{a:"Lucho RK",c:"BANE",m:104.3},{a:"8belial",c:"YSL",m:91.4}],"2026-02":[{a:"Mac Miller",c:"Ladders",m:306.8},{a:"Alejo",c:"Brinquen Tetas",m:252.4},{a:"Yung Beef",c:"Konbini Wars",m:225.6},{a:"8belial",c:"YSL",m:180.9},{a:"H33RA",c:"25 To Life",m:178.0}],"2026-03":[{a:"Bell Biv DeVoe",c:"Poison",m:194.6},{a:"Mari Froes",c:"Espelho",m:161.8},{a:"Dei V",c:"Te Capie",m:155.4},{a:"Munic HB",c:"JOSE",m:153.9},{a:"Munic HB",c:"Frontera",m:136.8}],"2026-04":[{a:"Juseph",c:"CUPIDOxX",m:182.4},{a:"Mariodmir",c:"Ma belle",m:173.0},{a:"ELENA ROSE",c:"Roulin",m:168.4},{a:"ELENA ROSE",c:"SINTIGO",m:141.4},{a:"ELENA ROSE",c:"Aleluya!",m:137.8}],"2026-05":[{a:"Neo Pistea",c:"MEDUSA REMIX",m:394.5},{a:"Hanzel La H",c:"Loyalty 4 Ever Remix (feat. Kendo Kaponi, Ñengo Flow)",m:376.9},{a:"Eladio Carrion",c:"Ricky Bobby",m:246.3},{a:"Musibu",c:"Jacarandá Gris",m:223.8},{a:"Munic HB",c:"Tóxico",m:213.5}],"2026-06":[{a:"Topboy TGR",c:"MÁS DE AHÍ - Remix",m:153.8},{a:"Young Miko",c:"Aquel diciembre",m:143.8},{a:"Young Miko",c:"Sexo de moteles",m:123.7},{a:"D.Valentino",c:"no es normal",m:97.5},{a:"Young Miko",c:"Dream Team",m:81.1}],"2026-07":[{a:"Conep",c:"After",m:202.7},{a:"Conep",c:"Cri-Card",m:137.8},{a:"Young Miko",c:"Sexo de moteles",m:129.3},{a:"Young Miko",c:"Aquel diciembre",m:126.4},{a:"Beny Jr",c:"Ushubaby",m:104.1}],"2026-08":[{a:"FANTA ROSARIO",c:"SI ME HICIERA EL DE LA LENGUA (REMIX) (feat. Luar La L)",m:154.5},{a:"Conep",c:"Billie Eilish",m:98.2},{a:"Jorge Vercillo",c:"Homem-Aranha",m:70.5},{a:"Conep",c:"Foreplay",m:65.8},{a:"La Pantera",c:"Quiero más",m:63.6}],"2026-09":[{a:"Natiruts",c:"Sorri, Sou Rei (feat. Claudia Leitte)",m:222.7},{a:"Vitor Kley",c:"Ainda Bem Que Chegou - Ao Vivo",m:105.2},{a:"Daniela Garsal",c:"8 COSITAS",m:85.0},{a:"FANTA ROSARIO",c:"SI ME HICIERA EL DE LA LENGUA (REMIX) (feat. Luar La L)",m:75.9},{a:"Yamê",c:"Bécane - A COLORS SHOW",m:74.7}],"2026-10":[{a:"FANTA ROSARIO",c:"SI ME HICIERA EL DE LA LENGUA (REMIX) (feat. Luar La L)",m:220.4},{a:"Gonzy",c:"GONZY MONTANA",m:212.6},{a:"KAROL G",c:"BbY WOW",m:202.7},{a:"Aissa",c:"LE METE",m:197.9},{a:"Conep",c:"After (feat. Young Miko)",m:180.0}]};
+const LOGOS = {"Young Miko":"https://i.scdn.co/image/ab6761610000517440cf4acf30fe38557adf695e","Eladio Carrion":"https://i.scdn.co/image/ab67616100005174d90909bf6bca9886c1578a4e","CA7RIEL & Paco Amoroso":"https://i.scdn.co/image/ab676161000051746f9721814f5e1a20878e3c2f","Trueno":"https://i.scdn.co/image/ab676161000051742315882f47bbd20b3b808232","YSY A":"https://i.scdn.co/image/ab6761610000517416ef9b55fcaf9ae66db1e611","Lucho RK":"https://i.scdn.co/image/ab67616100005174b4f2580a0faf9e0fb29e92d5"};
 const barras = document.getElementById('barras');
 meses.forEach((m, i) => {
   const d = document.createElement('div');
-  d.style.height = horasEj[i] + 'px';
-  d.style.transitionDelay = (i * 60) + 'ms';
-  d.title = m + ': ' + horasEj[i] + ' h (ejemplo)';
+  d.style.height = (horasEj[i] / 137.5 * 260) + 'px';
+  d.style.transitionDelay = (i * 90) + 'ms';
+  d.title = m + ': ' + horasEj[i] + ' h';
   d.innerHTML = '<span>' + m + '</span>';
-  d.addEventListener('pointerenter', ev => muestraTip('<b>' + m + '</b><br>' + horasEj[i] + ' h (ejemplo)', ev.clientX, ev.clientY));
+  d.addEventListener('pointerenter', ev => {
+    const lista = TOP5[MKEYS[i]].map((t, k) => `<div>${k + 1}. <b>${t.c}</b> · ${t.a} (${fmt(t.m)} min)</div>`).join('');
+    muestraTip(`<div style="color:var(--amarillo);font-weight:700;margin-bottom:6px">${m} · ${horasEj[i]} h</div>${lista}`, ev.clientX, ev.clientY);
+  });
   d.addEventListener('pointerleave', ocultaTip);
   barras.appendChild(d);
 });
@@ -403,7 +411,10 @@ for (let i = 0; i < meses.length; i++) {
   const c = document.createElement('div');
   c.className = 'circ';
   c.style.background = COLORES[Object.keys(EVOLUCION).indexOf(nom)];
-  c.textContent = nom.charAt(0);
+  const img = new Image();
+  img.alt = nom; img.src = LOGOS[nom];
+  img.onerror = () => { img.remove(); c.textContent = nom.charAt(0); };
+  c.appendChild(img);
   c.dataset.nombre = nom;
   c.dataset.i = i;
   c.addEventListener('pointerenter', ev => muestraTip('<b>' + nom + '</b>', ev.clientX, ev.clientY));
