@@ -199,6 +199,20 @@ body.en-cierre .anillo{opacity:1}
 .anillo i span{display:block;width:100%;height:100%;border-radius:3px;transform-origin:50% 50%;animation:latido-anillo calc(.7s + var(--k) * .05s) ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.11s)}
 @keyframes latido-anillo{from{transform:scaleY(.25)}to{transform:scaleY(1.2)}}
 @media (prefers-reduced-motion: reduce){.anillo i span{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pills-mes{display:flex;gap:12px;overflow-x:auto;padding:14px 6px 26px;scrollbar-width:none}
+.pills-mes::-webkit-scrollbar{display:none}
+.pill-mes{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:84px;padding:12px 10px 12px;border:0;border-radius:44px;background:#fff;color:var(--tinta);font-family:"BBH Bartle",Impact,sans-serif;font-size:14px;cursor:pointer;box-shadow:0 5px 0 rgba(42,18,6,.14);transition:transform .25s ease,background .25s,color .25s,box-shadow .25s}
+.pill-mes:hover{transform:translateY(-4px)}
+.pill-mes:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.pill-mes .mini{width:24px;height:52px;border-radius:12px;background:rgba(42,18,6,.1);display:flex;align-items:flex-end;overflow:hidden}
+.pill-mes .mini i{display:block;width:100%;height:100%;border-radius:12px;background:var(--rosa);transform-origin:bottom;animation:crece-mini .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 50ms)}
+@keyframes crece-mini{from{transform:scaleY(0)}to{transform:scaleY(var(--h))}}
+.pill-mes.activo{background:var(--tinta);color:var(--amarillo);transform:translateY(-6px) scale(1.06);box-shadow:0 9px 0 var(--rojo);animation:rebota .5s ease-out}
+.pill-mes.activo .mini{background:rgba(255,255,255,.15)}
+.pill-mes.activo .mini i{background:var(--amarillo)}
+@keyframes rebota{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.1)}70%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(-6px) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.pill-mes .mini i,.pill-mes.activo{animation:none}}
 </style>
 </head>
 <body>
@@ -241,8 +255,8 @@ body.en-cierre .anillo{opacity:1}
   <div class="inner">
     <div class="reveal"><h2 class="display">Mes a mes</h2>
     <p class="frase">Mes a mes, qué sonó más.</p>
-    <label for="selMes">Mes</label>
-    <select id="selMes"></select>
+    <select id="selMes" class="sr-only" aria-label="Mes"></select>
+    <div class="pills-mes" id="pillsMes" role="group" aria-label="Elige un mes"></div>
     <div class="caja" id="ranking"></div></div>
   </div>
 </section>
@@ -575,6 +589,32 @@ addEventListener('resize', recoloca);
 // Mes a mes
 const sel = document.getElementById('selMes');
 meses.forEach((m, i) => sel.insertAdjacentHTML('beforeend', `<option value="${i}" ${i===12?'selected':''}>${m}</option>`));
+const pills = document.getElementById('pillsMes');
+const maxH = Math.max(...horasEj);
+meses.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pill-mes'; b.dataset.i = i;
+  b.style.setProperty('--h', (horasEj[i] / maxH).toFixed(3));
+  b.style.setProperty('--d', i);
+  b.innerHTML = '<span class="mini"><i></i></span><span>' + m + '</span>';
+  b.addEventListener('click', () => { sel.value = i; sel.dispatchEvent(new Event('change')); });
+  pills.appendChild(b);
+});
+function marcaPill(){
+  pills.querySelectorAll('.pill-mes').forEach(b => b.classList.toggle('activo', +b.dataset.i === +sel.value));
+  const act = pills.querySelector('.pill-mes.activo');
+  if (act) act.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+sel.addEventListener('change', marcaPill);
+pills.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault();
+  const n = meses.length;
+  const k = (+sel.value + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+  sel.value = k; sel.dispatchEvent(new Event('change'));
+  pills.querySelector('[data-i="' + k + '"]').focus();
+});
+marcaPill();
 const humor = m => m >= 500 ? 'Me estoy quedando sordo como Beethoven.' : m >= 300 ? 'Mis oídos piden vacaciones.' : m >= 100 ? 'Mis oídos empiezan a quejarse.' : m > 0 ? 'Oídos en paz, de momento.' : '';
 function pintaRanking(){
   const i = +sel.value; const r = document.getElementById('ranking');
