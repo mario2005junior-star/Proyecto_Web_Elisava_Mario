@@ -370,10 +370,9 @@ body.en-cierre .anillo{opacity:1}
         <p class="nota">Volumen: <output id="volOut">80</output> dB(A)</p>
         <label for="auriculares">Auriculares</label>
         <select id="auriculares"><option>Intrauriculares</option><option>Diadema</option><option>Altavoz</option></select>
-        <button class="boton" id="calcular">Calcular</button>
       </div>
       <div class="caja">
-        <h3 id="fraseRes">Pulsa calcular.</h3>
+        <h3 id="fraseRes">Mueve los controles.</h3>
         <div class="medidor"><div class="marcador" id="marcadorRes" style="left:50%"></div></div>
         <div class="etiquetas"><span>Seguro</span><span>Riesgo alto</span></div>
         <p class="nota" id="detalleRes"></p>
@@ -750,8 +749,8 @@ function calcular(){
   document.getElementById('fraseRes').textContent = frase;
   document.getElementById('detalleRes').textContent = detalle;
 }
-document.getElementById('calcular').onclick = calcular;
 horasSem.oninput = calcular; vol.oninput = calcular;
+calcular();
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <script>
