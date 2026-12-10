@@ -312,7 +312,7 @@ body.en-cierre .anillo{opacity:1}
     <div class="reveal"><h2 class="display">Dos años, una curva.</h2>
     <p class="frase" id="veredicto-anual"></p></div>
     <div class="reveal" id="grafica-anual"></div>
-    <p class="nota">Horas de escucha por mes. Las líneas discontinuas son la media de cada año.</p>
+    <p class="nota">Horas de escucha por mes. Cada punto lleva al artista más escuchado ese mes. Las líneas discontinuas son la media de cada año.</p>
   </div>
 </section>
 
@@ -863,6 +863,18 @@ pintaOreja();
   const pts = (arr, off) => arr.map((v,k) => x(k+off).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
   const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const C25 = '#2a1206', C26 = '#EFB11D';
+  const TOPART = {"2025-10": "CA7RIEL & Paco Amoroso", "2025-11": "Young Miko", "2025-12": "Young Miko", "2026-01": "Young Miko", "2026-02": "Alejo", "2026-03": "Munic HB", "2026-04": "ELENA ROSE", "2026-05": "Eladio Carrion", "2026-06": "Young Miko", "2026-07": "Young Miko", "2026-08": "Conep", "2026-09": "Natiruts", "2026-10": "Lucho RK"};
+  const mesKey = (anio,k) => anio === '2025' ? ['2025-10','2025-11','2025-12'][k] : '2026-' + String(k+1).padStart(2,'0');
+  const avatar = (n,cx,cy,c,cid) => {
+    const r = 16;
+    let g = '<g><title>' + n + '</title><circle cx="' + cx + '" cy="' + cy + '" r="' + (r+3) + '" fill="#fff"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"/>';
+    if (LOGOS[n]) {
+      g += '<clipPath id="' + cid + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><image href="' + LOGOS[n] + '" x="' + (cx-r) + '" y="' + (cy-r) + '" width="' + (2*r) + '" height="' + (2*r) + '" clip-path="url(#' + cid + ')" preserveAspectRatio="xMidYMid slice"/>';
+    } else {
+      g += '<text x="' + cx + '" y="' + (cy+6) + '" text-anchor="middle" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="15">' + n.charAt(0) + '</text>';
+    }
+    return g + '</g>';
+  };
   let s = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Horas de escucha por mes en 2025 y 2026" style="height:auto;overflow:visible">';
   for (let g = 0; g <= MAX; g += 50) {
     s += '<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="rgba(255,255,255,.3)"/>';
@@ -873,9 +885,9 @@ pintaOreja();
   s += '<line x1="'+x(0)+'" x2="'+x(9)+'" y1="'+y(m26)+'" y2="'+y(m26)+'" stroke="'+C26+'" stroke-dasharray="6 6" stroke-width="2"/>';
   s += '<polyline class="linea-anual" pathLength="1" points="'+pts(h25,9)+'" fill="none" stroke="'+C25+'" stroke-width="5" stroke-linejoin="round"/>';
   s += '<polyline class="linea-anual" pathLength="1" points="'+pts(h26,0)+'" fill="none" stroke="'+C26+'" stroke-width="5" stroke-linejoin="round"/>';
-  const punto = (v,i,c) => '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="6" fill="'+c+'"/><text x="'+x(i)+'" y="'+(y(v)-12)+'" text-anchor="middle" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="13">'+Math.round(v)+'</text>';
-  h25.forEach((v,k) => { s += punto(v,k+9,C25); });
-  h26.forEach((v,k) => { s += punto(v,k,C26); });
+  const punto = (v,i,c,anio,k) => avatar(TOPART[mesKey(anio,k)], x(i), y(v), c, 'av' + anio + k) + '<text x="' + x(i) + '" y="' + (y(v)-26) + '" text-anchor="middle" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="13">' + Math.round(v) + '</text>';
+  h25.forEach((v,k) => { s += punto(v,k+9,C25,'2025',k); });
+  h26.forEach((v,k) => { s += punto(v,k,C26,'2026',k); });
   s += '<line x1="'+P.l+'" x2="'+(P.l+30)+'" y1="16" y2="16" stroke="'+C25+'" stroke-width="5"/>';
   s += '<text x="'+(P.l+38)+'" y="21" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="15">2025 · media '+coma(m25,1)+' h</text>';
   s += '<line x1="'+(P.l+260)+'" x2="'+(P.l+290)+'" y1="16" y2="16" stroke="'+C26+'" stroke-width="5"/>';
