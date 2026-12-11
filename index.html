@@ -568,7 +568,11 @@ function tocaMueve(e){
   if (!bloqueado || yTouch === null) return;
   if (yTouch - e.touches[0].clientY > 0) e.preventDefault();
 }
-function bloquea(on){ bloqueado = on; }
+function bloquea(on){
+  bloqueado = on;
+  // Bloqueo real: sin barra ni rueda ni teclado, la página no se mueve hasta pulsar Liberar oídos
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+}
 addEventListener('wheel', impideBajar, { passive: false });
 addEventListener('keydown', impideBajar, { passive: false });
 addEventListener('touchstart', tocaInicio, { passive: true });
