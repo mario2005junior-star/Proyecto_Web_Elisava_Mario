@@ -2,6 +2,47 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-11 — Web de GitHub: cromos, música, anual, final, calculadora y gráfica de dos años
+- **Mes a mes:**
+  - Los cromos se mueven de uno en uno: el trackpad y la rueda suman el desplazamiento y solo pasan a la siguiente tarjeta tras 250 ms sin movimiento. Las flechas del teclado también mueven la tarjeta.
+  - El selector desplegable se sustituye por pastillas con una mini barra por mes.
+- **Reproductor de música:**
+  - Se coloca arriba a la izquierda, en vertical y más pequeño, con fondo translúcido que se aclara al pasar el ratón.
+  - Tiene un botón «ocultar / mostrar». Al ocultarlo se mantienen visibles el texto y el botón, y se oculta el resto.
+  - El logotipo de Spotify no se quita: está dentro de un iframe de Spotify, al que el CSS no llega, y taparlo iría contra las normas de marca de Spotify.
+- **Comparativa anual (2025 y 2026):**
+  - Se quita la palabra «Pendiente». Aparecen primero las cifras de 2025 y luego las de 2026, con separador de miles («5.508», «20.267») y tamaño grande para que se lean bien.
+  - Se añade una gráfica comparativa de horas al mes y el texto dice cuánto ha subido o bajado la escucha.
+  - El texto va en primera persona.
+  - Un ranking de los cinco artistas principales por año, con logotipo o inicial, barra y cifras.
+- **Final:**
+  - Se quita el fondo naranja y la oreja se ve entera, en color, con las líneas que laten a su alrededor.
+  - El nombre «Mario» en cursiva detrás de la oreja, centrado, con animación de escritura. La oreja queda por encima del nombre.
+  - Se quitan los textos de despedida y la oreja pequeña del pie.
+- **Conclusión:**
+  - Totales de 2025 y 2026 juntos: 25.775 reproducciones, 60.285 minutos (1.005 horas). Media de 19,2 h semanales, un 48 % de las 40 h de referencia.
+  - La barra indica ese porcentaje en la escala de 0 a 40 h semanales.
+- **Mis horas:** la sección se quita por completo (sección, enlace del menú y su script), porque el usuario la ve innecesaria.
+- **Señales de alarma:** los avisos se reescriben con humor («Subir el volumen (mala idea)», «Modo submarino»). Se mantiene el consejo médico y se añade una nota sobre cuándo bajar el volumen y consultar.
+- **Calculadora «Ahora es tu turno»:**
+  - Nuevo título, frase de invitación y nota: mide la exposición al ruido, no la audición, y para saber cómo está el oído conviene una revisión.
+  - Se corrige el «NaN %»: el control de volumen y la sección compartían el id `volumen`. El control pasa a `volumenCalc`.
+  - Se quita el botón Calcular: el resultado se actualiza al cambiar cualquier control.
+  - Fórmula: límite = 40 / 2^((nivel − 80) / 3) horas semanales, y porcentaje = horas / límite.
+- **Menú:** el botón hamburguesa se cambia por un icono de oreja pequeño, sin recuadro, que se pone rojo cuando el menú está abierto.
+- **Dos años, una curva:**
+  - Cada punto de la gráfica de horas lleva un círculo con el artista más escuchado de ese mes (logotipo si lo hay, si no inicial). Al pasar el ratón sale su nombre.
+  - Los artistas por mes salen de todo el historial: por ejemplo, CA7RIEL & Paco Amoroso en octubre de 2025, Young Miko en noviembre de 2025 y Eladio Carrion en mayo de 2026.
+  - Las cifras son de toda la música, no solo de los seis artistas de la web.
+- **Archivos afectados:** `index.html`, `web-spotify/index.html` (copia idéntica), `oreja.svg`, `project-definition/LOG.md`.
+- **Verificado:** los totales, medias y artistas por mes se calculan con código a partir de los archivos de historial de Spotify (25.775 filas únicas tras quitar duplicados). Se comprueba la sintaxis de los scripts tras cada cambio. No se ha revisado en un navegador ni en móvil.
+- **Pendiente:**
+  - Revisar en navegador, en escritorio y móvil, los círculos de la gráfica de dos años, que no deben tapar los números.
+  - Solo seis artistas tienen logotipo; el resto sale con inicial.
+  - La vista previa del artefacto «Web final» no tiene estos cambios. Solo se han hecho en la web de GitHub.
+  - Decidir si se resuelve la petición de quitar el logotipo de Spotify (se puede consultar su política de uso de embeds).
+- **Estado:** cambios de código subidos a `main` (último commit `278a071`). Esta entrada está en local, sin subir a `main`.
+
 ## 2026-12-09 — Mes a mes: cromos de artistas en carrusel
 - **Cambio:** En «Mes a mes» cada artista aparece como un cromo grande (estilo carta) con el logotipo de Spotify, nombre, reproducciones, minutos y la frase de humor. Se navega deslizando a izquierda o derecha, con las flechas ‹ › y con un contador («3 / 6»).
 - **Pendiente:** Revisión visual en móvil y escritorio. En la vista previa del artefacto no cargan los logotipos (solo se ve la inicial).

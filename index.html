@@ -213,6 +213,17 @@ body.en-cierre .anillo{opacity:1}
 .pill-mes.activo .mini i{background:var(--amarillo)}
 @keyframes rebota{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.1)}70%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(-6px) scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.pill-mes .mini i,.pill-mes.activo{animation:none}}
+/* Cursor: aguja de tocadiscos (solo con ratón) */
+#aguja{position:fixed;left:0;top:0;width:100px;height:100px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s;will-change:transform}
+#aguja svg{width:100px;height:100px;overflow:visible;display:block}
+#brazo-aguja{transform-origin:84px 14px;transition:transform .25s ease}
+#aguja.apoyada #brazo-aguja{transform:rotate(-6deg)}
+#aguja.clic #brazo-aguja{transform:rotate(-10deg)}
+@media (pointer:fine){
+  html.aguja-on,html.aguja-on *{cursor:none!important}
+  html.aguja-on #aguja{opacity:1}
+}
+@media (pointer:coarse){#aguja{display:none}}
 </style>
 </head>
 <body>
@@ -936,6 +947,31 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
     html += '<i style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;transform:rotate(' + rot.toFixed(1) + 'deg)"><span style="--k:' + (k % 9) + ';background:' + pal[k % pal.length] + '"></span></i>';
   }
   cont.innerHTML = html;
+})();
+</script>
+<script>
+/* Cursor de aguja de tocadiscos: la aguja sigue al ratón, baja sobre los elementos pulsables y se apoya al hacer clic */
+(function(){
+  if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+  const a = document.createElement('div');
+  a.id = 'aguja';
+  a.setAttribute('aria-hidden', 'true');
+  a.innerHTML = '<svg viewBox="0 0 100 100"><g id="brazo-aguja"><circle cx="84" cy="14" r="12" fill="#2a1206" stroke="#EFB11D" stroke-width="3"/><path d="M84 14 L30 44 L14 68" fill="none" stroke="#2a1206" stroke-width="5" stroke-linecap="round"/><polygon points="14,68 22,70 12,84 4,82" fill="#E43D12"/></g></svg>';
+  document.body.appendChild(a);
+  document.documentElement.classList.add('aguja-on');
+  let x = -100, y = -100, tx = -100, ty = -100;
+  document.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; a.style.opacity = ''; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { a.style.opacity = '0'; });
+  (function loop(){
+    x += (tx - x) * 0.35; y += (ty - y) * 0.35;
+    a.style.transform = 'translate3d(' + (x - 4) + 'px,' + (y - 82) + 'px,0)';
+    requestAnimationFrame(loop);
+  })();
+  const SEL = 'a,button,summary,select,input,[role=button],.boton,.pill-mes';
+  document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest(SEL)) a.classList.add('apoyada'); });
+  document.addEventListener('pointerout', e => { if (e.target.closest && e.target.closest(SEL)) a.classList.remove('apoyada'); });
+  document.addEventListener('pointerdown', () => a.classList.add('clic'));
+  document.addEventListener('pointerup', () => a.classList.remove('clic'));
 })();
 </script>
 </body>
