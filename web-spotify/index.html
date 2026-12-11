@@ -213,12 +213,13 @@ body.en-cierre .anillo{opacity:1}
 .pill-mes.activo .mini i{background:var(--amarillo)}
 @keyframes rebota{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.1)}70%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(-6px) scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.pill-mes .mini i,.pill-mes.activo{animation:none}}
-/* Cursor: aguja de tocadiscos (solo con ratón) */
-#aguja{position:fixed;left:0;top:0;width:100px;height:100px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s;will-change:transform}
-#aguja svg{width:100px;height:100px;overflow:visible;display:block}
-#brazo-aguja{transform-origin:84px 14px;transition:transform .25s ease}
-#aguja.apoyada #brazo-aguja{transform:rotate(-6deg)}
-#aguja.clic #brazo-aguja{transform:rotate(-10deg)}
+/* Cursor: notas musicales (solo con ratón) */
+#aguja{position:fixed;left:0;top:0;width:44px;height:66px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s;will-change:transform}
+#aguja svg{width:44px;height:66px;overflow:visible;display:block;transform-origin:50% 50%;transition:transform .2s ease}
+#aguja path,#aguja ellipse,#aguja rect,#aguja polygon{fill:var(--tinta);transition:fill .2s ease}
+#aguja.apoyada svg{transform:scale(1.12) rotate(-6deg)}
+#aguja.apoyada path,#aguja.apoyada ellipse,#aguja.apoyada rect,#aguja.apoyada polygon{fill:var(--rojo)}
+#aguja.clic svg{transform:scale(.9)}
 @media (pointer:fine){
   html.aguja-on,html.aguja-on *{cursor:none!important}
   html.aguja-on #aguja{opacity:1}
@@ -956,7 +957,7 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
   const a = document.createElement('div');
   a.id = 'aguja';
   a.setAttribute('aria-hidden', 'true');
-  a.innerHTML = '<svg viewBox="0 0 100 100"><g id="brazo-aguja"><circle cx="84" cy="14" r="12" fill="#2a1206" stroke="#EFB11D" stroke-width="3"/><path d="M84 14 L30 44 L14 68" fill="none" stroke="#2a1206" stroke-width="5" stroke-linecap="round"/><polygon points="14,68 22,70 12,84 4,82" fill="#E43D12"/></g></svg>';
+  a.innerHTML = '<svg viewBox="0 0 44 66"><ellipse cx="10" cy="52" rx="7.5" ry="5.5" transform="rotate(-20 10 52)"/><ellipse cx="32" cy="44" rx="7.5" ry="5.5" transform="rotate(-20 32 44)"/><rect x="16" y="12" width="3.2" height="40"/><rect x="38" y="4" width="3.2" height="40"/><polygon points="16,12 41.2,4 41.2,13.5 16,21.5"/></svg>';
   document.body.appendChild(a);
   document.documentElement.classList.add('aguja-on');
   let x = -100, y = -100, tx = -100, ty = -100;
@@ -964,7 +965,7 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
   document.documentElement.addEventListener('pointerleave', () => { a.style.opacity = '0'; });
   (function loop(){
     x += (tx - x) * 0.35; y += (ty - y) * 0.35;
-    a.style.transform = 'translate3d(' + (x - 4) + 'px,' + (y - 82) + 'px,0)';
+    a.style.transform = 'translate3d(' + (x - 4) + 'px,' + (y - 4) + 'px,0)';
     requestAnimationFrame(loop);
   })();
   const SEL = 'a,button,summary,select,input,[role=button],.boton,.pill-mes';
