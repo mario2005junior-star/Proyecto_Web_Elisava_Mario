@@ -216,9 +216,7 @@ body.en-cierre .anillo{opacity:1}
 /* Cursor: notas musicales (solo con ratón) */
 #aguja{position:fixed;left:0;top:0;width:44px;height:66px;pointer-events:none;z-index:99999;opacity:0;transition:opacity .2s;will-change:transform}
 #aguja svg{width:44px;height:66px;overflow:visible;display:block;transform-origin:50% 50%;transition:transform .2s ease}
-#aguja path,#aguja ellipse,#aguja rect,#aguja polygon{fill:var(--tinta);transition:fill .2s ease}
 #aguja.apoyada svg{transform:scale(1.12) rotate(-6deg)}
-#aguja.apoyada path,#aguja.apoyada ellipse,#aguja.apoyada rect,#aguja.apoyada polygon{fill:var(--rojo)}
 #aguja.clic svg{transform:scale(.9)}
 @media (pointer:fine){
   html.aguja-on,html.aguja-on *{cursor:none!important}
@@ -957,11 +955,35 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
   const a = document.createElement('div');
   a.id = 'aguja';
   a.setAttribute('aria-hidden', 'true');
-  a.innerHTML = '<svg viewBox="0 0 44 66"><ellipse cx="10" cy="52" rx="7.5" ry="5.5" transform="rotate(-20 10 52)"/><ellipse cx="32" cy="44" rx="7.5" ry="5.5" transform="rotate(-20 32 44)"/><rect x="16" y="12" width="3.2" height="40"/><rect x="38" y="4" width="3.2" height="40"/><polygon points="16,12 41.2,4 41.2,13.5 16,21.5"/></svg>';
+  // Formas de nota (viewBox 44 × 66): doble corchea, corchea con plica, negra y doble corchea inclinada
+  const FORMAS = [
+    '<ellipse cx="10" cy="52" rx="7.5" ry="5.5" transform="rotate(-20 10 52)"/><ellipse cx="32" cy="44" rx="7.5" ry="5.5" transform="rotate(-20 32 44)"/><rect x="16" y="12" width="3.2" height="40"/><rect x="38" y="4" width="3.2" height="40"/><polygon points="16,12 41.2,4 41.2,13.5 16,21.5"/>',
+    '<ellipse cx="14" cy="52" rx="8" ry="6" transform="rotate(-20 14 52)"/><rect x="19" y="8" width="3.4" height="46"/><path d="M22 8 C30 12 36 22 34 34 C30 26 26 20 22 18 Z"/>',
+    '<ellipse cx="16" cy="52" rx="8" ry="6" transform="rotate(-20 16 52)"/><rect x="21" y="10" width="3.4" height="44"/>',
+    '<ellipse cx="10" cy="54" rx="7.5" ry="5.5" transform="rotate(-20 10 54)"/><ellipse cx="34" cy="46" rx="7.5" ry="5.5" transform="rotate(-20 34 46)"/><rect x="16" y="14" width="3.2" height="40"/><rect x="40" y="6" width="3.2" height="40"/><polygon points="16,14 43.2,6 43.2,15 16,23"/>'
+  ];
+  // Pares de color: relleno y sombra desplazada (paleta de la web)
+  const COLORES = [['#E43D12','#EFB11D'],['#D6536D','#7BAE3B'],['#EFB11D','#E43D12'],['#7BAE3B','#D6536D']];
+  const PUNTOS = '<defs><pattern id="pt-puntos" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#2a1206" opacity=".35"/></pattern></defs>';
+  let forma = 0, color = 0;
+  function pinta(){
+    const f = FORMAS[forma], [c, s] = COLORES[color];
+    a.innerHTML = '<svg viewBox="0 0 44 66">' + PUNTOS +
+      '<g transform="translate(3,3)" fill="' + s + '" stroke="#2a1206" stroke-width="2" stroke-linejoin="round">' + f + '</g>' +
+      '<g fill="' + c + '" stroke="#2a1206" stroke-width="2" stroke-linejoin="round">' + f + '</g>' +
+      '<g fill="url(#pt-puntos)" stroke="none">' + f + '</g></svg>';
+  }
+  function siguiente(){ forma = (forma + 1) % FORMAS.length; color = (color + 1) % COLORES.length; pinta(); }
+  pinta();
   document.body.appendChild(a);
   document.documentElement.classList.add('aguja-on');
-  let x = -100, y = -100, tx = -100, ty = -100;
-  document.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; a.style.opacity = ''; }, { passive: true });
+  let x = -100, y = -100, tx = -100, ty = -100, recorrido = 0, ultimoX = null, ultimoY = null;
+  document.addEventListener('pointermove', e => {
+    tx = e.clientX; ty = e.clientY; a.style.opacity = '';
+    if (ultimoX !== null) recorrido += Math.hypot(e.clientX - ultimoX, e.clientY - ultimoY);
+    ultimoX = e.clientX; ultimoY = e.clientY;
+    if (recorrido > 48) { recorrido = 0; siguiente(); }
+  }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { a.style.opacity = '0'; });
   (function loop(){
     x += (tx - x) * 0.35; y += (ty - y) * 0.35;
@@ -971,7 +993,7 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
   const SEL = 'a,button,summary,select,input,[role=button],.boton,.pill-mes';
   document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest(SEL)) a.classList.add('apoyada'); });
   document.addEventListener('pointerout', e => { if (e.target.closest && e.target.closest(SEL)) a.classList.remove('apoyada'); });
-  document.addEventListener('pointerdown', () => a.classList.add('clic'));
+  document.addEventListener('pointerdown', () => { a.classList.add('clic'); siguiente(); });
   document.addEventListener('pointerup', () => a.classList.remove('clic'));
 })();
 </script>
