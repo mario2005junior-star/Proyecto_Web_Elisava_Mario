@@ -51,6 +51,9 @@ p{margin:0 0 18px;max-width:880px}
 .seccion[data-tono=rojo] .boton{background:var(--blanco);color:var(--rojo)}
 .seccion[data-tono=rojo] .boton:hover{background:var(--amarillo);color:var(--tinta)}
 .boton:disabled{background:#D9D5CC;color:var(--gris);cursor:not-allowed}
+#liberar:not([hidden]){display:block;margin:28px auto 0;animation:respira 1.6s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){#liberar{animation:none}}
 .caja{background:transparent;border-radius:0;padding:0;margin-top:28px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
