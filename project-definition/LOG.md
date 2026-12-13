@@ -2,6 +2,30 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-13 — Web de GitHub: cursor musical, bloqueo de Horas al mes y reproductor de fondo
+- **Cursor:**
+  - Primero fue una aguja de tocadiscos, que baja sobre los elementos pulsables y se apoya al hacer clic (commit `faf87fc`).
+  - Se probó una versión de la oreja que generó ChatGPT, pero se descartó: pedía un archivo que no existe en el repositorio (`oreja_vector(1).svg`) y chocaba con el cursor de la aguja.
+  - Después se cambió a notas musicales de un color (commit `828abcc`).
+  - Por último, las notas son de estilo cómic, con contorno oscuro, sombra desplazada y puntos de semitono. Cambian de forma y de color cada 48 px de recorrido y al pulsar (commit `5f09246`).
+  - Solo funciona con ratón (`pointer: fine`). En móvil no aparece.
+- **Horas al mes:** el bloqueo de la página ahora es completo (`overflow: hidden` en `html`). Mientras caen los círculos, no se puede hacer scroll con rueda, teclado, barra ni con los enlaces del menú. Se libera al pulsar «Liberar oídos» (commit `90b4204`).
+- **Reproductor de fondo:**
+  - Se mueve a la derecha, arriba, con 300 px de ancho.
+  - Usa el embed compacto de la lista de Spotify con altura de 152 px, porque con 80 px no se veía el botón de pausa (commits `a3bf40d` y `ed900a6`).
+  - Se quita el texto «♪ Música de fondo · pulsa play si no suena».
+  - Límite: el embed de la lista no muestra el nombre de la canción que suena. Para eso harían falta los identificadores de cada tema.
+- **Botón «Pausar música»:** aparece abajo a la derecha cuando empieza la música y alterna entre «Pausar música» y «Reanudar música». El embed de Spotify no permite cambiar el volumen, así que no silencia: pausa (commit `6813315`).
+- **Figma (fuera del repositorio):** se creó el archivo «Mi música, mi oído — web GitHub», con la web completa, la paleta, la tipografía, los componentes y las interacciones de cada sección. Enlace: https://www.figma.com/design/PkffaQNroE6WCx8piPEaXU. La oreja no está importada (el marcador es un rectángulo) y la firma usa Plex Serif Italic en lugar de Snell Roundhand.
+- **Archivos afectados:** `index.html`, `web-spotify/index.html` (copia idéntica) y `project-definition/LOG.md`.
+- **Verificado:** se comprueba la sintaxis de los scripts inline con `node --check` después de cada cambio. No se ha revisado en navegador tras los últimos cambios; la confirmación visual la ha hecho el usuario en capturas.
+- **Pendiente:**
+  - Revisar el cursor de notas en el navegador.
+  - Decidir si se intenta quitar el logotipo de Spotify (está dentro del iframe, así que el CSS no llega).
+  - La vista previa del artefacto «Web final» no tiene estos cambios.
+  - Solo seis artistas tienen logotipo; el resto sale con inicial.
+- **Estado:** cambios de código subidos a `main` (último commit `6813315`). Esta entrada está en local, sin subir a `main`.
+
 ## 2026-12-11 — Web de GitHub: cromos, música, anual, final, calculadora y gráfica de dos años
 - **Mes a mes:**
   - Los cromos se mueven de uno en uno: el trackpad y la rueda suman el desplazamiento y solo pasan a la siguiente tarjeta tras 250 ms sin movimiento. Las flechas del teclado también mueven la tarjeta.
