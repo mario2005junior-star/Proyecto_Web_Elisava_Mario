@@ -51,9 +51,11 @@ p{margin:0 0 18px;max-width:880px}
 .seccion[data-tono=rojo] .boton{background:var(--blanco);color:var(--rojo)}
 .seccion[data-tono=rojo] .boton:hover{background:var(--amarillo);color:var(--tinta)}
 .boton:disabled{background:#D9D5CC;color:var(--gris);cursor:not-allowed}
-#liberar:not([hidden]){display:block;margin:28px auto 0;animation:respira 1.6s ease-in-out infinite}
+#liberar{display:block;margin:28px auto 0;visibility:hidden;background:var(--blanco);color:var(--rojo);transition:background-color 4s ease,color 4s ease}
+#liberar.vivo{visibility:visible;background:var(--rojo);color:var(--blanco);animation:respira 3.2s ease-in-out infinite}
+#liberar.vivo:hover{background:var(--rosa)}
 @keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@media (prefers-reduced-motion: reduce){#liberar{animation:none}}
+@media (prefers-reduced-motion: reduce){#liberar.vivo{animation:none}}
 .caja{background:transparent;border-radius:0;padding:0;margin-top:28px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -275,7 +277,7 @@ body.en-cierre .anillo{opacity:1}
     <div class="reveal"><h2 class="display">Horas al mes</h2>
     <p class="frase">Empiezo por mi tiempo. Cada barra es un mes.</p></div>
     <div class="mes reveal" id="barras"></div>
-    <button class="boton" id="liberar" hidden>Liberar oídos</button>
+    <button class="boton" id="liberar">Liberar oídos</button>
   </div>
 </section>
 
@@ -572,7 +574,7 @@ function vuelaCirculos(){
       { transform: 'translate(0px,0px) scale(1)', opacity: 1 }
     ], { duration: 520, delay: 900 + k * 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
   });
-  setTimeout(() => { if (!soltado) liberar.hidden = false; }, 900 + circulos.length * 380 + 500);
+  setTimeout(() => { if (!soltado) liberar.classList.add('vivo'); }, 900 + circulos.length * 380 + 500);
 }
 const ioBarras = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) vuelaCirculos();
@@ -603,7 +605,7 @@ addEventListener('touchstart', tocaInicio, { passive: true });
 addEventListener('touchmove', tocaMueve, { passive: false });
 menu.addEventListener('click', e => { if (bloqueado && e.target.tagName === 'A') e.preventDefault(); });
 function soltaCirculos(){
-  liberar.hidden = true;
+  liberar.classList.remove('vivo');
   soltado = true;
   bloquea(false);
   const orden = circulos.slice().reverse();
