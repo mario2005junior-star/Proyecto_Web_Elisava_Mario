@@ -262,7 +262,7 @@ body.en-cierre .anillo{opacity:1}
 <section class="seccion" id="portada" data-tono="">
   <div class="inner reveal visible">
     <h1 class="display">Mi música, mi oído</h1>
-    <p class="frase">Lo que escuchas también se escucha dentro.</p>
+    <p class="frase">Lo que escucho también se escucha dentro.</p>
   </div>
   <div class="pista"><b>↓</b> Desliza para descubrir</div>
 </section>
@@ -270,7 +270,7 @@ body.en-cierre .anillo{opacity:1}
 <section class="seccion" id="historial" data-tono="rojo">
   <div class="inner">
     <div class="reveal"><h2 class="display">Horas al mes</h2>
-    <p class="frase">Empieza por tu tiempo. Cada barra es un mes.</p></div>
+    <p class="frase">Empiezo por mi tiempo. Cada barra es un mes.</p></div>
     <div class="mes reveal" id="barras"></div>
     <button class="boton" id="liberar" hidden>Liberar oídos</button>
   </div>
@@ -344,7 +344,7 @@ body.en-cierre .anillo{opacity:1}
 <section class="seccion" id="volumen" data-tono="">
   <div class="inner">
     <div class="reveal"><h2 class="display">Volumen y tiempo</h2>
-    <p class="frase">Cuanto más alto suena, menos tiempo aguanta tu oído.</p>
+    <p class="frase">Cuanto más alto suena, menos tiempo aguanta mi oído.</p>
     <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido" style="touch-action:none;cursor:pointer"></svg></div>
     <label for="dbRange">Nivel de sonido: <output id="dbOut">80</output> dB(A)</label>
     <input type="range" id="dbRange" min="80" max="100" step="1" value="80"></div>
@@ -762,9 +762,9 @@ svgEv.querySelectorAll('path').forEach(p => p.setAttribute('pathLength', '1'));
   const total = n => Object.values(MINUTOS[n]).reduce((s, v) => s + v[0], 0);
   const orden = Object.keys(EVOLUCION).sort((a, b) => total(b) - total(a));
   const txt = T => { const h = Math.floor(T), m = Math.round((T - h) * 60); return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; };
-  document.getElementById('tablaDb').innerHTML = '<p class="nota">Cada nivel está ligado a uno de tus artistas, ordenados por minutos totales escuchados en tu historial.</p>' + niveles.map((n, i) => {
+  document.getElementById('tablaDb').innerHTML = '<p class="nota">Cada nivel está ligado a uno de mis artistas, ordenados por minutos totales escuchados en mi historial.</p>' + niveles.map((n, i) => {
     const T = 40 / Math.pow(2, (n.L - 80) / 3), a = orden[i];
-    return `<div class="fila" style="transition-delay:${i*130}ms"><span class="punto-dB" style="background:${n.c}"></span><span class="db">${n.L} dB(A)</span><span class="tiempo">${txt(T)} al día</span><span class="artista"><span class="pastilla" style="background:${n.c};color:${n.t}">${a}</span> <span>${fmt(total(a))} min en tu historial</span></span></div>`;
+    return `<div class="fila" style="transition-delay:${i*130}ms"><span class="punto-dB" style="background:${n.c}"></span><span class="db">${n.L} dB(A)</span><span class="tiempo">${txt(T)} al día</span><span class="artista"><span class="pastilla" style="background:${n.c};color:${n.t}">${a}</span> <span>${fmt(total(a))} min en mi historial</span></span></div>`;
   }).join('');
 })();
 
