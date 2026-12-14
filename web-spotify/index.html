@@ -369,7 +369,7 @@ body.en-cierre .anillo{opacity:1}
   <div class="inner">
     <div class="reveal"><h2 class="display">Volumen y tiempo</h2>
     <p class="frase">Cuanto más alto suena, menos tiempo aguanta mi oído.</p>
-    <div class="caja"><svg id="dbgrafica" viewBox="0 0 800 340" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido" style="touch-action:none;cursor:pointer"></svg></div>
+    <div class="caja"><svg id="dbgrafica" viewBox="0 -50 800 390" width="100%" role="img" aria-label="Curva de tiempo seguro frente a nivel de sonido" style="touch-action:none;cursor:pointer"></svg></div>
     <label for="dbRange">Nivel de sonido: <output id="dbOut">80</output> dB(A)</label>
     <input type="range" id="dbRange" min="80" max="100" step="1" value="80"></div>
   </div>
@@ -761,7 +761,7 @@ meses.forEach((m, i) => {
 const svgDb = document.getElementById('dbgrafica');
 const pxL = l => 50 + (l-80)/20*740, pyT = t => 290 - Math.min(t,40)/40*260;
 [0,10,20,30,40].forEach(h => svgDb.insertAdjacentHTML('beforeend', `<line x1="50" x2="790" y1="${pyT(h)}" y2="${pyT(h)}" stroke="#2a1206" stroke-opacity=".2"/><text x="8" y="${pyT(h)+5}" font-size="14" fill="#6B6259">${h} h</text>`));
-[80,85,90,95,100].forEach(l => svgDb.insertAdjacentHTML('beforeend', `<text x="${pxL(l)-12}" y="318" font-size="14" fill="#6B6259">${l} dB</text>`));
+[80,85,90,95,100].forEach(l => svgDb.insertAdjacentHTML('beforeend', `<text x="${pxL(l)-(l===100?46:12)}" y="318" font-size="14" fill="#6B6259">${l} dB</text>`));
 let dPath = '';
 for (let l=80; l<=100; l++){ const t = 40/Math.pow(2,(l-80)/3); dPath += (l===80?'M':'L') + pxL(l).toFixed(1) + ' ' + pyT(t).toFixed(1) + ' '; }
 svgDb.insertAdjacentHTML('beforeend', `<path class="linea-grafica" d="${dPath}" pathLength="1" fill="none" stroke="#E43D12" stroke-width="4"/><circle cx="${pxL(80)}" cy="${pyT(40)}" r="6" fill="#2a1206"/><text x="${pxL(80)+12}" y="${pyT(40)+4}" font-size="15" fill="#2a1206">80 dB: 40 h</text>`);
