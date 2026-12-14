@@ -586,11 +586,25 @@ function vuelaCirculos(){
   setTimeout(() => { if (!soltado) liberar.classList.add('vivo'); }, 900 + circulos.length * 380 + 500);
 }
 // Se activa solo cuando las barras y el botón Liberar oídos están enteros dentro de la pantalla, y tras haber bajado
+let alineando = false;
 function comprobaHorasEnVista(){
-  if (volado || reduce || scrollY <= 0) return;
+  if (volado || alineando || reduce || scrollY <= 0) return;
   const a = barras.getBoundingClientRect(), b = liberar.getBoundingClientRect();
   const arriba = Math.min(a.top, b.top), abajo = Math.max(a.bottom, b.bottom);
-  if (arriba >= 0 && abajo <= innerHeight) vuelaCirculos();
+  if (arriba < 0 || abajo > innerHeight) return;
+  // Encaja el apartado en pantalla (sin portada asomando) antes de bloquear, para que el botón quede libre
+  alineando = true;
+  bloquea(true); // bloquea ya para que el usuario no siga bajando mientras se encaja
+  const h = document.getElementById('historial').getBoundingClientRect();
+  const dy = h.height <= innerHeight ? h.top : b.bottom - (innerHeight - 24);
+  window.scrollTo({ top: scrollY + dy, behavior: 'smooth' });
+  // Espera a que el desplazamiento suave termine antes de bloquear
+  let anterior = null;
+  const esperaFin = () => {
+    if (scrollY === anterior) { alineando = false; vuelaCirculos(); }
+    else { anterior = scrollY; setTimeout(esperaFin, 120); }
+  };
+  setTimeout(esperaFin, 150);
 }
 addEventListener('scroll', comprobaHorasEnVista, { passive: true });
 addEventListener('resize', comprobaHorasEnVista);
