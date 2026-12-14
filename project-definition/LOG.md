@@ -2,6 +2,24 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-14 — Mis artistas por mes, Dos años, salud auditiva y carga de la portada
+- **Mis artistas por mes:**
+  - La gráfica muestra cada día del mes para los 5 artistas que más sonaron ese mes. Las curvas están suavizadas con una media de 5 días, sin picos, y no bajan del eje (commits `bdd6bdf`, `e3bb6f9`).
+  - Hay una pastilla por mes, igual que en los cromos.
+  - En «Escúchalos» aparecen los 6 artistas del mes, igual que los cromos (commit `a871991`).
+  - Cada artista tiene su reproductor de Spotify, con el color del artista como sombra de la tarjeta (commits `adc261c`, `05c5a7e`).
+  - Encima de los artistas sale una playlist de Spotify del mes (13 playlists creadas en la cuenta del usuario, con 5 artistas cada una). Las playlists son privadas y generadas por Spotify, no son las canciones de «Me gustas».
+- **Dos años:** las cifras de reproducciones y minutos son más pequeñas y van separadas (commit `f3ac246`).
+- **Salud auditiva:** la gráfica de dB baja para que la etiqueta de 80 dB no se corte, y la etiqueta de 100 dB se ve entera (commit `0035db6`).
+- **Ratón y carga:**
+  - Se quita el cursor de notas musicales y se usa el ratón normal (commit `d6362a9`).
+  - La web siempre se abre en la portada, sin recordar la posición anterior.
+  - Las pastillas de mes ya no mueven la página al cargar. Antes bajaban hasta el apartado de las barras y lo bloqueaban (commit `d14d9fe`).
+- **Decisión:** no se añaden fotos de artistas que no sean del usuario. Las fotos de Spotify son de personas públicas y no se descargan ni se enlazan. Solo se usan las que el usuario sube, o el reproductor de Spotify, que muestra su propia foto.
+- **Motivo:** Pedido del usuario, tras la revisión de la sección «Mis artistas» y la portada.
+- **Archivos afectados:** `index.html`, `web-spotify/index.html`, `project-definition/LOG.md`.
+- **Estado:** completado. Pendiente: el dorso de los cromos (reproductor de Spotify, a la espera de decisión del usuario) y regenerar las playlists de cada mes si se quiere incluir al sexto artista.
+
 ## 2026-12-13 — Web de GitHub: cursor musical, bloqueo de Horas al mes y reproductor de fondo
 - **Cursor:**
   - Primero fue una aguja de tocadiscos, que baja sobre los elementos pulsables y se apoya al hacer clic (commit `faf87fc`).
