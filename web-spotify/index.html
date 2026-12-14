@@ -585,11 +585,15 @@ function vuelaCirculos(){
   });
   setTimeout(() => { if (!soltado) liberar.classList.add('vivo'); }, 900 + circulos.length * 380 + 500);
 }
-// Solo cuando has bajado hasta el apartado (no al cargar la página en la portada)
-const ioBarras = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && scrollY > 0 && e.boundingClientRect.top < innerHeight * 0.5) vuelaCirculos();
-}), { threshold: 0.5 });
-ioBarras.observe(document.getElementById('historial'));
+// Se activa solo cuando las barras y el botón Liberar oídos están enteros dentro de la pantalla, y tras haber bajado
+function comprobaHorasEnVista(){
+  if (volado || reduce || scrollY <= 0) return;
+  const a = barras.getBoundingClientRect(), b = liberar.getBoundingClientRect();
+  const arriba = Math.min(a.top, b.top), abajo = Math.max(a.bottom, b.bottom);
+  if (arriba >= 0 && abajo <= innerHeight) vuelaCirculos();
+}
+addEventListener('scroll', comprobaHorasEnVista, { passive: true });
+addEventListener('resize', comprobaHorasEnVista);
 // Mientras los círculos están en las barras no se puede bajar: hay que pulsar Liberar oídos
 let bloqueado = false, yTouch = null;
 const teclasBajar = ['ArrowDown', 'PageDown', ' ', 'End'];
