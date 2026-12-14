@@ -16,6 +16,7 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
   - La web siempre se abre en la portada, sin recordar la posición anterior.
   - Las pastillas de mes ya no mueven la página al cargar. Antes bajaban hasta el apartado de las barras y lo bloqueaban (commit `d14d9fe`).
 - **Bloqueo de Horas al mes:** cuando las barras y el botón «Liberar oídos» están enteros en pantalla, y tras haber bajado, la página se bloquea y se alinea sola con el apartado arriba, sin portada asomando. Luego salen los círculos y el botón queda al alcance. Antes se bloqueaba con la mitad del apartado visible y el visitante se quedaba a medias, sin poder llegar al botón.
+- **Círculos de artistas en Horas al mes:** se colocan centrados sobre cada barra y justo encima de ella. Antes se medían con el círculo oculto (ancho 0) y con las barras aún creciendo, así que quedaban desplazados y encima de las etiquetas de los meses.
 - **Decisión:** no se añaden fotos de artistas que no sean del usuario. Las fotos de Spotify son de personas públicas y no se descargan ni se enlazan. Solo se usan las que el usuario sube, o el reproductor de Spotify, que muestra su propia foto.
 - **Motivo:** Pedido del usuario, tras la revisión de la sección «Mis artistas» y la portada.
 - **Archivos afectados:** `index.html`, `web-spotify/index.html`, `project-definition/LOG.md`.

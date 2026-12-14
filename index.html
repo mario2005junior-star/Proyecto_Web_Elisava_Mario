@@ -564,9 +564,12 @@ for (let i = 0; i < meses.length; i++) {
 function posiciona(c){
   const b = barras.children[+c.dataset.i];
   if (!b) return;
+  // Se mide desde la base de la barra y la altura final (la barra aún puede estar creciendo)
   const r = b.getBoundingClientRect();
-  c.style.left = (r.left + r.width / 2 - c.offsetWidth / 2) + 'px';
-  c.style.top = (r.top - c.offsetHeight - 10) + 'px';
+  const alto = parseFloat(b.style.height) || r.height;
+  const w = c.offsetWidth || 40, h = c.offsetHeight || 40;
+  c.style.left = (r.left + r.width / 2 - w / 2) + 'px';
+  c.style.top = (r.bottom - alto - h - 10) + 'px';
 }
 let volado = false, soltado = false;
 function vuelaCirculos(){
@@ -584,6 +587,8 @@ function vuelaCirculos(){
     ], { duration: 520, delay: 900 + k * 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
   });
   setTimeout(() => { if (!soltado) liberar.classList.add('vivo'); }, 900 + circulos.length * 380 + 500);
+  // Cuando las barras terminan de crecer, se recoloca cada círculo sobre su barra
+  setTimeout(() => { if (!soltado) circulos.forEach(posiciona); }, 2600);
 }
 // Se activa solo cuando las barras y el botón Liberar oídos están enteros dentro de la pantalla, y tras haber bajado
 let alineando = false;
