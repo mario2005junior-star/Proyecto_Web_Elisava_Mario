@@ -585,8 +585,9 @@ function vuelaCirculos(){
   });
   setTimeout(() => { if (!soltado) liberar.classList.add('vivo'); }, 900 + circulos.length * 380 + 500);
 }
+// Solo cuando has bajado hasta el apartado (no al cargar la página en la portada)
 const ioBarras = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) vuelaCirculos();
+  if (e.isIntersecting && scrollY > 0 && e.boundingClientRect.top < innerHeight * 0.5) vuelaCirculos();
 }), { threshold: 0.5 });
 ioBarras.observe(document.getElementById('historial'));
 // Mientras los círculos están en las barras no se puede bajar: hay que pulsar Liberar oídos
@@ -651,7 +652,8 @@ meses.forEach((m, i) => {
 function marcaPill(){
   pills.querySelectorAll('.pill-mes').forEach(b => b.classList.toggle('activo', +b.dataset.i === +sel.value));
   const act = pills.querySelector('.pill-mes.activo');
-  if (act) act.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  // Solo desplaza la fila de pastillas, no la página (si no, al cargar bajaba hasta el apartado y se bloqueaba)
+  if (act) pills.scrollLeft += act.getBoundingClientRect().left - pills.getBoundingClientRect().left - (pills.clientWidth - act.offsetWidth) / 2;
 }
 sel.addEventListener('change', marcaPill);
 pills.addEventListener('keydown', e => {
@@ -660,7 +662,7 @@ pills.addEventListener('keydown', e => {
   const n = meses.length;
   const k = (+sel.value + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
   sel.value = k; sel.dispatchEvent(new Event('change'));
-  pills.querySelector('[data-i="' + k + '"]').focus();
+  pills.querySelector('[data-i="' + k + '"]').focus({ preventScroll: true });
 });
 marcaPill();
 const humor = m => m >= 500 ? 'Me estoy quedando sordo como Beethoven.' : m >= 300 ? 'Mis oídos piden vacaciones.' : m >= 100 ? 'Mis oídos empiezan a quejarse.' : m > 0 ? 'Oídos en paz, de momento.' : '';
