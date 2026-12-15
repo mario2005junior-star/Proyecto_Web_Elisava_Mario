@@ -228,12 +228,14 @@ input,select,option{color:var(--tinta);background-color:var(--blanco)}
 .top-anio li span:last-child{font-family:"IBM Plex Serif",serif;font-size:16px;white-space:nowrap}
 .cierre{position:relative;height:min(70vh,560px);margin-top:72px}
 .oreja-fin{position:absolute;left:4%;top:0;height:100%;aspect-ratio:140/220;z-index:2;background:var(--amarillo);-webkit-mask:url(oreja.svg) center/contain no-repeat;mask:url(oreja.svg) center/contain no-repeat;animation:cambia-oreja 18s ease-in-out infinite}
-.firma{position:fixed;left:50%;top:50%;z-index:-2;opacity:0;transition:opacity .4s;pointer-events:none;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(120px,16vw,240px);line-height:1;margin:0;color:var(--rosa);transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap}
+.firma{position:fixed;left:50%;top:50%;z-index:-2;opacity:0;transition:opacity .4s;pointer-events:none;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(64px,9vw,128px);line-height:1.05;margin:0;color:var(--rosa);transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap}
 @keyframes escribe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
-body.en-cierre .firma{opacity:1;animation:escribe 3.8s cubic-bezier(.45,.05,.55,.95) both}
+body.en-cierre .firma{opacity:1;animation:escribe 3.8s cubic-bezier(.45,.05,.55,.95) both,borra 2.6s cubic-bezier(.5,0,.8,1) 3.8s forwards,colorea 8s linear infinite}
+@keyframes borra{from{clip-path:inset(-20% 0 -20% 0)}to{clip-path:inset(-20% 0 -20% 100%)}}
+@keyframes colorea{0%{color:#E43D12}20%{color:#D6536D}40%{color:#EFB11D}60%{color:#7BAE3B}80%{color:#FFA2B6}100%{color:#E43D12}}
 body.en-cierre .oreja-color{z-index:3}
 body.en-cierre .firma{z-index:2}
-@media (prefers-reduced-motion: reduce){body.en-cierre .firma{animation:none}}
+@media (prefers-reduced-motion: reduce){body.en-cierre .firma{animation:none;clip-path:none}}
 .ranking-anual{display:grid;gap:18px;max-width:900px;margin-top:18px}
 .fila-top{display:grid;grid-template-columns:40px 64px 1fr auto;align-items:center;gap:16px}
 .fila-top .pos{font-family:"BBH Bartle",Impact,sans-serif;font-size:28px}
@@ -247,13 +249,7 @@ body.en-cierre .firma{z-index:2}
 .cifras b{font-family:"BBH Bartle",Impact,sans-serif;font-weight:400;font-size:18px}
 @media (max-width:700px){.fila-top{grid-template-columns:28px 50px 1fr}.cifras{display:none}.avatar{width:50px;height:50px}}
 @media (prefers-reduced-motion: reduce){.barra{transform:none!important;transition:none!important}}
-.anillo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);height:min(94vh,1100px);width:calc(min(94vh,1100px) * .83);z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
-body.en-cierre .anillo{opacity:1}
-.anillo i{position:absolute;width:6px;height:18px;margin:-9px 0 0 -3px}
-.anillo i span{display:block;width:100%;height:100%;border-radius:3px;transform-origin:50% 50%;animation:latido-anillo calc(.7s + var(--k) * .05s) ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.11s)}
-@keyframes latido-anillo{from{transform:scaleY(.25)}to{transform:scaleY(1.2)}}
-@media (prefers-reduced-motion: reduce){.anillo i span{animation:none}}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pills-mes{display:flex;gap:12px;overflow-x:auto;padding:14px 6px 26px;scrollbar-width:none}
 .pills-mes::-webkit-scrollbar{display:none}
 .pill-mes{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;min-width:84px;padding:16px 14px 18px;border:0;border-radius:44px;background:#fff;color:var(--tinta);font-family:"BBH Bartle",Impact,sans-serif;font-size:11px;letter-spacing:.03em;cursor:pointer;box-shadow:0 5px 0 rgba(42,18,6,.14);transition:transform .25s ease,background .25s,color .25s,box-shadow .25s}
@@ -444,9 +440,8 @@ body.en-cierre .anillo{opacity:1}
 
 <footer>
   <div class="cierre">
-    <p class="firma">Mario</p>
+    <p class="firma">Cuida tu oído</p>
   </div>
-  <div class="anillo" id="anillo" aria-hidden="true"></div>
 </footer>
 
 <button type="button" id="btn-mudo" class="btn-mudo" hidden>Pausar música</button>
@@ -1092,22 +1087,6 @@ new IntersectionObserver(([e]) => document.body.classList.toggle('en-cierre', e.
         '<span class="cifras"><b>' + min.toLocaleString('es-ES') + '</b> min<br>' + rep.toLocaleString('es-ES') + ' rep.</span></div>';
     }).join('');
   });
-})();
-</script>
-<script>
-// Líneas que laten alrededor de la oreja al llegar al final
-(function(){
-  const cont = document.getElementById('anillo');
-  const pal = ['#E43D12','#D6536D','#FFA2B6','#E43D12'];
-  const N = 40;
-  let html = '';
-  for (let k = 0; k < N; k++) {
-    const t = 2 * Math.PI * k / N;
-    const x = 50 + 46 * Math.cos(t), y = 50 + 46 * Math.sin(t);
-    const rot = (t * 180 / Math.PI) + 90;
-    html += '<i style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;transform:rotate(' + rot.toFixed(1) + 'deg)"><span style="--k:' + (k % 9) + ';background:' + pal[k % pal.length] + '"></span></i>';
-  }
-  cont.innerHTML = html;
 })();
 </script>
 <script>

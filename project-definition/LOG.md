@@ -7,6 +7,10 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
 - **Portadas sin imágenes de terceros:** no se usan portadas ni fotos de Spotify, porque son imágenes con copyright de artistas reales. La portada es una composición con la paleta de la web.
 - **Animaciones (CSS y JS):** las franjas se mueven, un reflejo cruza la portada, la inicial flota, el símbolo de Spotify pulsa, la info entra al cambiar de mes y la portada se inclina con el puntero. Con «reducir movimiento» activado, no se anima nada.
 
+## 2026-12-15 — Final «Cuida tu oído» con borrado de goma
+- **Final de la web:** la firma pasa de «Mario» a «Cuida tu oído». El texto cambia de color en bucle y, cuando termina de escribirse, se borra de izquierda a derecha, como si lo borrara una goma.
+- **Se quitan** la onda de sonido a pantalla completa y el anillo de barras que latía alrededor del final.
+
 ## 2026-12-15 — Botón de girar en el texto y animaciones en bucle
 - **Cromos de Mis artistas por mes:**
   - El botón de girar se mueve al bloque de texto, a la derecha, entre las reproducciones y la frase de humor.
