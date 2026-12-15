@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Avatares del top 5 con movimiento y giro ocasional
+- **Mis 5 artistas:** los avatares con inicial tienen la misma animación que los círculos de Horas al mes (flotan y el brillo cruza). Cada pocos segundos dan una vuelta completa y vuelven a la posición inicial.
+- **Resto de la web:** sin cambios.
+
 ## 2026-12-15 — Círculos con inicial más vivos y bolita con letra
 - **Círculos de Horas al mes:** la animación de la inicial es más marcada (flota y crece un poco) y el brillo cruza con más fuerza. El bucle es continuo, sin pausas al volver a empezar.
 - **Bolita de volumen y tiempo:** muestra la inicial del artista en vez del logotipo, que estaba vacío. Cambia según la barra de decibelios.
