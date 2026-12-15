@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Auriculares: texto más grande y legible
+- **Desplegable de auriculares:** usa la tipografía del cuerpo de la web, a más tamaño y sin mayúsculas. Ya no se ve aplastado y entra completo.
+
 ## 2026-12-15 — Auriculares: texto ajustado para que entre completo
 - **Desplegable de auriculares:** el texto baja de tamaño para que «Intrauriculares» se vea entero. El tamaño del campo no cambia.
 
