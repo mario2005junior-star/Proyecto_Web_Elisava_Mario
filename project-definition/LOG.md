@@ -2,6 +2,11 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Cromos al estilo de la web, con movimiento
+- **Cromos de Mis artistas por mes:** rediseño de la tarjeta. Portada de color con la inicial grande, pastillas de mes y reproducciones, nombre del artista, canción más escuchada en cursiva, minutos y frase de humor. El símbolo de Spotify enlaza al artista.
+- **Portadas sin imágenes de terceros:** no se usan portadas ni fotos de Spotify, porque son imágenes con copyright de artistas reales. La portada es una composición con la paleta de la web.
+- **Animaciones (CSS y JS):** las franjas se mueven, un reflejo cruza la portada, la inicial flota, el símbolo de Spotify pulsa, la info entra al cambiar de mes y la portada se inclina con el puntero. Con «reducir movimiento» activado, no se anima nada.
+
 ## 2026-12-15 — Vuelta a las letras en los cromos
 - **Cromos de Mis artistas por mes:** se quitan los retratos y la ilustración abstracta añadidos en `519046a` y `77809bf`. El frente vuelve a mostrar la inicial del artista sobre su color.
 - **Carpeta `personajes/`:** sigue borrada del repositorio, como en la entrada anterior.
