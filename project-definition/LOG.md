@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Auriculares: texto ajustado para que entre completo
+- **Desplegable de auriculares:** el texto baja de tamaño para que «Intrauriculares» se vea entero. El tamaño del campo no cambia.
+
 ## 2026-12-15 — Cierre «Cuida tu oído» con la tipografía de la web
 - **Texto final:** usa la misma tipografía de los títulos de la web, sin cursiva. El resto del cierre no cambia.
 
