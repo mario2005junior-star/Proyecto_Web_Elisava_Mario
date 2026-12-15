@@ -530,7 +530,7 @@ meses.forEach((m, i) => {
 
 // Círculos con el artista principal de cada mes, que aterrizan sobre cada barra
 const liberar = document.getElementById('liberar');
-const artistaPrincipal = i => RANKING[MKEYS[i]][0].n;
+const artistaPrincipal = i => TOP5[MKEYS[i]][0].a;
 const colorDe = n => COLORES[[...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) % COLORES.length];
 const circulos = [];
 for (let i = 0; i < meses.length; i++) {
