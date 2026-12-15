@@ -7,6 +7,14 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
 - **Portadas sin imágenes de terceros:** no se usan portadas ni fotos de Spotify, porque son imágenes con copyright de artistas reales. La portada es una composición con la paleta de la web.
 - **Animaciones (CSS y JS):** las franjas se mueven, un reflejo cruza la portada, la inicial flota, el símbolo de Spotify pulsa, la info entra al cambiar de mes y la portada se inclina con el puntero. Con «reducir movimiento» activado, no se anima nada.
 
+## 2026-12-15 — Botón de girar en el texto y animaciones en bucle
+- **Cromos de Mis artistas por mes:**
+  - El botón de girar se mueve al bloque de texto, a la derecha, entre las reproducciones y la frase de humor.
+  - Tocar la cara de atrás devuelve la carta al frente.
+  - El nombre del artista usa el mismo color que la portada.
+  - El brillo de la portada gira sin pausa, en bucle continuo. Las franjas quedan fijas para que no den un salto al reiniciarse.
+- **Horas al mes:** el brillo de los círculos también gira en bucle continuo.
+
 ## 2026-12-15 — Cromos con carrusel plano, cara de atrás y círculos animados
 - **Cromos de Mis artistas por mes:**
   - El carrusel deja de girar en 3D y pasa a ser horizontal, para que las tarjetas no se vean aplastadas. La tarjeta en grande queda al frente.
