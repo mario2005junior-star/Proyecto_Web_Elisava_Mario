@@ -2,6 +2,13 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Cromos sin adornos y Horas al mes con top 1 por mes
+- **Cromos de Mis artistas por mes:** se quitan la oreja de fondo, el logotipo de Spotify junto al nombre, la cara trasera y el botón naranja de girar. El cromo solo tiene el frente.
+- **Horas al mes:**
+  - El círculo de cada mes muestra la inicial del artista que más minutos sumó ese mes (el logotipo de la letra). Antes se repetían artistas que no eran los del mes.
+  - El tooltip de cada barra muestra el top 5 de canciones más escuchadas de ese mes.
+- **Error corregido:** la lista de artistas por mes se declaraba después de su primer uso, y la página fallaba al cargar. Ahora se declara antes.
+
 ## 2026-12-14 — Mis artistas por mes, Dos años, salud auditiva y carga de la portada
 - **Mis artistas por mes:**
   - La gráfica muestra cada día del mes para los 5 artistas que más sonaron ese mes. Las curvas están suavizadas con una media de 5 días, sin picos, y no bajan del eje (commits `bdd6bdf`, `e3bb6f9`).
