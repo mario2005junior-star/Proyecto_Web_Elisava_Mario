@@ -1052,12 +1052,14 @@ pintaOreja();
   const mesKey = (anio,k) => anio === '2025' ? ['2025-10','2025-11','2025-12'][k] : '2026-' + String(k+1).padStart(2,'0');
   const avatar = (n,cx,cy,c,cid) => {
     const r = 16;
-    let g = '<g><title>' + n + '</title><circle cx="' + cx + '" cy="' + cy + '" r="' + (r+3) + '" fill="#fff"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"/>';
+    let g = '<g class="pt-anio" data-nombre="' + n + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + (r+3) + '" fill="#fff"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"/>';
+    g += '<defs><clipPath id="sh-' + cid + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><linearGradient id="gsh-' + cid + '" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
     if (LOGOS[n]) {
       g += '<clipPath id="' + cid + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><image href="' + LOGOS[n] + '" x="' + (cx-r) + '" y="' + (cy-r) + '" width="' + (2*r) + '" height="' + (2*r) + '" clip-path="url(#' + cid + ')" preserveAspectRatio="xMidYMid slice"/>';
     } else {
       g += '<text x="' + cx + '" y="' + (cy+6) + '" text-anchor="middle" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="15">' + n.charAt(0) + '</text>';
     }
+    g += '<g clip-path="url(#sh-' + cid + ')" pointer-events="none"><rect x="' + (cx-2*r) + '" y="' + (cy-r) + '" width="' + (1.4*r) + '" height="' + (2*r) + '" fill="url(#gsh-' + cid + ')"><animate attributeName="x" values="' + (cx-2*r) + ';' + (cx+2*r) + '" dur="2.8s" repeatCount="indefinite"/></rect></g>';
     return g + '</g>';
   };
   let s = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Horas de escucha por mes en 2025 y 2026" style="height:auto;overflow:visible">';
@@ -1078,7 +1080,12 @@ pintaOreja();
   s += '<line x1="'+(P.l+260)+'" x2="'+(P.l+290)+'" y1="16" y2="16" stroke="'+C26+'" stroke-width="5"/>';
   s += '<text x="'+(P.l+298)+'" y="21" fill="#fff" font-family="BBH Bartle, Impact, sans-serif" font-size="15">2026 · media '+coma(m26,1)+' h</text>';
   s += '</svg>';
-  document.getElementById('grafica-anual').innerHTML = s;
+  const gr = document.getElementById('grafica-anual');
+  gr.innerHTML = s;
+  gr.querySelectorAll('.pt-anio').forEach(g => {
+    g.addEventListener('pointerenter', ev => muestraTip('<b>' + g.dataset.nombre + '</b>', ev.clientX, ev.clientY));
+    g.addEventListener('pointerleave', ocultaTip);
+  });
 })();
 </script>
 <script>

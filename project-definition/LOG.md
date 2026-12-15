@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Dos años: brillo y nombre del artista en cada punto
+- **Puntos de la gráfica:** cada inicial tiene el brillo que cruza en bucle continuo, sin moverse. Al pasar el ratón aparece el nombre del artista.
+- **Colores:** sin cambios (amarillo en 2026, negro en 2025).
+
 ## 2026-12-15 — Avatares del top 5 con movimiento y giro ocasional
 - **Mis 5 artistas:** los avatares con inicial tienen la misma animación que los círculos de Horas al mes (flotan y el brillo cruza). Cada pocos segundos dan una vuelta completa y vuelven a la posición inicial.
 - **Resto de la web:** sin cambios.
