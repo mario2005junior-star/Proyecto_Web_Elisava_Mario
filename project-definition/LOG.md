@@ -16,6 +16,10 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
   - El tooltip de cada barra muestra el top 5 de canciones más escuchadas de ese mes.
 - **Error corregido:** la lista de artistas por mes se declaraba después de su primer uso, y la página fallaba al cargar. Ahora se declara antes.
 
+## 2026-12-15 — Horas al mes solo con letras y borrado de personajes
+- **Horas al mes:** los círculos muestran solo la inicial del artista de la canción más escuchada del mes. No quedan imágenes en esta sección.
+- **Repositorio:** se borra la carpeta `personajes/` (16 dibujos inventados). Ya no los usaba ningún apartado desde que se quitaron de los cromos.
+
 ## 2026-12-14 — Mis artistas por mes, Dos años, salud auditiva y carga de la portada
 - **Mis artistas por mes:**
   - La gráfica muestra cada día del mes para los 5 artistas que más sonaron ese mes. Las curvas están suavizadas con una media de 5 días, sin picos, y no bajan del eje (commits `bdd6bdf`, `e3bb6f9`).
