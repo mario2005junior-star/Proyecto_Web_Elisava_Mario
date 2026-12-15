@@ -7,6 +7,16 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
 - **Portadas sin imágenes de terceros:** no se usan portadas ni fotos de Spotify, porque son imágenes con copyright de artistas reales. La portada es una composición con la paleta de la web.
 - **Animaciones (CSS y JS):** las franjas se mueven, un reflejo cruza la portada, la inicial flota, el símbolo de Spotify pulsa, la info entra al cambiar de mes y la portada se inclina con el puntero. Con «reducir movimiento» activado, no se anima nada.
 
+## 2026-12-15 — Cromos con carrusel plano, cara de atrás y círculos animados
+- **Cromos de Mis artistas por mes:**
+  - El carrusel deja de girar en 3D y pasa a ser horizontal, para que las tarjetas no se vean aplastadas. La tarjeta en grande queda al frente.
+  - Tamaño: 380 px de ancho, con la portada de 340 px y una altura mínima de 502 px.
+  - Se quita el símbolo de Spotify.
+  - Botón rojo pulsante abajo a la derecha de la portada, que solo aparece con la carta en grande. Al pulsarlo, la carta gira y muestra su fondo con las 5 canciones más escuchadas del artista ese mes, sin nombre ni mes. Tocar la carta girada la devuelve al frente.
+  - En la cara de atrás, los minutos van en pastillas negras de ancho fijo, con texto centrado y aire alrededor. Las filas tienen la misma altura y las pastillas quedan alineadas.
+- **Horas al mes:** los círculos con la letra del artista flotan y tienen un brillo que cruza el fondo, igual que en los cromos.
+- **Carpeta `personajes/`:** sigue borrada del repositorio, como en la entrada anterior.
+
 ## 2026-12-15 — Vuelta a las letras en los cromos
 - **Cromos de Mis artistas por mes:** se quitan los retratos y la ilustración abstracta añadidos en `519046a` y `77809bf`. El frente vuelve a mostrar la inicial del artista sobre su color.
 - **Carpeta `personajes/`:** sigue borrada del repositorio, como en la entrada anterior.
