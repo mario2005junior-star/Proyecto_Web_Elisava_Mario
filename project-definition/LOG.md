@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Arreglo del CSS roto y restauración de pastillas y Escúchalos
+- **Error de CSS:** en la versión anterior, una regla de texto oculto quedó dentro de un bloque sin cerrar, y eso dejaba sin estilo las reglas siguientes. Ahora está bien cerrada. Las pastillas de mes y el selector oculto vuelven a verse como antes.
+- **Escúchalos:** vuelven los estilos de «Playlist de este mes» y de las tarjetas de «Escúchalos», que se habían perdido. El contenido no cambia.
+
 ## 2026-12-15 — Restaurados los cromos publicados y el anillo del final
 - **Cromos de Mis artistas por mes:** vuelven al diseño de la versión publicada (portada de color con inicial, pastillas de mes y reproducciones, nombre, canción, minutos, frase y botón de girar). Los datos no cambian.
 - **Resto de la web:** el anillo de barras del final, que se había quitado por error, vuelve a su estado anterior. La sección de horas al mes no cambia.
