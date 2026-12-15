@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Restaurados los cromos publicados y el anillo del final
+- **Cromos de Mis artistas por mes:** vuelven al diseño de la versión publicada (portada de color con inicial, pastillas de mes y reproducciones, nombre, canción, minutos, frase y botón de girar). Los datos no cambian.
+- **Resto de la web:** el anillo de barras del final, que se había quitado por error, vuelve a su estado anterior. La sección de horas al mes no cambia.
+
 ## 2026-12-15 — Cromos al estilo de la web, con movimiento
 - **Cromos de Mis artistas por mes:** rediseño de la tarjeta. Portada de color con la inicial grande, pastillas de mes y reproducciones, nombre del artista, canción más escuchada en cursiva, minutos y frase de humor. El símbolo de Spotify enlaza al artista.
 - **Portadas sin imágenes de terceros:** no se usan portadas ni fotos de Spotify, porque son imágenes con copyright de artistas reales. La portada es una composición con la paleta de la web.
@@ -9,7 +13,7 @@ Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. 
 
 ## 2026-12-15 — Final «Cuida tu oído» con borrado de goma
 - **Final de la web:** la firma pasa de «Mario» a «Cuida tu oído». El texto cambia de color en bucle y, cuando termina de escribirse, se borra de izquierda a derecha, como si lo borrara una goma.
-- **Se quitan** la onda de sonido a pantalla completa y el anillo de barras que latía alrededor del final.
+- **Se quita** la onda de sonido a pantalla completa. El anillo de barras que late alrededor del final se mantiene.
 
 ## 2026-12-15 — Botón de girar en el texto y animaciones en bucle
 - **Cromos de Mis artistas por mes:**
