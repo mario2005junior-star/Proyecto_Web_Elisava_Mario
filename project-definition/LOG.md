@@ -2,6 +2,10 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Salud auditiva: bolita con brillo, nombre del artista y color por artista
+- **Bolita de volumen y tiempo:** la letra tiene el brillo en bucle, sin movimiento del círculo. Debajo del texto de dB y horas aparece el nombre completo del artista.
+- **Color:** la bolita usa el color que cada artista tiene en «Horas al mes». Si dos artistas comparten color, el nombre los diferencia.
+
 ## 2026-12-15 — Avatares del top 5: solo brillo
 - **Mis 5 artistas:** se quita el movimiento de flotar y el giro de los avatares. Se mantiene únicamente el brillo, para que no parezcan interactivos.
 
