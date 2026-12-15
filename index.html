@@ -237,7 +237,7 @@ body.en-cierre .anillo{opacity:1}
 .pill-mes.activo .mini i{background:var(--amarillo)}
 @keyframes rebota{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.1)}70%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(-6px) scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.pill-mes .mini i,.pill-mes.activo{animation:none}}
-</style>
+\n.cromo-foto .cromo-arte{display:block;width:100%;height:100%;object-fit:cover}\n</style>
 </head>
 <body>
 <div id="oreja-img" class="oreja-color" aria-hidden="true"></div>
@@ -681,6 +681,26 @@ const DIARIO = {"2025-10":[{"n":"CA7RIEL & Paco Amoroso","d":[0.0,0.0,0.0,0.0,0.
 const ARTISTA_ID = {"Young Miko": "3qsKSpcV3ncke3hw52JSMB", "Eladio Carrion": "5XJDexmWFLWOkjOEjOVX3e", "CA7RIEL & Paco Amoroso": "6I8TDGeUmmLom8auKPzMdX", "Trueno": "2x7PC78TmgqpEIjaGAZ0Oz", "YSY A": "2qWK8K2Jfh67UqtwY8tCW6", "Lucho RK": "1y6tVxTqgNfqxTayfohSKJ", "MARCOS YTZ": "6cYga5r2iZY7SCrT56FUWj", "HAVEN.": "7ouEqUl1PCVPlNninecdcz", "J. Cole": "6l3HvQ5sa6mXTsMTB19rO5", "Munic HB": "28oQ6vi1R2m9mdSBnsAkUQ", "Dillom": "4cJD9t5QBFTUQcd3xfbOb2", "Alejo": "50sIhX3HytFEwQXZJLUZQE", "Mac Miller": "4LLpKhyESsyAXpc4laK94U", "OMAY": "58A4Qwc7kr97PARjHizb8g", "Aissa": "6RWMnZmXs8Ob715qLr4374", "BigXthaPlug": "6qxpnaukVayrQn6ViNvu9I", "ELENA ROSE": "0zO8yNnw5GQgutcIyXfGBY", "Gsus lz": "4qyzYqmGhKieYxQZmTX4xS", "Yan Block": "6TKygPpVT29oGUogu4J9Ec", "Musibu": "1QvxPltzGd4FAtjkPMgd9Y", "Neo Pistea": "01m2XZ7m7rAz6KY3scTdaV", "Hanzel La H": "5VKY4vo0U20tbsQi6OdH9o", "Topboy TGR": "1HYdJRbyNCkiko7TAw9rei", "Conep": "5kCv5opFav2P7nPl8FiEQx", "Beny Jr": "22dFwJoRBV51ue5TGnC7Dt", "FANTA ROSARIO": "60QJavT1315GeS57lU0YXN", "Jorge Vercillo": "783AF57UpgTN2fditDRFSs", "La Pantera": "0IEzMvarfVycBJAXjjEZOL", "Djavan": "5rrmaoBXZ7Jcs4Qb77j0YA", "Natiruts": "4PhdYoQGH8s1xee81dqQOO", "Vitor Kley": "4FGcERJWMg8ENOLixwF71U", "Daniela Garsal": "5UA1oMfQ2oISh5SaZiVjXe", "Chucky73": "38epWdyauFwdRkldqUMfWE", "Gonzy": "4ixNZvQuuzCDxBsxO9zE6L", "Vidal": "10duOEQIy2Bhu9Dm1SIMtI", "El Bellaco": "07FHNVEcv83tJCqSToBCID", "George Michael": "19ra5tSw0tWufvUp8GotLo", "Hotel Ugly": "35WVTyRnKAoaGExqgktVyb", "MC Tairon": "7ujbuq6hAjLSf7cGr6au0b", "Milo j": "19HM5j0ULGSmEoRcrSe5x3"};
 // Playlist de Spotify con las canciones de los 5 artistas de cada mes
 const PLAYLIST_MES = {"2025-10": "4CM0z0nvJgQJHBSDgyvexq", "2025-11": "5Ep3WgSoh9tM1UHKbe2H8o", "2025-12": "3mmipM9FJrGv8ivhIfpJrU", "2026-01": "2JXPd2QrD2hWqcRlMFSot5", "2026-02": "7J2PEHQZJEe7IJZvrtRVg4", "2026-03": "4uBeSfIQHPvb6JXPlXH6YT", "2026-04": "1lwbMG9yfnCzqBDZyMoGhd", "2026-05": "1amEeb9v1zjfmEeLx2d6QD", "2026-06": "6UVRg8EkW8neW7g38lEt8H", "2026-07": "3So7HsDk9O3dLgbTxTmtTN", "2026-08": "5MSJlN4y1ngMwZX45uV9kd", "2026-09": "1gfifNV4w0ULJqSWasVgHW", "2026-10": "6jdvLewpoe1yK4Q3t8KQn2"};
+function arteCromo(nombre){
+  const hash = [...nombre].reduce((a,c) => ((a * 31) + c.charCodeAt(0)) >>> 0, 7);
+  const paletas = [
+    ['#EBE9E1','#E43D12','#2a1206','#EFB11D'],
+    ['#F3D8D8','#D6536D','#2a1206','#FFA2B6'],
+    ['#E7E1D2','#7BAE3B','#2a1206','#EFB11D'],
+    ['#F0E4C9','#B92E0E','#2a1206','#D6536D'],
+    ['#E5E0D7','#2a1206','#E43D12','#7BAE3B']
+  ];
+  const p = paletas[hash % paletas.length], modo = hash % 5;
+  const shapes = [
+    Array.from({length:9},(_,i)=>'<circle cx="170" cy="170" r="'+(28+i*17)+'" fill="none" stroke="'+(i%2?p[1]:p[2])+'" stroke-width="'+(i%3+2)+'" opacity=".8"/>').join(''),
+    Array.from({length:23},(_,i)=>'<path d="M 0 '+(35+i*12)+' Q '+(35+(hash+i*17)%260)+' '+(i%2?0:340)+' 340 '+(25+i*12)+'" fill="none" stroke="'+(i%3?p[1]:p[3])+'" stroke-width="'+(i%4+2)+'" opacity=".8"/>').join(''),
+    Array.from({length:12},(_,i)=>'<rect x="'+(18+i*27)+'" y="'+(35+(hash+i*29)%170)+'" width="13" height="'+(80+(hash*i)%140)+'" fill="'+(i%3?p[1]:p[3])+'" transform="rotate('+(i%2?8:-8)+' '+(24+i*27)+' 170)"/>').join(''),
+    Array.from({length:18},(_,i)=>'<path d="M170 170 L'+(170+Math.cos(i*Math.PI/9)*230)+' '+(170+Math.sin(i*Math.PI/9)*230)+'" stroke="'+(i%2?p[1]:p[3])+'" stroke-width="'+(i%3+4)+'" opacity=".8"/>').join(''),
+    '<path d="M-20 180 C20 20 130 15 170 100 S300 300 360 120 L360 360 L-20 360Z" fill="'+p[1]+'" opacity=".85"/><path d="M-20 220 C70 80 110 290 190 170 S290 50 360 210" fill="none" stroke="'+p[3]+'" stroke-width="24"/>'
+  ][modo];
+  const iniciales = nombre.split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+  return '<svg class="cromo-arte" viewBox="0 0 340 340" role="img" aria-label="Composición abstracta de '+nombre.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grano-'+hash+'" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="'+p[2]+'" opacity=".14"/></pattern></defs><rect width="340" height="340" fill="'+p[0]+'"/><g>'+shapes+'</g><rect width="340" height="340" fill="url(#grano-'+hash+')"/><path d="M15 15H325V325H15Z" fill="none" stroke="'+p[2]+'" stroke-width="2"/><text x="24" y="52" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="'+p[2]+'">MI MÚSICA · MI OÍDO</text><text x="24" y="305" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="-2" fill="'+p[2]+'">'+iniciales+'</text><circle cx="303" cy="296" r="9" fill="'+p[1]+'"/></svg>';
+}
 function pintaRanking(){
   const i = +sel.value; const r = document.getElementById('ranking');
   const orden = RANKING[MKEYS[i]].map(x => [x.n, x]);
@@ -689,7 +709,7 @@ function pintaRanking(){
   const cards = orden.map(([nm,x], j) => {
     const min = x.m;
     const col = COLORES[j % COLORES.length];
-    return `<div class="cromo-slide" data-j="${j}" style="transform:rotateY(${j*ang}deg) translateZ(-430px)"><article class="cromo" style="--c:${col}"><div class="cromo-caras"><div class="cromo-cara cromo-frente"><div class="cromo-top"><span>${meses[i]}</span><span>${x.r} rep.</span></div><div class="cromo-foto"><span class="cromo-ini">${nm.charAt(0)}</span>${LOGOS[nm] ? `<img src="${LOGOS[nm]}" alt="${nm}">` : ''}</div><h4>${nm}</h4><p class="cromo-stats"><b>${x.r}</b> reproducciones · <b>${fmt(min)}</b> min</p><p class="cromo-humor">${humor(min)}</p></div></div></article></div>`;
+    return `<div class="cromo-slide" data-j="${j}" style="transform:rotateY(${j*ang}deg) translateZ(-430px)"><article class="cromo" style="--c:${col}"><div class="cromo-caras"><div class="cromo-cara cromo-frente"><div class="cromo-top"><span>${meses[i]}</span><span>${x.r} rep.</span></div><div class="cromo-foto">${arteCromo(nm)}</div><h4>${nm}</h4><p class="cromo-stats"><b>${x.r}</b> reproducciones · <b>${fmt(min)}</b> min</p><p class="cromo-humor">${humor(min)}</p></div></div></article></div>`;
   }).join('');
   r.innerHTML = '<h3>Artistas de ' + meses[i] + '</h3><div class="cromos"><div class="cromos-pista">' + cards + '</div></div><div class="cromo-nav"><button type="button" data-d="-1" aria-label="Cromo anterior">‹</button><span class="cromo-cont"></span><button type="button" data-d="1" aria-label="Cromo siguiente">›</button></div>';
   const cont = r.querySelector('.cromos'); const pista = r.querySelector('.cromos-pista'); const pie = r.querySelector('.cromo-cont');
