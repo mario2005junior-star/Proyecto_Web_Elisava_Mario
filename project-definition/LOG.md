@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Cierre «Cuida tu oído» con la tipografía de la web
+- **Texto final:** usa la misma tipografía de los títulos de la web, sin cursiva. El resto del cierre no cambia.
+
 ## 2026-12-15 — Calculadora: campos de horas y auriculares más bonitos
 - **Horas de escucha por semana y Auriculares:** cápsulas crema con sombra de color y tipografía de la web. Al enfocarlos, la sombra cambia a amarillo.
 
