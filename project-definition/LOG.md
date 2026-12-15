@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Avatares del top 5: solo brillo
+- **Mis 5 artistas:** se quita el movimiento de flotar y el giro de los avatares. Se mantiene únicamente el brillo, para que no parezcan interactivos.
+
 ## 2026-12-15 — Dos años: brillo y nombre del artista en cada punto
 - **Puntos de la gráfica:** cada inicial tiene el brillo que cruza en bucle continuo, sin moverse. Al pasar el ratón aparece el nombre del artista.
 - **Colores:** sin cambios (amarillo en 2026, negro en 2025).

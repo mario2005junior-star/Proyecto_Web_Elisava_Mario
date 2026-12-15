@@ -253,11 +253,9 @@ body.en-cierre .firma{z-index:2}
 .fila-top .pos{font-family:"BBH Bartle",Impact,sans-serif;font-size:28px}
 .avatar{position:relative;width:64px;height:64px;border-radius:50%;border:3px solid var(--tinta);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"BBH Bartle",Impact,sans-serif;font-size:26px;color:#fff}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* Avatares del top 5: misma vida que los círculos de Horas al mes, y de vez en cuando un giro que vuelve a la posición inicial */
-.avatar{animation:circ-vive 2.4s ease-in-out infinite,avatar-gira 8s ease-in-out infinite}
+/* Avatares del top 5: solo el brillo, sin movimiento del círculo */
 .avatar::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:cromo-brillo 2.8s linear infinite;pointer-events:none}
-@keyframes avatar-gira{0%,50%{rotate:0deg}65%,100%{rotate:360deg}}
-@media (prefers-reduced-motion: reduce){.avatar,.avatar::after{animation:none}}
+@media (prefers-reduced-motion: reduce){.avatar::after{animation:none}}
 .fila-nombre{font-family:"BBH Bartle",Impact,sans-serif;font-size:clamp(16px,1.8vw,22px);margin:0 0 6px;max-width:none}
 .barra-wrap{height:26px;border-radius:13px;background:rgba(42,18,6,.14);overflow:hidden}
 .barra{height:100%;border-radius:13px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
