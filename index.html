@@ -682,24 +682,54 @@ const ARTISTA_ID = {"Young Miko": "3qsKSpcV3ncke3hw52JSMB", "Eladio Carrion": "5
 // Playlist de Spotify con las canciones de los 5 artistas de cada mes
 const PLAYLIST_MES = {"2025-10": "4CM0z0nvJgQJHBSDgyvexq", "2025-11": "5Ep3WgSoh9tM1UHKbe2H8o", "2025-12": "3mmipM9FJrGv8ivhIfpJrU", "2026-01": "2JXPd2QrD2hWqcRlMFSot5", "2026-02": "7J2PEHQZJEe7IJZvrtRVg4", "2026-03": "4uBeSfIQHPvb6JXPlXH6YT", "2026-04": "1lwbMG9yfnCzqBDZyMoGhd", "2026-05": "1amEeb9v1zjfmEeLx2d6QD", "2026-06": "6UVRg8EkW8neW7g38lEt8H", "2026-07": "3So7HsDk9O3dLgbTxTmtTN", "2026-08": "5MSJlN4y1ngMwZX45uV9kd", "2026-09": "1gfifNV4w0ULJqSWasVgHW", "2026-10": "6jdvLewpoe1yK4Q3t8KQn2"};
 function arteCromo(nombre){
-  const hash = [...nombre].reduce((a,c) => ((a * 31) + c.charCodeAt(0)) >>> 0, 7);
+  // Retratos editoriales vectoriales: papel cuadriculado, tinta, lápiz y registro rojo.
+  // El mismo artista conserva siempre el mismo diseño en todos los meses.
+  const hash = [...nombre].reduce((a,c)=>((a*31)+c.charCodeAt(0))>>>0,7);
+  const duo = /CA7RIEL.*Paco Amoroso/i.test(nombre);
   const paletas = [
-    ['#EBE9E1','#E43D12','#2a1206','#EFB11D'],
-    ['#F3D8D8','#D6536D','#2a1206','#FFA2B6'],
-    ['#E7E1D2','#7BAE3B','#2a1206','#EFB11D'],
-    ['#F0E4C9','#B92E0E','#2a1206','#D6536D'],
-    ['#E5E0D7','#2a1206','#E43D12','#7BAE3B']
+    ['#E9D7C2','#D65B43','#302019','#E9AE65'],
+    ['#E8DCCB','#A84D3D','#28211C','#D7A77B'],
+    ['#EADFCB','#B66A48','#282019','#E4B96F'],
+    ['#E6D3C0','#7C5140','#241D19','#D18A6D'],
+    ['#EFE0CA','#C34D36','#30241D','#C9A06B']
   ];
-  const p = paletas[hash % paletas.length], modo = hash % 5;
-  const shapes = [
-    Array.from({length:9},(_,i)=>'<circle cx="170" cy="170" r="'+(28+i*17)+'" fill="none" stroke="'+(i%2?p[1]:p[2])+'" stroke-width="'+(i%3+2)+'" opacity=".8"/>').join(''),
-    Array.from({length:23},(_,i)=>'<path d="M 0 '+(35+i*12)+' Q '+(35+(hash+i*17)%260)+' '+(i%2?0:340)+' 340 '+(25+i*12)+'" fill="none" stroke="'+(i%3?p[1]:p[3])+'" stroke-width="'+(i%4+2)+'" opacity=".8"/>').join(''),
-    Array.from({length:12},(_,i)=>'<rect x="'+(18+i*27)+'" y="'+(35+(hash+i*29)%170)+'" width="13" height="'+(80+(hash*i)%140)+'" fill="'+(i%3?p[1]:p[3])+'" transform="rotate('+(i%2?8:-8)+' '+(24+i*27)+' 170)"/>').join(''),
-    Array.from({length:18},(_,i)=>'<path d="M170 170 L'+(170+Math.cos(i*Math.PI/9)*230)+' '+(170+Math.sin(i*Math.PI/9)*230)+'" stroke="'+(i%2?p[1]:p[3])+'" stroke-width="'+(i%3+4)+'" opacity=".8"/>').join(''),
-    '<path d="M-20 180 C20 20 130 15 170 100 S300 300 360 120 L360 360 L-20 360Z" fill="'+p[1]+'" opacity=".85"/><path d="M-20 220 C70 80 110 290 190 170 S290 50 360 210" fill="none" stroke="'+p[3]+'" stroke-width="24"/>'
-  ][modo];
-  const iniciales = nombre.split(/\\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-  return '<svg class="cromo-arte" viewBox="0 0 340 340" role="img" aria-label="Composición abstracta de '+nombre.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grano-'+hash+'" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="'+p[2]+'" opacity=".14"/></pattern></defs><rect width="340" height="340" fill="'+p[0]+'"/><g>'+shapes+'</g><rect width="340" height="340" fill="url(#grano-'+hash+')"/><path d="M15 15H325V325H15Z" fill="none" stroke="'+p[2]+'" stroke-width="2"/><text x="24" y="52" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="'+p[2]+'">MI MÚSICA · MI OÍDO</text><text x="24" y="305" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="-2" fill="'+p[2]+'">'+iniciales+'</text><circle cx="303" cy="296" r="9" fill="'+p[1]+'"/></svg>';
+  const p=paletas[hash%paletas.length], hair=['#211B19','#493027','#6C4932','#A66E43','#29272A'][hash%5];
+  const face=(cx,scale,variant)=> {
+    const shift=variant*19, eye=variant%2?1:-1;
+    return `
+    <g transform="translate(${cx} 0) scale(${scale})">
+      <path d="M-112 340 Q-104 270 -75 246 L-42 226 L42 226 L78 246 Q108 276 116 340Z" fill="${p[2]}" stroke="#211914" stroke-width="5"/>
+      <path d="M-68 259 Q0 235 68 259 L92 340H-92Z" fill="${p[0]}" stroke="#211914" stroke-width="3"/>
+      <path d="M-26 214 L-30 252 L0 278 L31 251 L25 211Z" fill="#B97859" stroke="#211914" stroke-width="4"/>
+      <path d="M-66 90 Q-63 25 0 22 Q69 27 68 100 L58 177 Q47 226 0 235 Q-47 225 -58 177Z" fill="#C98564" stroke="#211914" stroke-width="5"/>
+      <path d="M-69 111 Q-88 34 -30 12 Q22 -14 69 36 Q88 62 68 113 L52 82 Q16 98 -9 76 Q-35 111 -69 111Z" fill="${hair}" stroke="#211914" stroke-width="6"/>
+      <path d="M-55 125 Q-38 113 -20 124 M20 124 Q39 112 56 124" fill="none" stroke="#302019" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="-34" cy="145" rx="6" ry="4" fill="#211914"/><ellipse cx="34" cy="145" rx="6" ry="4" fill="#211914"/>
+      <path d="M0 145 L-7 174 L7 177" fill="none" stroke="#8F523F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-20 197 Q0 209 22 195" fill="none" stroke="#713C32" stroke-width="4" stroke-linecap="round"/>
+      ${(hash+variant)%3===0?'<path d="M-66 137 Q0 104 66 137 L59 161 Q0 142 -59 161Z" fill="#211914" opacity=".92"/><path d="M-66 137 Q0 104 66 137" fill="none" stroke="#E9D7C2" stroke-width="5"/>':''}
+      ${(hash+variant)%4===1?'<path d="M-34 235 Q0 278 34 235" fill="none" stroke="#D7A77B" stroke-width="8"/>':''}
+      <path d="M-78 102 Q-52 48 -10 54" fill="none" stroke="#E7B18D" stroke-width="3" opacity=".8"/>
+      <path d="M-100 280 Q-20 250 0 290 Q22 250 100 280" fill="none" stroke="${p[3]}" stroke-width="3" opacity=".9"/>
+    </g>`;
+  };
+  const people=duo ? face(101,.72,0)+face(244,.72,1) : face(170,1,0);
+  const title=nombre.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const grid=`<pattern id="grid-${hash}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#7D7164" stroke-width=".7" opacity=".35"/></pattern>`;
+  const hatch=Array.from({length:18},(_,i)=>`<path d="M${i*22-20} 0l-70 340" stroke="#34251D" stroke-width=".7" opacity=".13"/>`).join('');
+  return `<svg class="cromo-arte" viewBox="0 0 340 340" role="img" aria-label="Retrato ilustrado de ${title}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${grid}<filter id="paper-${hash}"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="${hash%99}"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .11 0"/></filter></defs>
+    <rect width="340" height="340" fill="${p[0]}"/><rect width="340" height="340" fill="url(#grid-${hash})"/>
+    <path d="M0 0H340V340H0Z" fill="none" stroke="#D65B43" stroke-width="5" opacity=".32" transform="translate(3 0)"/>
+    ${hatch}<path d="M18 18H322V322H18Z" fill="none" stroke="#302019" stroke-width="2" opacity=".75"/>
+    <g opacity=".24" transform="translate(4 0)" fill="none" stroke="#D6534A" stroke-width="3">${people}</g>
+    ${people}
+    <rect width="340" height="340" filter="url(#paper-${hash})" opacity=".16" pointer-events="none"/>
+    <text x="25" y="34" fill="#302019" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2">MI MÚSICA · MI OÍDO</text>
+    <path d="M24 296H316" stroke="#302019" stroke-width="1" opacity=".55"/>
+    <text x="25" y="314" fill="#302019" font-family="Arial,sans-serif" font-size="${duo?13:15}" font-weight="900" letter-spacing=".4">${title.length>25?title.slice(0,24)+'…':title}</text>
+    <circle cx="308" cy="30" r="5" fill="#D65B43"/>
+  </svg>`;
 }
 function pintaRanking(){
   const i = +sel.value; const r = document.getElementById('ranking');
