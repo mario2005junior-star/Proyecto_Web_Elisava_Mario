@@ -2,6 +2,11 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-15 — Círculos con inicial más vivos y bolita con letra
+- **Círculos de Horas al mes:** la animación de la inicial es más marcada (flota y crece un poco) y el brillo cruza con más fuerza. El bucle es continuo, sin pausas al volver a empezar.
+- **Bolita de volumen y tiempo:** muestra la inicial del artista en vez del logotipo, que estaba vacío. Cambia según la barra de decibelios.
+- **Cromos:** sin cambios.
+
 ## 2026-12-15 — Arreglo del CSS roto y restauración de pastillas y Escúchalos
 - **Error de CSS:** en la versión anterior, una regla de texto oculto quedó dentro de un bloque sin cerrar, y eso dejaba sin estilo las reglas siguientes. Ahora está bien cerrada. Las pastillas de mes y el selector oculto vuelven a verse como antes.
 - **Escúchalos:** vuelven los estilos de «Playlist de este mes» y de las tarjetas de «Escúchalos», que se habían perdido. El contenido no cambia.
