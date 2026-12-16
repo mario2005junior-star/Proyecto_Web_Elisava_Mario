@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-16 — Cierre «Cuida tu oído»: texto más pequeño
+- **Texto final:** baja de tamaño (de 64–128 px a 36–96 px según el ancho de pantalla) para que la frase completa entre en la pantalla. El resto del cierre no cambia.
+
 ## 2026-12-15 — Auriculares: texto más grande y legible
 - **Desplegable de auriculares:** usa la tipografía del cuerpo de la web, a más tamaño y sin mayúsculas. Ya no se ve aplastado y entra completo.
 
