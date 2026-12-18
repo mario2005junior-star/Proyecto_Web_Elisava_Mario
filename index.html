@@ -287,6 +287,7 @@ body.en-cierre .firma{z-index:2}
 #pillsMes .cal-head{display:block;width:100%;padding:8px 0;background:var(--tinta);color:var(--amarillo);text-align:center;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:13px}
 #pillsMes .cal-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:104px;padding:10px 8px;color:var(--tinta)}
 #pillsMes .cal-num{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:30px;line-height:1}
+#pillsMes .cal-unit{font-family:"IBM Plex Serif",Georgia,serif;font-stretch:100%;font-weight:500;font-size:13px;line-height:1;text-transform:none;letter-spacing:0;margin-top:-6px}
 #pillsMes .cal-bar{display:block;width:70%;height:6px;border-radius:3px;background:var(--rosa);transform-origin:left center;transform:scaleX(var(--h,0));transition:transform .4s ease}
 #pillsMes .pill-mes.activo{background:#fff;box-shadow:0 9px 0 var(--rojo)}
 #pillsMes .pill-mes.activo .cal-head{background:var(--rojo);color:var(--crema)}
@@ -709,7 +710,7 @@ meses.forEach((m, i) => {
   b.type = 'button'; b.className = 'pill-mes'; b.dataset.i = i;
   b.style.setProperty('--h', (horasEj[i] / maxH).toFixed(3));
   b.style.setProperty('--d', i);
-  b.innerHTML = '<span class="cal-head">' + m + '</span><span class="cal-body"><span class="cal-num">' + Math.round(horasEj[i]) + '</span><span class="cal-bar"></span></span>';
+  b.innerHTML = '<span class="cal-head">' + m + '</span><span class="cal-body"><span class="cal-num">' + Math.round(horasEj[i]) + '</span><span class="cal-unit">horas</span><span class="cal-bar"></span></span>';
   b.addEventListener('click', () => { sel.value = i; sel.dispatchEvent(new Event('change')); });
   pills.appendChild(b);
 });
