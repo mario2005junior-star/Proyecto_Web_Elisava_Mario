@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-18 — Mes a mes: cápsulas con estética de calendario
+- **Cápsulas de Mes a mes:** cada mes es una hoja de calendario con la cabecera del mes y el número de horas con una barra. El mes activo va en tinta con texto amarillo y sombra roja. La sección Evolución no cambia.
+
 ## 2026-12-18 — Frases de la web con tipografía Archivo
 - **Frases (`.frase`):** pasan de IBM Plex Serif a Archivo expandida semi negrita, en línea con el título. Se añade la fuente en `fonts/` y su declaración en `fonts.css`. El resto de la web no cambia.
 
