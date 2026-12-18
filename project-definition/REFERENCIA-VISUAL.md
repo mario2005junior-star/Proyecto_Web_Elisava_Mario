@@ -22,9 +22,10 @@ Colores de texto añadidos para cumplir contraste (WCAG, 4,5:1 en texto pequeño
 
 ## Tipografía
 
-- Cuerpo: `"Helvetica Neue", Arial, sans-serif`.
-- Etiquetas y tablas: `"Arial Narrow", "Helvetica Neue", Arial, sans-serif`.
-- La referencia usa una grotesca de palo seco en mayúsculas muy grandes para los titulares. La web usa las fuentes del sistema, sin cargar fuentes externas.
+- Titulares, menú, etiquetas y botones: `"BBH Bartle", Impact, sans-serif`. Es la grotesca de palo seco de la referencia, en mayúsculas muy grandes.
+- Cuerpo de texto: `"IBM Plex Serif", Georgia, serif`, tamaño base de 22 px.
+- Frases de cada apartado (`.frase`): `"Archivo"` expandida (125 %) en semi negrita (600), en línea con los titulares.
+- Las fuentes están en la carpeta `fonts/` y se cargan desde `fonts.css` (`@font-face`), sin servicios externos. Archivo está en `fonts/Archivo-latin-wdth.woff2`. Si no se cargan, el navegador usa la letra de respaldo (Impact o Georgia).
 
 ## Notas
 
