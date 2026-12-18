@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-18 — Frases de la web con tipografía Archivo
+- **Frases (`.frase`):** pasan de IBM Plex Serif a Archivo expandida semi negrita, en línea con el título. Se añade la fuente en `fonts/` y su declaración en `fonts.css`. El resto de la web no cambia.
+
 ## 2026-12-16 — Cierre «Cuida tu oído»: texto más pequeño
 - **Texto final:** baja de tamaño (de 64–128 px a 36–96 px según el ancho de pantalla) para que la frase completa entre en la pantalla. El resto del cierre no cambia.
 
