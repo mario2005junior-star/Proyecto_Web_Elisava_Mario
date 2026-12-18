@@ -2,6 +2,9 @@
 
 Registro de decisiones confirmadas, cambios relevantes, problemas y soluciones. Entradas cronológicas, con la más reciente arriba.
 
+## 2026-12-18 — Mis artistas: cápsulas con estética de calendario
+- **Selector de meses de Mis artistas:** usa el mismo estilo que Mes a mes (cabecera con el mes, cifra de horas y la palabra «horas»).
+
 ## 2026-12-18 — Mes a mes: la cifra indica horas
 - **Cápsulas de Mes a mes:** debajo del número aparece la palabra «horas», para que se entienda sin depender del tooltip.
 

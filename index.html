@@ -283,17 +283,17 @@ body.en-cierre .firma{z-index:2}
 @keyframes rebota{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.1)}70%{transform:translateY(-3px) scale(1.02)}100%{transform:translateY(-6px) scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.pill-mes .mini i,.pill-mes.activo{animation:none}}
 /* Mes a mes: cada mes es una hoja de calendario (cabecera con el mes, cuerpo con las horas) */
-#pillsMes .pill-mes{width:112px;min-width:112px;padding:0;gap:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 5px 0 rgba(42,18,6,.14);font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
-#pillsMes .cal-head{display:block;width:100%;padding:8px 0;background:var(--tinta);color:var(--amarillo);text-align:center;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:13px}
-#pillsMes .cal-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:104px;padding:10px 8px;color:var(--tinta)}
-#pillsMes .cal-num{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:30px;line-height:1}
-#pillsMes .cal-unit{font-family:"IBM Plex Serif",Georgia,serif;font-stretch:100%;font-weight:500;font-size:13px;line-height:1;text-transform:none;letter-spacing:0;margin-top:-6px}
-#pillsMes .cal-bar{display:block;width:70%;height:6px;border-radius:3px;background:var(--rosa);transform-origin:left center;transform:scaleX(var(--h,0));transition:transform .4s ease}
-#pillsMes .pill-mes.activo{background:#fff;box-shadow:0 9px 0 var(--rojo)}
-#pillsMes .pill-mes.activo .cal-head{background:var(--rojo);color:var(--crema)}
-#pillsMes .pill-mes.activo .cal-body{background:var(--tinta);color:var(--amarillo)}
-#pillsMes .pill-mes.activo .cal-bar{background:var(--amarillo)}
-#pillsMes .pill-mes:hover{transform:translateY(-4px)}
+:is(#pillsMes,#pillsEv) .pill-mes{width:112px;min-width:112px;padding:0;gap:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 5px 0 rgba(42,18,6,.14);font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+:is(#pillsMes,#pillsEv) .cal-head{display:block;width:100%;padding:8px 0;background:var(--tinta);color:var(--amarillo);text-align:center;font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:13px}
+:is(#pillsMes,#pillsEv) .cal-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:104px;padding:10px 8px;color:var(--tinta)}
+:is(#pillsMes,#pillsEv) .cal-num{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:600;font-size:30px;line-height:1}
+:is(#pillsMes,#pillsEv) .cal-unit{font-family:"IBM Plex Serif",Georgia,serif;font-stretch:100%;font-weight:500;font-size:13px;line-height:1;text-transform:none;letter-spacing:0;margin-top:-6px}
+:is(#pillsMes,#pillsEv) .cal-bar{display:block;width:70%;height:6px;border-radius:3px;background:var(--rosa);transform-origin:left center;transform:scaleX(var(--h,0));transition:transform .4s ease}
+:is(#pillsMes,#pillsEv) .pill-mes.activo{background:#fff;box-shadow:0 9px 0 var(--rojo)}
+:is(#pillsMes,#pillsEv) .pill-mes.activo .cal-head{background:var(--rojo);color:var(--crema)}
+:is(#pillsMes,#pillsEv) .pill-mes.activo .cal-body{background:var(--tinta);color:var(--amarillo)}
+:is(#pillsMes,#pillsEv) .pill-mes.activo .cal-bar{background:var(--amarillo)}
+:is(#pillsMes,#pillsEv) .pill-mes:hover{transform:translateY(-4px)}
 </style>
 </head>
 <body>
@@ -973,7 +973,7 @@ function cargaMes(k){
   }).join('');
 }
 const pillsEv = document.getElementById('pillsEv');
-MKEYS.forEach((k, j) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill-mes'; b.textContent = meses[j]; b.addEventListener('click', () => cargaMes(j)); pillsEv.appendChild(b); });
+MKEYS.forEach((k, j) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill-mes'; b.innerHTML = '<span class="cal-head">' + meses[j] + '</span><span class="cal-body"><span class="cal-num">' + Math.round(horasEj[j]) + '</span><span class="cal-unit">horas</span><span class="cal-bar"></span></span>'; b.style.setProperty('--h', (horasEj[j] / maxH).toFixed(3)); b.addEventListener('click', () => cargaMes(j)); pillsEv.appendChild(b); });
 new p5(p => {
   const anchoEv = () => evoP5Wrap.clientWidth;
   const xEv = d => EV_PAD.l + d * (anchoEv() - EV_PAD.l - EV_PAD.r) / (DIAS_MES[evoMes] - 1);
